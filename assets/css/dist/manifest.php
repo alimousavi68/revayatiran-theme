@@ -19,6 +19,6 @@ return [
     'room-archive' => ['file' => '/assets/css/dist/room-archive.min.css', 'version' => '05fc3b6b0d1fe19e'],
     'archive' => ['file' => '/assets/css/dist/archive.min.css', 'version' => 'd71742f95f2d4ab0'],
     'auth' => ['file' => '/assets/css/dist/auth.min.css', 'version' => 'fed701d58c96435a'],
-    'dashboard' => ['file' => '/assets/css/dist/dashboard.min.css', 'version' => '41fe2e85c4ec0315'],
+    'dashboard' => ['file' => '/assets/css/dist/dashboard.min.css', 'version' => '876c6693d5cd212b'],
     'auth-dialog' => ['file' => '/assets/css/dist/auth-dialog.min.css', 'version' => '7d70aef2af33ef4c'],
 ];

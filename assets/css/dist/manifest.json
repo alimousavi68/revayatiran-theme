@@ -319,7 +319,7 @@
   },
   "dashboard": {
     "file": "/assets/css/dist/dashboard.min.css",
-    "version": "41fe2e85c4ec0315",
+    "version": "876c6693d5cd212b",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -339,7 +339,7 @@
       "assets/css/modules/analysts-experience.css",
       "assets/css/modules/analysts-refinement.css"
     ],
-    "bytes": 183554
+    "bytes": 184816
   },
   "auth-dialog": {
     "file": "/assets/css/dist/auth-dialog.min.css",

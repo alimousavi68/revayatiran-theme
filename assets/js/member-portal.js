@@ -1,10 +1,13 @@
 (() => {
   'use strict';
   const dirty = new Set();
-  const labels = {full_name:'نام و نام خانوادگی',bio:'بیوگرافی',referrer:'معرف',expertise:'حوزه تخصصی',sample_url:'پیوند نمونه تحلیل',national_id:'کد ملی',portrait:'عکس پرسنلی',national_card:'تصویر کارت ملی',consent:'تأیید شرایط'};
+  const labels = {full_name:'نام و نام خانوادگی',bio:'بیوگرافی',referrer:'معرف',expertise:'حوزه تخصصی',sample_url:'پیوند نمونه تحلیل',national_id:'کد ملی',portrait:'عکس پرسنلی',national_card:'تصویر کارت ملی',consent:'تأیید شرایط',terms_consent:'قوانین و مقررات سایت'};
   const validationMessage = field => {
     const label = labels[field.name] || 'این فیلد';
-    if (field.validity.valueMissing) return field.type === 'checkbox' ? 'برای ارسال درخواست، صحت اطلاعات و شرایط را تأیید کنید.' : `${label} را وارد کنید.`;
+    if (field.validity.valueMissing) {
+      if (field.name === 'terms_consent') return 'برای ارسال درخواست، مطالعه و پذیرش قوانین و مقررات سایت الزامی است.';
+      return field.type === 'checkbox' ? 'برای ارسال درخواست، صحت اطلاعات و شرایط را تأیید کنید.' : `${label} را وارد کنید.`;
+    }
     const length = Array.from(field.value || '').length;
     if (field.minLength > 0 && length < field.minLength) return `${label} باید حداقل ${field.minLength.toLocaleString('fa-IR')} نویسه باشد؛ اکنون ${length.toLocaleString('fa-IR')} نویسه وارد کرده‌اید.`;
     if (field.validity.typeMismatch) return field.type === 'url' ? 'پیوند معتبر با http:// یا https:// وارد کنید.' : `${label} را با قالب معتبر وارد کنید.`;
@@ -160,5 +163,22 @@
       }
       save(event.submitter?.name === 'mode' ? event.submitter.value : '');
     });
+  });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-rv-terms-modal-open]')) {
+      const modal = document.getElementById('rv-terms-modal');
+      if (modal) { modal.hidden = false; document.body.style.overflow = 'hidden'; }
+    } else if (e.target.closest('[data-rv-terms-modal-close]')) {
+      const modal = document.getElementById('rv-terms-modal');
+      if (modal) { modal.hidden = true; document.body.style.overflow = ''; }
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      const modal = document.getElementById('rv-terms-modal');
+      if (modal && !modal.hidden) { modal.hidden = true; document.body.style.overflow = ''; }
+    }
   });
 })();

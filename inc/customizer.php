@@ -300,6 +300,82 @@ function revayat_customize_register( $manager ): void {
             'type'        => 'url',
         ) );
     }
+
+    // بخش اختصاصی قوانین و مقررات سایت
+    $manager->add_section( 'revayat_terms', array(
+        'title'       => __( 'قوانین و مقررات سایت', 'revayatiran' ),
+        'panel'       => 'revayat_theme',
+        'priority'    => 36,
+        'description' => __( 'مدیریت فعال‌سازی، انتخاب برگه یا متن اختصاصی قوانین و مقررات پلتفرم.', 'revayatiran' ),
+    ) );
+
+    // ۱. فعال‌سازی الزام قوانین
+    $manager->add_setting( 'revayat_terms_enabled', array(
+        'default'           => true,
+        'type'              => 'theme_mod',
+        'capability'        => 'edit_theme_options',
+        'sanitize_callback' => 'rest_sanitize_boolean',
+        'transport'         => 'refresh',
+    ) );
+    $manager->add_control( 'revayat_terms_enabled', array(
+        'label'       => __( 'فعال‌سازی الزام تایید قوانین و مقررات', 'revayatiran' ),
+        'description' => __( 'در صورت غیرفعال بودن، الزام تایید قوانین در فرم‌های درخواست تحلیلگری و اتاق وضعیت برداشته می‌شود.', 'revayatiran' ),
+        'section'     => 'revayat_terms',
+        'type'        => 'checkbox',
+    ) );
+
+    // ۲. منبع قوانین
+    $manager->add_setting( 'revayat_terms_source', array(
+        'default'           => 'page',
+        'type'              => 'theme_mod',
+        'capability'        => 'edit_theme_options',
+        'sanitize_callback' => 'sanitize_key',
+        'transport'         => 'refresh',
+    ) );
+    $manager->add_control( 'revayat_terms_source', array(
+        'label'       => __( 'منبع نمایش قوانین', 'revayatiran' ),
+        'description' => __( 'انتخاب نحوه دسترسی و نمایش قوانین برای کاربران.', 'revayatiran' ),
+        'section'     => 'revayat_terms',
+        'type'        => 'radio',
+        'choices'     => array(
+            'page'        => __( 'برگه رسمی در وردپرس (هدایت پیوند به برگه)', 'revayatiran' ),
+            'custom_text' => __( 'متن اختصاصی در سفارشی‌سازی (نمایش در پاپ‌آپ داخل فرم)', 'revayatiran' ),
+        ),
+    ) );
+
+    // ۳. انتخاب برگه قوانین
+    $manager->add_setting( 'revayat_terms_page_id', array(
+        'default'           => 0,
+        'type'              => 'theme_mod',
+        'capability'        => 'edit_theme_options',
+        'sanitize_callback' => 'absint',
+        'transport'         => 'refresh',
+    ) );
+    $manager->add_control( 'revayat_terms_page_id', array(
+        'label'       => __( 'انتخاب برگه قوانین و مقررات', 'revayatiran' ),
+        'description' => __( 'برگه‌ای که به عنوان مرجع قوانین و مقررات به کاربران نمایش داده می‌شود.', 'revayatiran' ),
+        'section'     => 'revayat_terms',
+        'type'        => 'dropdown-pages',
+    ) );
+
+    // ۴. متن اختصاصی قوانین
+    $manager->add_setting( 'revayat_terms_content', array(
+        'default'           => '',
+        'type'              => 'theme_mod',
+        'capability'        => 'edit_theme_options',
+        'sanitize_callback' => 'wp_kses_post',
+        'transport'         => 'refresh',
+    ) );
+    $manager->add_control( 'revayat_terms_content', array(
+        'label'       => __( 'متن مستقیم قوانین و مقررات', 'revayatiran' ),
+        'description' => __( 'متن یا کدهای HTML قوانین برای نمایش در پاپ‌آپ داخل فرم‌ها (در صورت انتخاب گزینه متن اختصاصی).', 'revayatiran' ),
+        'section'     => 'revayat_terms',
+        'type'        => 'textarea',
+        'input_attrs' => array(
+            'rows'        => 12,
+            'placeholder' => __( 'متن کامل قوانین و مقررات را اینجا وارد کنید...', 'revayatiran' ),
+        ),
+    ) );
 }
 add_action( 'customize_register', 'revayat_customize_register' );
 

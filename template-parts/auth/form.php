@@ -21,8 +21,12 @@
         <p data-auth-verify-prompt>کد ارسال‌شده به <bdi data-auth-mobile></bdi> را وارد کنید.</p>
         <p class="rv-access-delivery-notice" data-auth-delivery-notice hidden></p>
         <label>کد تأیید شش‌رقمی<input name="otp_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9۰-۹٠-٩]{6}" required data-digits></label><label data-auth-new-password hidden>رمز عبور تازه<input type="password" name="password" minlength="8" autocomplete="new-password" disabled></label><input type="hidden" name="remember" value="1"><button type="submit" class="rv-access-primary">تأیید و ادامه<i class="ph ph-arrow-left"></i></button><div class="rv-access-timers"><span data-auth-expiry></span><button class="rv-access-link" type="button" data-auth-resend disabled>ارسال دوباره کد</button></div><button type="button" class="rv-access-link" data-auth-change>اصلاح شماره موبایل</button>
-    </form>
-    <footer class="rv-access-foot"><i class="ph ph-lock-key"></i><span>شماره شما عمومی نمایش داده نمی‌شود.</span></footer>
+    <footer class="rv-access-foot" style="flex-direction:column;gap:6px;text-align:center;">
+        <div><i class="ph ph-lock-key"></i> <span>شماره شما عمومی نمایش داده نمی‌شود.</span></div>
+        <?php if ( function_exists( 'revayat_is_terms_enabled' ) && revayat_is_terms_enabled() ) : ?>
+        <p style="font-size:11px;margin:0;opacity:0.85;">ورود یا ثبت‌نام به منزله پذیرش <a href="<?php echo esc_url( function_exists( 'revayat_get_terms_url' ) ? revayat_get_terms_url() : home_url( '/rules/' ) ); ?>" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">قوانین و مقررات سایت</a> است.</p>
+        <?php endif; ?>
+    </footer>
 
     <?php
     $support_links = class_exists( 'Revayat_Companion_SMS_Settings' ) ? Revayat_Companion_SMS_Settings::support_links() : array(

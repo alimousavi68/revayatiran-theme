@@ -110,23 +110,29 @@ if (!defined('ABSPATH')) {
         <!-- نوار پایینی کپی‌رایت -->
         <div class="relative z-10 border-t border-white/20">
             <div class="rv-footer-bottom flex flex-col md:flex-row items-center justify-center md:justify-between gap-4 py-8 px-8 text-center">
-                 <span class="footer-copyright text-[12px] text-white/75 font-medium tracking-wide">
-                    <?php
-                    $year = wp_date('Y');
-                    if (function_exists('revayat_en2fa')) {
-                        $year = revayat_en2fa($year);
-                    } else {
-                        $en = array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
-                        $fa = array('۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹');
-                        $year = str_replace($en, $fa, $year);
-                    }
-                    printf(
-                        /* translators: %s: Current Year */
-                        esc_html__('© %s روایت ایران. تمامی حقوق محفوظ است.', 'revayatiran'),
-                        esc_html($year)
-                    );
-                    ?>
-                </span>
+                <div class="flex items-center flex-wrap justify-center gap-3">
+                    <span class="footer-copyright text-[12px] text-white/75 font-medium tracking-wide">
+                        <?php
+                        $year = wp_date('Y');
+                        if (function_exists('revayat_en2fa')) {
+                            $year = revayat_en2fa($year);
+                        } else {
+                            $en = array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+                            $fa = array('۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹');
+                            $year = str_replace($en, $fa, $year);
+                        }
+                        printf(
+                            /* translators: %s: Current Year */
+                            esc_html__('© %s روایت ایران. تمامی حقوق محفوظ است.', 'revayatiran'),
+                            esc_html($year)
+                        );
+                        ?>
+                    </span>
+                    <?php if ( function_exists( 'revayat_is_terms_enabled' ) && revayat_is_terms_enabled() ) : ?>
+                    <span class="text-white/40 hidden sm:inline">·</span>
+                    <a href="<?php echo esc_url( function_exists( 'revayat_get_terms_url' ) ? revayat_get_terms_url() : home_url( '/rules/' ) ); ?>" class="text-[12px] text-white/75 hover:text-white underline transition-colors"><?php esc_html_e( 'قوانین و مقررات', 'revayatiran' ); ?></a>
+                    <?php endif; ?>
+                </div>
                 <a href="http://ihasht.ir/" class="footer-designer group inline-flex items-center justify-center gap-2 no-underline opacity-85 transition-opacity duration-200 hover:opacity-100" target="_blank" rel="noopener noreferrer">
                      <span class="text-[11px] text-white/80 font-normal whitespace-nowrap"><?php esc_html_e('طراحی و توسعه توسط', 'revayatiran'); ?></span>
                      <span class="relative font-sans text-sm font-extrabold text-white tracking-normal whitespace-nowrap pb-px after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-white/35 after:rounded-[1px] after:scale-x-0 after:origin-right after:transition-transform after:duration-240 group-hover:after:scale-x-100"><?php esc_html_e('هشت بهشت', 'revayatiran'); ?></span>

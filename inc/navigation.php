@@ -39,3 +39,68 @@ function revayat_archive_menu_url( string $source ): string {
     }
     return '';
 }
+
+/**
+ * بررسی فعال بودن الزام قوانین و مقررات در تنظیمات قالب
+ */
+function revayat_is_terms_enabled(): bool {
+    return (bool) get_theme_mod( 'revayat_terms_enabled', true );
+}
+
+/**
+ * دریافت منبع قوانین: 'page' یا 'custom_text'
+ */
+function revayat_get_terms_source(): string {
+    return (string) get_theme_mod( 'revayat_terms_source', 'page' );
+}
+
+/**
+ * دریافت متن مستقیم قوانین (تنظیم‌شده در سفارشی‌سازی یا فال‌بک از محتوای برگه)
+ */
+function revayat_get_terms_content(): string {
+    $custom = trim( (string) get_theme_mod( 'revayat_terms_content', '' ) );
+    if ( $custom ) {
+        return wpautop( wp_kses_post( $custom ) );
+    }
+    // فال‌بک به محتوای برگه انتخاب‌شده
+    $page_id = (int) get_theme_mod( 'revayat_terms_page_id', 0 );
+    if ( ! $page_id ) {
+        $page_id = (int) get_option( 'revayat_terms_page_id', 0 );
+    }
+    if ( ! $page_id ) {
+        $page = get_page_by_path( 'rules' );
+        $page_id = $page ? $page->ID : 0;
+    }
+    if ( $page_id ) {
+        $page_post = get_post( $page_id );
+        if ( $page_post && 'publish' === $page_post->post_status ) {
+            return apply_filters( 'the_content', $page_post->post_content );
+        }
+    }
+    return '';
+}
+
+/**
+ * دریافت پیوند برگه رسمی قوانین و مقررات سایت
+ */
+function revayat_get_terms_url(): string {
+    $page_id = (int) get_theme_mod( 'revayat_terms_page_id', 0 );
+    if ( ! $page_id ) {
+        $page_id = (int) get_option( 'revayat_terms_page_id', 0 );
+    }
+    if ( $page_id && 'publish' === get_post_status( $page_id ) ) {
+        return get_permalink( $page_id );
+    }
+    $page = get_page_by_path( 'rules' );
+    if ( ! $page ) {
+        $page = get_page_by_path( 'terms' );
+    }
+    if ( $page && 'publish' === $page->post_status ) {
+        return get_permalink( $page->ID );
+    }
+    $privacy = get_privacy_policy_url();
+    if ( $privacy ) {
+        return $privacy;
+    }
+    return home_url( '/rules/' );
+}

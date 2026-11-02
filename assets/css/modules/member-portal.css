@@ -102,3 +102,15 @@
 .rv-member-form [aria-invalid="true"] { border-color: #c51d16; }
 .rv-member-form[aria-busy="true"] [data-form-status] { border-inline-start: 3px solid var(--accent, #c51d16); }
 .rv-member-form :is(input, textarea, select) { scroll-margin-top: 140px; }
+
+/* Terms & Conditions Modal */
+.rv-terms-modal { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.rv-terms-modal[hidden] { display: none !important; }
+.rv-terms-modal__backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.rv-terms-modal__dialog { position: relative; z-index: 10; width: 100%; max-width: 680px; max-height: 85vh; background: var(--surface, #fff); border: 1px solid var(--border, #dfe5ee); border-radius: 20px; display: flex; flex-direction: column; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25); overflow: hidden; }
+.rv-terms-modal__header { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid var(--border, #dfe5ee); }
+.rv-terms-modal__title { margin: 0; font-size: 18px; font-weight: 800; }
+.rv-terms-modal__close { background: transparent; border: 0; font-size: 22px; cursor: pointer; color: var(--text-muted, #64748b); padding: 4px; display: flex; align-items: center; justify-content: center; }
+.rv-terms-modal__body { padding: 24px; overflow-y: auto; flex: 1; line-height: 2; font-size: 14px; }
+.rv-terms-modal__footer { padding: 14px 24px; border-top: 1px solid var(--border, #dfe5ee); display: flex; justify-content: flex-end; }
+
