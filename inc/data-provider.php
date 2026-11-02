@@ -586,7 +586,8 @@ function revayat_get_single_data( $post = null ): array {
 	$field_name = ( ! empty( $analyst_fields ) && ! is_wp_error( $analyst_fields ) ) ? $analyst_fields[0]->name : __( 'ژئوپلیتیک', 'revayatiran' );
 
 	$author_person_terms = taxonomy_exists( 'person_author' ) ? wp_get_object_terms( $id, 'person_author', array( 'fields' => 'all' ) ) : array();
-	$person_name = ( ! empty( $author_person_terms ) && ! is_wp_error( $author_person_terms ) ) ? $author_person_terms[0]->name : ( get_the_author_meta( 'display_name', $post_obj->post_author ) ?: __( 'کارشناس تحلیلی', 'revayatiran' ) );
+	$real_author_name    = (string) get_user_meta( $post_obj->post_author, '_revayat_full_name', true );
+	$person_name = ( ! empty( $author_person_terms ) && ! is_wp_error( $author_person_terms ) ) ? $author_person_terms[0]->name : ( $real_author_name ?: ( get_the_author_meta( 'display_name', $post_obj->post_author ) ?: __( 'کارشناس تحلیلی', 'revayatiran' ) ) );
 	$person_slug = ( ! empty( $author_person_terms ) && ! is_wp_error( $author_person_terms ) ) ? $author_person_terms[0]->slug : sanitize_title( $person_name );
 
 	return array(
@@ -818,8 +819,9 @@ function revayat_get_observatory_single_data( $post = null ): array {
 		$post_obj = get_post( $id );
 		if ( $post_obj ) {
 			$author_id   = $post_obj->post_author;
+			$real_name   = (string) get_user_meta( $author_id, '_revayat_full_name', true );
 			$author_data = array(
-				'name'   => get_the_author_meta( 'display_name', $author_id ) ?: __( 'تحریریه دیده‌بان', 'revayatiran' ),
+				'name'   => $real_name ?: ( get_the_author_meta( 'display_name', $author_id ) ?: __( 'تحریریه دیده‌بان', 'revayatiran' ) ),
 				'role'   => __( 'تحلیل‌گر ارشد ارتباطات و رسانه', 'revayatiran' ),
 				'avatar' => get_avatar_url( $author_id, array( 'size' => 80 ) ),
 				'url'    => get_author_posts_url( $author_id ),
@@ -866,8 +868,9 @@ function revayat_get_analyst_post_single_data( $post = null ): array {
 
 	// تضمین فیلدهای تخصصی
 	if ( empty( $data['author_name'] ) && $id ) {
-		$author_id = get_post_field( 'post_author', $id );
-		$data['author_name']   = get_the_author_meta( 'display_name', $author_id ) ?: __( 'کارشناس تحلیلی', 'revayatiran' );
+		$author_id   = get_post_field( 'post_author', $id );
+		$real_name   = (string) get_user_meta( $author_id, '_revayat_full_name', true );
+		$data['author_name']   = $real_name ?: ( get_the_author_meta( 'display_name', $author_id ) ?: __( 'کارشناس تحلیلی', 'revayatiran' ) );
 		$data['author_role']   = (string) ( get_the_author_meta( 'headline', $author_id ) ?: __( 'پژوهشگر ارشد مطالعات راهبردی', 'revayatiran' ) );
 		$data['author_avatar'] = get_avatar_url( $author_id, array( 'size' => 96 ) );
 		$data['author_url']    = get_author_posts_url( $author_id );

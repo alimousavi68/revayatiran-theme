@@ -32,7 +32,9 @@ while ( have_posts() ) :
 	$score        = $vote_summary['average'] > 0 ? number_format( (float) $vote_summary['average'], 1 ) : '—';
 
 	$author        = $data['author'] ?? ( $data['taxonomies']['person_author'] ?? array() );
-	$author_name   = $data['author_name'] ?? ( $author['name'] ?? get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', $post_id ) ) );
+	$post_author_id = (int) get_post_field( 'post_author', $post_id );
+	$real_author_name = (string) get_user_meta( $post_author_id, '_revayat_full_name', true );
+	$author_name   = $data['author_name'] ?? ( $author['name'] ?? ( $real_author_name ?: get_the_author_meta( 'display_name', $post_author_id ) ) );
 	$author_role   = $data['author_role'] ?? ( $author['role'] ?? '' );
 	$author_avatar = $data['author_avatar'] ?? ( $author['avatar'] ?? get_avatar_url( (int) get_post_field( 'post_author', $post_id ), array( 'size' => 160 ) ) );
 	$author_url    = $data['author_url'] ?? ( $author['url'] ?? '' );

@@ -33,18 +33,11 @@ if ($card_post instanceof WP_Post) {
     $card_title     = get_the_title($card_post);
     $card_url       = get_the_permalink($card_post);
     $card_thumbnail = revayat_get_post_image_url($card_post, 'revayat-card-thumb', 'news');
-    $card_category  = $args['category'] ?? '';
     $card_source    = $args['source_label'] ?? '';
-
-    if (empty($card_category)) {
-        $primary_cat   = revayat_get_primary_category($card_post->ID);
-        $card_category = $primary_cat ? $primary_cat->name : '';
-    }
 } else {
     $card_title     = $args['title'] ?? '';
     $card_url       = $args['url'] ?? home_url('/');
     $card_thumbnail = revayat_resolve_image_url($args['thumbnail_url'] ?? null, 'news');
-    $card_category  = $args['category'] ?? '';
     $card_source    = $args['source_label'] ?? '';
 }
 
@@ -60,14 +53,11 @@ if (empty($card_title)) {
              loading="lazy">
     </div>
     <div class="news-card__overlay">
-        <div class="news-card__meta">
-            <?php if (!empty($card_category)) : ?>
-                <span class="chip"><?php echo esc_html($card_category); ?></span>
-            <?php endif; ?>
-            <?php if (!empty($card_source)) : ?>
+        <?php if (!empty($card_source)) : ?>
+            <div class="news-card__meta">
                 <span class="source-badge"><?php echo esc_html($card_source); ?></span>
-            <?php endif; ?>
-        </div>
+            </div>
+        <?php endif; ?>
         <h3 class="news-card__title">
             <a href="<?php echo esc_url($card_url); ?>" class="hover:text-primary transition-colors">
                 <?php echo esc_html($card_title); ?>

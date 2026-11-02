@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const dirty = new Set();
-  const labels = {full_name:'نام و نام خانوادگی',display_name:'نام نمایشی',bio:'معرفی حرفه‌ای',expertise:'حوزه تخصصی',sample_url:'پیوند نمونه تحلیل',national_id:'کد ملی',portrait:'عکس پرسنلی',national_card:'تصویر کارت ملی',consent:'تأیید شرایط'};
+  const labels = {full_name:'نام و نام خانوادگی',bio:'بیوگرافی',referrer:'معرف',expertise:'حوزه تخصصی',sample_url:'پیوند نمونه تحلیل',national_id:'کد ملی',portrait:'عکس پرسنلی',national_card:'تصویر کارت ملی',consent:'تأیید شرایط'};
   const validationMessage = field => {
     const label = labels[field.name] || 'این فیلد';
     if (field.validity.valueMissing) return field.type === 'checkbox' ? 'برای ارسال درخواست، صحت اطلاعات و شرایط را تأیید کنید.' : `${label} را وارد کنید.`;

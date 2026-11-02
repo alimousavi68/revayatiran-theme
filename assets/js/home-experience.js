@@ -2,46 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const mediaRail = document.getElementById("media-rail");
     const mediaPrev = document.getElementById("media-prev");
     const mediaNext = document.getElementById("media-next");
-    const tabButtons = document.querySelectorAll("[data-news-tab]");
-    const tabPanels = document.querySelectorAll("[data-news-panel]");
-    const tabSelect = document.getElementById("news-tab-select");
 
-    if (tabButtons.length && tabPanels.length) {
-        tabButtons.forEach((button) => {
-            button.addEventListener("click", () => {
-                const target = button.getAttribute("data-news-tab");
-
-                if (tabSelect && tabSelect.value !== target) {
-                    tabSelect.value = target;
-                }
-
-                tabButtons.forEach((item) => {
-                    const isActive = item === button;
-                    item.classList.toggle("is-active", isActive);
-                    item.setAttribute("aria-selected", String(isActive));
-                });
-
-                tabPanels.forEach((panel) => {
-                    const shouldShow = panel.getAttribute("data-news-panel") === target;
-                    panel.hidden = !shouldShow;
-
-                    if (shouldShow) {
-                        requestAnimationFrame(() => {
-                            panel.querySelectorAll("[data-reveal]").forEach((item) => item.classList.add("is-visible"));
-                        });
-                    }
-                });
-            });
-        });
-
-        if (tabSelect) {
-            tabSelect.addEventListener("change", (e) => {
-                const targetVal = e.target.value;
-                const btn = document.querySelector(`[data-news-tab="${targetVal}"]`);
-                if (btn) btn.click();
-            });
-        }
-    }
 
     if (mediaRail && mediaPrev && mediaNext) {
         const step = () => {

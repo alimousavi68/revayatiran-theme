@@ -61,20 +61,7 @@
     // اگر DOM قبلاً لود شده
     if (document.readyState !== "loading") initActivePanel();
 
-    // هنگام تغییر تب، Swiper پنل جدید را راه‌اندازی کن
-    document.addEventListener("click", (e) => {
-        const tab = e.target.closest("[data-news-tab]");
-        if (!tab) return;
 
-        setTimeout(() => {
-            const targetPanel = document.getElementById("news-panel-" + tab.dataset.newsTab)
-                || document.querySelector(`[data-news-panel="${tab.dataset.newsTab}"]`);
-            if (!targetPanel) return;
-
-            const swiperEl = targetPanel.querySelector(".news-swiper");
-            if (swiperEl) createSwiper(swiperEl);
-        }, 50); // تاخیر کوچک برای اطمینان از نمایش پنل
-    });
 })();
 
 // ─── ANALYSTS TOP SWIPER CAROUSEL (با پخش خودکار و پجینیشن) ─────────────────
