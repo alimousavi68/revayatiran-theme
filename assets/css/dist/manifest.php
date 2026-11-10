@@ -3,7 +3,7 @@
 return [
     'core' => ['file' => '/assets/css/dist/core.min.css', 'version' => 'ea79d0169056eebd'],
     'public' => ['file' => '/assets/css/dist/public.min.css', 'version' => 'e9e1f2528718cb63'],
-    'home' => ['file' => '/assets/css/dist/home.min.css', 'version' => '858a963248343cb8'],
+    'home' => ['file' => '/assets/css/dist/home.min.css', 'version' => '86972af04b565e90'],
     'post' => ['file' => '/assets/css/dist/post.min.css', 'version' => 'a656292fe7161de7'],
     'dossier' => ['file' => '/assets/css/dist/dossier.min.css', 'version' => 'a656292fe7161de7'],
     'dossier-archive' => ['file' => '/assets/css/dist/dossier-archive.min.css', 'version' => '87c281aea14bc119'],

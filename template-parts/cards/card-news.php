@@ -53,11 +53,6 @@ if (empty($card_title)) {
              loading="lazy">
     </div>
     <div class="news-card__overlay">
-        <?php if (!empty($card_source)) : ?>
-            <div class="news-card__meta">
-                <span class="source-badge"><?php echo esc_html($card_source); ?></span>
-            </div>
-        <?php endif; ?>
         <h3 class="news-card__title">
             <a href="<?php echo esc_url($card_url); ?>" class="hover:text-primary transition-colors">
                 <?php echo esc_html($card_title); ?>

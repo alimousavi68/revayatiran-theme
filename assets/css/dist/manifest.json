@@ -27,7 +27,7 @@
   },
   "home": {
     "file": "/assets/css/dist/home.min.css",
-    "version": "858a963248343cb8",
+    "version": "86972af04b565e90",
     "sources": [
       "assets/css/modules/hero.css",
       "assets/css/modules/layout-shared.css",
@@ -46,7 +46,7 @@
       "assets/css/modules/analysts-mobile.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 205941
+    "bytes": 205938
   },
   "post": {
     "file": "/assets/css/dist/post.min.css",

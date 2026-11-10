@@ -43,8 +43,7 @@
 }
 
 #news-monitoring .news-card__meta {
-    gap: 8px;
-    margin-bottom: 8px;
+    display: none !important;
 }
 
 #news-monitoring .news-card__title {
