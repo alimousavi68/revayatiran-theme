@@ -63,6 +63,7 @@ $news_items  = $news_data['items'] ?? [];
                                              alt="<?php echo esc_attr($card_title); ?>"
                                              class="news-card__img object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
                                              loading="lazy">
+                                        <a href="<?php echo esc_url($card_url); ?>" class="news-card__click-layer" aria-label="<?php echo esc_attr($card_title); ?>" tabindex="-1"></a>
                                         <div class="news-card__overlay">
                                             <h3 class="news-card__title">
                                                 <a href="<?php echo esc_url($card_url); ?>" class="hover:text-primary transition-colors">

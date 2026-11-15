@@ -52,6 +52,7 @@ $top_analysts = $network_data['analysts']  ?? [];
                 <!-- تحلیل پیشنهادی هفته -->
                 <div class="an-hero--editorial">
                     <img src="<?php echo esc_url(revayat_resolve_image_url($editorial['thumbnail_url'] ?? null, 'news')); ?>" alt="<?php esc_attr_e('تحلیل پیشنهادی هفته', 'revayatiran'); ?>" class="an-hero__bg-img" loading="lazy" decoding="async" <?php echo revayat_responsive_image_attributes((int) ($editorial['thumbnail_id'] ?? 0), '(max-width: 767px) calc(100vw - 32px), 640px'); ?>>
+                    <a href="<?php echo esc_url($editorial['url'] ?? home_url('/')); ?>" class="an-hero__click-layer" aria-label="<?php echo esc_attr($editorial['title'] ?? ''); ?>" tabindex="-1"></a>
                     <div class="an-hero__overlay-gradient"></div>
 
                     <div class="an-hero__content-panel panel-pad">

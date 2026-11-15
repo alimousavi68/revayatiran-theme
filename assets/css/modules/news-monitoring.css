@@ -40,6 +40,17 @@
 
 #news-monitoring .news-card__overlay {
     padding: 16px;
+    pointer-events: none;
+}
+
+#news-monitoring .news-card__title a {
+    pointer-events: auto;
+}
+
+.news-card__click-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
 }
 
 #news-monitoring .news-card__meta {

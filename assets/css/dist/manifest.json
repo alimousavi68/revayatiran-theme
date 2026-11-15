@@ -27,7 +27,7 @@
   },
   "home": {
     "file": "/assets/css/dist/home.min.css",
-    "version": "86972af04b565e90",
+    "version": "3a599e1f9a38aa7f",
     "sources": [
       "assets/css/modules/hero.css",
       "assets/css/modules/layout-shared.css",
@@ -46,7 +46,7 @@
       "assets/css/modules/analysts-mobile.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 205938
+    "bytes": 206565
   },
   "post": {
     "file": "/assets/css/dist/post.min.css",
@@ -102,7 +102,7 @@
   },
   "analyst": {
     "file": "/assets/css/dist/analyst.min.css",
-    "version": "894d4bd2197ec60a",
+    "version": "f23d6dcedf597d75",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -119,11 +119,11 @@
       "assets/css/modules/analysts-experience.css",
       "assets/css/modules/analysts-refinement.css"
     ],
-    "bytes": 199255
+    "bytes": 199738
   },
   "analyst-archive": {
     "file": "/assets/css/dist/analyst-archive.min.css",
-    "version": "c02e73812ed0ebd7",
+    "version": "0e0f8bfe010b37eb",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -139,11 +139,11 @@
       "assets/css/modules/analysts-experience.css",
       "assets/css/modules/analysts-refinement.css"
     ],
-    "bytes": 167397
+    "bytes": 167880
   },
   "author-archive": {
     "file": "/assets/css/dist/author-archive.min.css",
-    "version": "26a46638f09cf9b2",
+    "version": "e3862c66a9d5880b",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -156,11 +156,11 @@
       "assets/css/modules/analysts-mobile.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 97624
+    "bytes": 98107
   },
   "person": {
     "file": "/assets/css/dist/person.min.css",
-    "version": "c080210b27407628",
+    "version": "0cb12ca7acca9124",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -177,7 +177,7 @@
       "assets/css/modules/analysts-experience.css",
       "assets/css/modules/analysts-refinement.css"
     ],
-    "bytes": 192768
+    "bytes": 193251
   },
   "media": {
     "file": "/assets/css/dist/media.min.css",
@@ -319,7 +319,7 @@
   },
   "dashboard": {
     "file": "/assets/css/dist/dashboard.min.css",
-    "version": "876c6693d5cd212b",
+    "version": "e0f34c460a68eefa",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -339,7 +339,7 @@
       "assets/css/modules/analysts-experience.css",
       "assets/css/modules/analysts-refinement.css"
     ],
-    "bytes": 184816
+    "bytes": 185299
   },
   "auth-dialog": {
     "file": "/assets/css/dist/auth-dialog.min.css",

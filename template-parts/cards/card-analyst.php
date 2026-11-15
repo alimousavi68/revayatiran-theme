@@ -156,10 +156,12 @@ else : ?>
             </div>
         </div>
         <div class="an-text-card__avatar-wrap">
-            <?php if ( $author_avatar ) : ?><img src="<?php echo esc_url($author_avatar); ?>"
-                 alt="<?php echo esc_attr($author_name); ?>"
-                 class="w-full h-full object-cover object-center"
-                 loading="lazy"><?php else : ?><i class="ph ph-user" aria-hidden="true"></i><?php endif; ?>
+            <a href="<?php echo esc_url($url); ?>" class="block w-full h-full" tabindex="-1" aria-hidden="true">
+                <?php if ( $author_avatar ) : ?><img src="<?php echo esc_url($author_avatar); ?>"
+                     alt="<?php echo esc_attr($author_name); ?>"
+                     class="w-full h-full object-cover object-center"
+                     loading="lazy"><?php else : ?><i class="ph ph-user" aria-hidden="true"></i><?php endif; ?>
+            </a>
         </div>
     </article>
 <?php endif;
