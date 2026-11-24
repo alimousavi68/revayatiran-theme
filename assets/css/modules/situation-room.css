@@ -13,175 +13,966 @@
     color: #E2E8F0;
 }
 
-/* ── Situation Room archive: isolated cinematic theme ────────────────────── */
+/* ── Situation Room archive: isolated cinematic editorial theme ───────────── */
 .rv-situation-experience {
-    --srx-bg: #070c18;
-    --srx-panel: #111a2b;
-    --srx-panel-soft: #151f33;
-    --srx-border: rgba(148, 163, 184, 0.18);
-    --srx-muted: #9aa9be;
-    --srx-accent: #e72d27;
+    --sr-bg-page: #060911;
+    --sr-bg-surface: #0c1220;
+    --sr-bg-surface-elevated: #111827;
+    --sr-border: rgba(255, 255, 255, 0.08);
+    --sr-border-hover: rgba(255, 255, 255, 0.22);
+    --sr-text-heading: #ffffff;
+    --sr-text-body: #e2e8f0;
+    --sr-text-muted: #94a3b8;
+    --sr-text-dim: #64748b;
+    --sr-accent-crimson: #e11d48;
+    --sr-accent-crimson-hover: #f43f5e;
+    --sr-container-max: 1260px;
     min-height: 100vh;
-    padding: clamp(34px, 5vw, 72px) 0 88px;
-    color: #f8fafc;
-    background:
-        radial-gradient(circle at 82% 0, rgba(185, 28, 28, 0.2), transparent 30%),
-        radial-gradient(circle at 10% 25%, rgba(30, 64, 175, 0.13), transparent 30%),
-        linear-gradient(180deg, #0a1020 0, var(--srx-bg) 72%);
-    border-top: 3px solid var(--srx-accent);
+    padding: clamp(24px, 4vw, 44px) 0 88px;
+    color: var(--sr-text-body);
+    font-family: var(--font-primary, "IRANYekanX", system-ui, -apple-system, Tahoma, sans-serif);
+    background-color: var(--sr-bg-page) !important;
+    background-image:
+        radial-gradient(circle at 82% 0, rgba(225, 29, 72, 0.14), transparent 36%),
+        radial-gradient(circle at 10% 25%, rgba(30, 58, 138, 0.12), transparent 34%),
+        linear-gradient(180deg, #090d18 0%, var(--sr-bg-page) 100%);
+    border-top: 3px solid var(--sr-accent-crimson);
     isolation: isolate;
+    position: relative;
+    direction: rtl;
+    line-height: 1.8;
+}
+
+.rv-situation-experience .container {
+    max-width: var(--sr-container-max);
+    margin: 0 auto;
     position: relative;
 }
 
-.rv-situation-experience::before {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    content: "";
-    opacity: 0.24;
-    pointer-events: none;
-    background-image: linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: linear-gradient(to bottom, #000, transparent 62%);
+.rv-situation-experience .sr-hub-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 76px;
 }
 
-.rv-situation-experience .container { position: relative; }
-
-.srx-page-head,
-.srx-filter-dock__title,
-.srx-results__head,
-.srx-filter-dock__title > div,
-.srx-results__head > div {
+/* ── Topbar Subheader Strip ── */
+.rv-situation-experience .sr-topbar-strip {
+    background-color: rgba(12, 18, 32, 0.9);
+    border: 1px solid var(--sr-border);
+    border-radius: 16px;
+    padding: 16px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    backdrop-filter: blur(14px);
+    margin-bottom: 36px;
 }
 
-.srx-page-head { margin-bottom: 28px; }
-.srx-page-head h1 { margin: 4px 0 5px; color: #fff !important; font-size: clamp(28px, 4vw, 46px); line-height: 1.25; }
-.srx-page-head > div > p:last-child { margin: 0; color: var(--srx-muted) !important; font-size: 14px; }
-.srx-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0; color: #f87171 !important; font-size: 12px; font-weight: 800; letter-spacing: .02em; }
-.srx-eyebrow i { animation: srx-pulse 1.8s ease-in-out infinite; }
-
-.srx-lead-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, .85fr); gap: 20px; }
-.situation-hero-swiper { width: 100%; min-width: 0; border: 1px solid var(--srx-border); border-radius: 24px; background: #0f172a; box-shadow: 0 24px 60px rgba(0, 0, 0, .32); }
-.srx-lead-slide { height: clamp(390px, 42vw, 520px); }
-.srx-lead-slide__visual { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; color: #fff; }
-.srx-lead-slide__visual > img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
-.srx-lead-slide:hover img { transform: scale(1.035); }
-.srx-radar-visual { display: grid; width: 100%; height: 100%; place-items: center; color: rgba(248, 113, 113, .78); font-size: 112px; background: radial-gradient(circle, rgba(225, 29, 72, .22) 0 1px, transparent 2px), conic-gradient(from 25deg at 50% 50%, transparent, rgba(225, 29, 72, .2), transparent 23%), #111b30; background-size: 24px 24px, auto, auto; }
-.srx-radar-visual::after { position: absolute; width: 330px; height: 330px; content: ""; border: 1px solid rgba(248, 113, 113, .22); border-radius: 50%; box-shadow: 0 0 0 60px rgba(248, 113, 113, .04), 0 0 0 120px rgba(248, 113, 113, .025); }
-.srx-lead-slide__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 7, 18, .08) 15%, rgba(3, 7, 18, .95) 96%); }
-.srx-lead-slide__content { position: absolute; right: clamp(24px, 4vw, 48px); bottom: 48px; left: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.srx-lead-slide__content strong { max-width: 750px; color: #fff; font-size: clamp(22px, 3vw, 36px); line-height: 1.55; }
-.srx-lead-slide__content small { max-width: 680px; color: #cbd5e1; font-size: 13px; line-height: 1.9; }
-.srx-kicker { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; color: #fff; font-size: 11px; font-weight: 800; background: rgba(220, 38, 38, .88); border: 1px solid rgba(255, 255, 255, .24); border-radius: 999px; backdrop-filter: blur(10px); }
-.srx-slider-controls { position: absolute; right: auto; bottom: 20px; left: 22px; z-index: 25; display: flex; align-items: center; gap: 8px; direction: ltr; pointer-events: auto; }
-.srx-slider-controls button { display: grid; width: 36px; height: 36px; padding: 0; color: #fff; cursor: pointer; background: rgba(15, 23, 42, .85); border: 1px solid rgba(255, 255, 255, .25); border-radius: 50%; place-items: center; transition: background-color .2s ease, transform .2s ease; pointer-events: auto; position: relative; z-index: 26; }
-.srx-slider-controls button:hover { background: rgba(220, 38, 38, .9); border-color: rgba(255, 255, 255, .5); transform: scale(1.08); }
-.srx-hero-pagination { position: static !important; width: auto !important; }
-.srx-hero-pagination .swiper-pagination-bullet { background: #fff; }
-
-.srx-watch { padding: 24px; background: linear-gradient(160deg, #b91c1c, #6f1015); border: 1px solid rgba(255, 255, 255, .15); border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, .28); }
-.srx-watch__head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; color: #fff; font-weight: 900; border-bottom: 1px solid rgba(255, 255, 255, .18); }
-.srx-watch__head > span:first-child { display: flex; align-items: center; gap: 8px; }
-.srx-live-dot { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; }
-.srx-live-dot::before { width: 7px; height: 7px; content: ""; background: #fff; border-radius: 50%; animation: srx-pulse 1.5s infinite; }
-.srx-watch ol { display: flex; flex-direction: column; gap: 0; margin: 16px 0 0; padding: 0; list-style: none; }
-.srx-watch li { display: grid; grid-template-columns: 28px 1fr; gap: 11px; align-items: start; padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, .13); }
-.srx-watch li:last-child { border: 0; }
-.srx-watch li > span { display: grid; width: 26px; height: 26px; color: #fecaca; font-size: 11px; font-weight: 900; background: rgba(255, 255, 255, .1); border-radius: 8px; place-items: center; }
-.srx-watch a { color: #fff !important; font-size: 13px; font-weight: 750; line-height: 1.75; }
-
-.srx-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 22px 0 32px; background: rgba(17, 26, 43, .76); border: 1px solid var(--srx-border); border-radius: 18px; backdrop-filter: blur(12px); }
-.srx-stats > div { display: grid; grid-template-columns: 40px auto; grid-template-rows: auto auto; column-gap: 12px; padding: 18px 24px; border-left: 1px solid var(--srx-border); }
-.srx-stats > div:last-child { border-left: 0; }
-.srx-stats i { grid-row: 1 / 3; align-self: center; color: #f87171; font-size: 28px; }
-.srx-stats strong { color: #fff; font-size: 20px; }
-.srx-stats span { color: var(--srx-muted); font-size: 11px; }
-
-.srx-filter-dock { padding: 24px; margin-bottom: 38px; background: rgba(15, 23, 42, .8); border: 1px solid var(--srx-border); border-radius: 22px; box-shadow: 0 18px 45px rgba(0, 0, 0, .2); }
-.srx-filter-dock__title { margin-bottom: 18px; }
-.srx-filter-dock__title > div { justify-content: flex-start; }
-.srx-filter-dock__title > div > i { color: #f87171; font-size: 25px; }
-.srx-filter-dock__title span { display: flex; flex-direction: column; }
-.srx-filter-dock__title strong { color: #fff; font-size: 15px; }
-.srx-filter-dock__title small { margin-top: 3px; color: var(--srx-muted); font-size: 10px; }
-.srx-filter-dock__title > a { display: inline-flex; align-items: center; gap: 5px; color: #fca5a5 !important; font-size: 11px; font-weight: 700; }
-.srx-search { position: relative; display: flex; margin-bottom: 20px; }
-.srx-search > i { position: absolute; top: 50%; right: 16px; z-index: 1; color: #64748b; transform: translateY(-50%); }
-.srx-search input { min-width: 0; flex: 1; padding: 13px 45px 13px 15px; color: #f8fafc; background: #080e1b; border: 1px solid var(--srx-border); border-radius: 0 12px 12px 0; outline: none; }
-.srx-search input:focus { border-color: rgba(248, 113, 113, .65); box-shadow: 0 0 0 3px rgba(239, 68, 68, .1); }
-.srx-search button { padding: 0 25px; color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; background: var(--srx-accent); border: 0; border-radius: 12px 0 0 12px; }
-.srx-filter-groups { display: grid; gap: 14px; }
-.srx-filter-group { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: start; }
-.srx-filter-group > span { display: inline-flex; align-items: center; gap: 7px; padding-top: 7px; color: #cbd5e1; font-size: 11px; font-weight: 800; }
-.srx-filter-group > span i { color: #f87171; }
-.srx-filter-group > div { display: flex; flex-wrap: wrap; gap: 7px; }
-.srx-filter-group a { padding: 7px 12px; color: #aebbd0 !important; font-size: 10.5px; font-weight: 700; background: rgba(255, 255, 255, .035); border: 1px solid rgba(148, 163, 184, .16); border-radius: 999px; transition: .2s ease; }
-.srx-filter-group a:hover { color: #fff !important; border-color: rgba(248, 113, 113, .48); }
-.srx-filter-group a.is-active { color: #fff !important; background: #b91c1c; border-color: #ef4444; box-shadow: 0 5px 18px rgba(185, 28, 28, .24); }
-
-.srx-results__head { margin-bottom: 20px; }
-.srx-results__head > div { justify-content: flex-start; }
-.srx-results__head > div > span { width: 4px; height: 27px; background: var(--srx-accent); border-radius: 4px; }
-.srx-results__head h2 { margin: 0; color: #fff !important; font-size: 21px; }
-.srx-results__head p { margin: 0; color: var(--srx-muted) !important; font-size: 11px; }
-.srx-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.rv-situation-experience .situation-item--visual { gap: 14px; padding: 0 20px 22px !important; background: rgba(17, 26, 43, .94) !important; border-radius: 20px !important; }
-.rv-situation-experience .situation-item--visual:hover { background: #162239 !important; border-color: rgba(248, 113, 113, .38) !important; }
-.rv-situation-experience .situation-item--visual .sr-card-media { position: relative; display: block; height: 185px; margin: 0 -20px; overflow: hidden; background: #0c1425; border-radius: 20px 20px 0 0; }
-.sr-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.situation-item--visual:hover .sr-card-media img { transform: scale(1.04); }
-.sr-card-media__grid { position: absolute; inset: 0; opacity: .46; background-image: linear-gradient(rgba(248, 113, 113, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(248, 113, 113, .08) 1px, transparent 1px), radial-gradient(circle at 50% 50%, rgba(190, 24, 93, .25), transparent 48%); background-size: 25px 25px, 25px 25px, auto; }
-.sr-card-media__icon { position: absolute; inset: 0; display: grid; color: rgba(248, 113, 113, .72); font-size: 68px; place-items: center; }
-.sr-card-media__fallback-label { position: absolute; right: 13px; bottom: 12px; padding: 5px 9px; color: #fecaca; font-size: 9px; font-weight: 800; background: rgba(127, 29, 29, .72); border: 1px solid rgba(248, 113, 113, .28); border-radius: 999px; backdrop-filter: blur(8px); }
-.rv-situation-experience .situation-item h3,
-.rv-situation-experience .situation-item h3 a { color: #f8fafc !important; }
-.rv-situation-experience .situation-item .tactical-desc { color: #aebbd0 !important; }
-.rv-situation-experience .situation-item .card-status-bar { margin-top: 2px; }
-.srx-pagination { display: flex; justify-content: center; gap: 7px; margin-top: 36px; }
-.srx-pagination .page-numbers { display: grid; min-width: 38px; height: 38px; padding: 0 10px; color: #cbd5e1; background: #111a2b; border: 1px solid var(--srx-border); border-radius: 10px; place-items: center; }
-.srx-pagination .current { color: #fff; background: #b91c1c; border-color: #ef4444; }
-.srx-empty { padding: 56px 20px; color: var(--srx-muted); text-align: center; background: var(--srx-panel); border: 1px dashed rgba(148, 163, 184, .25); border-radius: 20px; }
-.srx-empty > i { color: #f87171; font-size: 54px; }
-.srx-empty h2 { margin: 14px 0 7px; color: #fff !important; }
-.srx-empty p { margin: 0 0 18px; }
-.srx-empty a { display: inline-flex; padding: 9px 14px; color: #fff !important; font-size: 11px; font-weight: 800; background: #b91c1c; border-radius: 10px; }
-
-@keyframes srx-pulse { 50% { opacity: .42; transform: scale(.9); } }
-
-@media (max-width: 1080px) {
-    .srx-lead-layout { grid-template-columns: 1fr; }
-    .srx-watch ol { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 18px; }
-    .srx-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rv-situation-experience .sr-topbar-strip__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-@media (max-width: 700px) {
-    .rv-situation-experience { padding-top: 28px; }
-    .srx-page-head { align-items: flex-start; flex-direction: column; }
-    .srx-lead-slide { height: 430px; }
-    .srx-lead-slide__content { right: 20px; bottom: 55px; left: 20px; }
-    .srx-lead-slide__content small { display: none; }
-    .srx-watch ol { grid-template-columns: 1fr; }
-    .srx-stats { grid-template-columns: 1fr; }
-    .srx-stats > div { border-bottom: 1px solid var(--srx-border); border-left: 0; }
-    .srx-stats > div:last-child { border-bottom: 0; }
-    .srx-filter-dock { padding: 18px; }
-    .srx-filter-dock__title { align-items: flex-start; flex-direction: column; }
-    .srx-search button { padding: 0 16px; }
-    .srx-filter-group { grid-template-columns: 1fr; gap: 6px; }
-    .srx-card-grid { grid-template-columns: 1fr; }
+.rv-situation-experience .sr-emblem {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--sr-bg-surface-elevated);
+    border: 1px solid var(--sr-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sr-accent-crimson);
+}
+
+.rv-situation-experience .sr-brand-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--sr-text-heading) !important;
+    letter-spacing: -0.3px;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.rv-situation-experience .sr-brand-subtitle {
+    font-size: 11px;
+    color: var(--sr-text-dim);
+    display: block;
+    line-height: 1.4;
+}
+
+.rv-situation-experience .sr-vip-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--sr-border);
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--sr-text-muted);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.rv-situation-experience .red-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--sr-accent-crimson);
+    box-shadow: 0 0 8px var(--sr-accent-crimson);
+}
+
+/* ── Uniform 16:9 Aspect Ratio & Base Media ── */
+.rv-situation-experience .ratio-16-9 {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    background-color: #0b1120;
+}
+
+.rv-situation-experience .ratio-16-9 img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+/* ── Sleek Circular Navigation Arrows (RTL-aware) ── */
+.rv-situation-experience .nav-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(17, 24, 39, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(8px);
+    padding: 0;
+    line-height: 1;
+}
+
+.rv-situation-experience .nav-btn:hover {
+    background-color: var(--sr-accent-crimson);
+    border-color: var(--sr-accent-crimson);
+    transform: scale(1.06);
+    box-shadow: 0 0 16px rgba(225, 29, 72, 0.4);
+}
+
+.rv-situation-experience .nav-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2.2;
+}
+
+/* ── Large Grayscale Portraits (High Contrast) ── */
+.rv-situation-experience .author-avatar-lg {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.1);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    transition: filter 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+.rv-situation-experience .author-avatar-lg:hover {
+    filter: grayscale(0%);
+    border-color: var(--sr-accent-crimson);
+    transform: scale(1.05);
+}
+
+/* ── Section Headings with Dignified Editorial Style ── */
+.rv-situation-experience .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--sr-border);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+}
+
+.rv-situation-experience .section-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rv-situation-experience .section-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--sr-text-heading) !important;
+    letter-spacing: -0.5px;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.rv-situation-experience .section-subtitle {
+    font-size: 13.5px;
+    color: var(--sr-text-dim);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.rv-situation-experience .section-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rv-situation-experience .link-archive {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--sr-text-muted);
+    margin-right: 12px;
+    transition: color 0.2s;
+    text-decoration: none;
+}
+
+.rv-situation-experience .link-archive:hover {
+    color: #ffffff;
+}
+
+/* ══════════════════════════════════════════════════
+   ۱. هیرو سکشن نامتقارن (عکس آزاد و وسیع + کپشن پایین)
+   ══════════════════════════════════════════════════ */
+.rv-situation-experience .hero-magazine-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1.2fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+.rv-situation-experience .hero-lead-stage {
+    background-color: var(--sr-bg-surface);
+    border: 1px solid var(--sr-border);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.rv-situation-experience .hero-slides-wrapper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.rv-situation-experience .hero-slide-item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.7s;
+}
+
+.rv-situation-experience .hero-slide-item.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.rv-situation-experience .hero-slide-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.01);
+    transition: transform 6s ease;
+}
+
+.rv-situation-experience .hero-slide-item.active .hero-slide-photo {
+    transform: scale(1.05);
+}
+
+.rv-situation-experience .hero-docked-caption {
+    position: relative;
+    z-index: 5;
+    background: linear-gradient(180deg, transparent 0%, rgba(6, 9, 17, 0.8) 25%, #060911 100%);
+    padding: 40px 32px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rv-situation-experience .hero-lead-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff !important;
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+.rv-situation-experience .hero-lead-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.rv-situation-experience .hero-lead-title a:hover {
+    color: #fca5a5;
+}
+
+.rv-situation-experience .hero-lead-excerpt {
+    font-size: 13.5px;
+    color: var(--sr-text-muted);
+    line-height: 1.85;
+    max-width: 95%;
+    margin: 0;
+}
+
+.rv-situation-experience .hero-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 4px;
+}
+
+.rv-situation-experience .author-box-inline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rv-situation-experience .author-details-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rv-situation-experience .author-name-text {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.rv-situation-experience .author-meta-sub {
+    color: var(--sr-text-dim);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.rv-situation-experience .hero-side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.rv-situation-experience .hero-sub-featured {
+    background-color: var(--sr-bg-surface);
+    border: 1px solid var(--sr-border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.25s;
+}
+
+.rv-situation-experience .hero-sub-featured:hover {
+    transform: translateY(-3px);
+    border-color: var(--sr-border-hover);
+}
+
+.rv-situation-experience .sub-featured-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rv-situation-experience .sub-featured-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--sr-text-heading) !important;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.rv-situation-experience .sub-featured-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.rv-situation-experience .sub-featured-title a:hover {
+    color: #fca5a5;
+}
+
+.rv-situation-experience .hero-pulse-card {
+    background-color: var(--sr-bg-surface);
+    border: 1px solid var(--sr-border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.rv-situation-experience .hero-pulse-card:hover {
+    border-color: var(--sr-border-hover);
+    transform: translateX(-4px);
+}
+
+.rv-situation-experience .pulse-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rv-situation-experience .pulse-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--sr-text-heading) !important;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.rv-situation-experience .hero-pulse-card:hover .pulse-card-title {
+    color: #fca5a5 !important;
+}
+
+/* ══════════════════════════════════════════════════
+   ۲. بخش دیده‌بان (اسلایدر افقی با اسکرول هموار RTL)
+   ══════════════════════════════════════════════════ */
+.rv-situation-experience .monitoring-track-wrap {
+    position: relative;
+    overflow: hidden;
+}
+
+.rv-situation-experience .monitoring-scroll-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 14px;
+    scrollbar-width: none;
+}
+
+.rv-situation-experience .monitoring-scroll-track::-webkit-scrollbar {
+    display: none;
+}
+
+.rv-situation-experience .monitoring-card {
+    min-width: calc(33.333% - 16px);
+    max-width: calc(33.333% - 16px);
+    background-color: var(--sr-bg-surface);
+    border: 1px solid var(--sr-border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: all 0.3s;
+}
+
+.rv-situation-experience .monitoring-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--sr-border-hover);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+}
+
+.rv-situation-experience .card-content-area {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.rv-situation-experience .card-item-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--sr-text-heading) !important;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.rv-situation-experience .card-item-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.rv-situation-experience .card-item-title a:hover {
+    color: #fca5a5;
+}
+
+.rv-situation-experience .card-item-excerpt {
+    font-size: 12.5px;
+    color: var(--sr-text-muted);
+    line-height: 1.8;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+}
+
+.rv-situation-experience .byline-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--sr-border);
+}
+
+/* ══════════════════════════════════════════════════
+   ۳. بخش آینده‌نگاری (ماتریس تصمیم و سناریوخوانی)
+   ══════════════════════════════════════════════════ */
+.rv-situation-experience .foresight-matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.rv-situation-experience .scenario-matrix-card {
+    background-color: var(--sr-bg-surface);
+    border: 1px solid var(--sr-border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s;
+}
+
+.rv-situation-experience .scenario-matrix-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--sr-border-hover);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+}
+
+.rv-situation-experience .scenario-body-wrap {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.rv-situation-experience .scenario-dual-box {
+    background-color: rgba(6, 9, 17, 0.7);
+    border: 1px solid var(--sr-border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 12.5px;
+}
+
+.rv-situation-experience .sc-entry {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.7;
+}
+
+.rv-situation-experience .sc-line-badge {
+    width: 3px;
+    height: 38px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    background-color: var(--sr-text-dim);
+}
+
+.rv-situation-experience .sc-line-badge.active-line {
+    background-color: var(--sr-accent-crimson);
+}
+
+/* ══════════════════════════════════════════════════
+   ۴. مطالعات راهبردی (۱ لید عریض + ۲ گزارش افقی)
+   ══════════════════════════════════════════════════ */
+.rv-situation-experience .strategic-magazine-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.rv-situation-experience .strategic-lead-story {
+    background-color: var(--sr-bg-surface);
+    border: 1px solid var(--sr-border);
+    border-radius: 18px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    transition: all 0.3s;
+}
+
+.rv-situation-experience .strategic-lead-story:hover {
+    border-color: var(--sr-border-hover);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+}
+
+.rv-situation-experience .strategic-lead-text {
+    padding: 38px 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.rv-situation-experience .strategic-lead-heading {
+    font-size: 24px;
+    font-weight: 900;
+    color: #ffffff !important;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.rv-situation-experience .strategic-lead-heading a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.rv-situation-experience .strategic-lead-heading a:hover {
+    color: #fca5a5;
+}
+
+.rv-situation-experience .strategic-lead-desc {
+    font-size: 13.5px;
+    color: var(--sr-text-muted);
+    line-height: 1.85;
+    margin: 0;
+}
+
+.rv-situation-experience .strategic-duo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.rv-situation-experience .strategic-horizontal-item {
+    background-color: var(--sr-bg-surface);
+    border: 1px solid var(--sr-border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    transition: all 0.25s;
+}
+
+.rv-situation-experience .strategic-horizontal-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--sr-border-hover);
+    background-color: var(--sr-bg-surface-elevated);
+}
+
+.rv-situation-experience .strategic-horizontal-body {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* ══════════════════════════════════════════════════
+   ۵. پرونده ویژه اتاق وضعیت (هدینگ بزرگ، بدون شماره)
+   ══════════════════════════════════════════════════ */
+.rv-situation-experience .dossier-anchor-block {
+    background: linear-gradient(135deg, #0e1526 0%, #080d18 100%);
+    border: 1px solid var(--sr-border);
+    border-radius: 22px;
+    padding: 42px;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 44px;
+    align-items: center;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+}
+
+.rv-situation-experience .dossier-cover-side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.rv-situation-experience .dossier-main-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--sr-text-heading) !important;
+    line-height: 1.45;
+    letter-spacing: -0.4px;
+    margin: 0;
+}
+
+.rv-situation-experience .dossier-main-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.rv-situation-experience .dossier-main-title a:hover {
+    color: #fca5a5;
+}
+
+.rv-situation-experience .dossier-main-desc {
+    font-size: 14px;
+    color: var(--sr-text-muted);
+    line-height: 1.9;
+    margin: 0;
+}
+
+.rv-situation-experience .dossier-linked-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rv-situation-experience .dossier-linked-item {
+    background-color: rgba(6, 9, 17, 0.7);
+    border: 1px solid var(--sr-border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: grid !important;
+    grid-template-columns: 120px 1fr !important;
+    gap: 16px;
+    align-items: center;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.rv-situation-experience .dossier-linked-item:hover {
+    background-color: var(--sr-bg-surface);
+    border-color: var(--sr-border-hover);
+    transform: translateX(-4px);
+}
+
+.rv-situation-experience .dossier-linked-thumb {
+    width: 120px;
+    height: 68px;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #0c1220;
+}
+
+.rv-situation-experience .dossier-linked-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.rv-situation-experience .dossier-linked-body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rv-situation-experience .dossier-linked-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--sr-text-heading) !important;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.rv-situation-experience .dossier-linked-item:hover .dossier-linked-title {
+    color: #fca5a5 !important;
+}
+
+/* ── Hub Footer ── */
+.rv-situation-experience .sr-footer {
+    text-align: center;
+    border-top: 1px solid var(--sr-border);
+    padding-top: 36px;
+    font-size: 12px;
+    color: var(--sr-text-dim);
+}
+
+/* ── Responsive Rules ── */
+@media (max-width: 1024px) {
+    .rv-situation-experience .hero-magazine-grid { grid-template-columns: 1fr; }
+    .rv-situation-experience .hero-lead-stage { min-height: 440px; }
+    .rv-situation-experience .monitoring-card { min-width: calc(50% - 12px); max-width: calc(50% - 12px); }
+    .rv-situation-experience .foresight-matrix-grid { grid-template-columns: 1fr; }
+    .rv-situation-experience .strategic-lead-story { grid-template-columns: 1fr; }
+    .rv-situation-experience .strategic-duo-grid { grid-template-columns: 1fr; }
+    .rv-situation-experience .dossier-anchor-block { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+    .rv-situation-experience .sr-hub-shell { gap: 50px; }
+    .rv-situation-experience .sr-topbar-strip { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .rv-situation-experience .hero-lead-title { font-size: 22px; }
+    .rv-situation-experience .monitoring-card { min-width: 85%; max-width: 85%; }
+    .rv-situation-experience .strategic-horizontal-item { grid-template-columns: 1fr; }
+    .rv-situation-experience .strategic-lead-text { padding: 24px 20px; }
+    .rv-situation-experience .dossier-anchor-block { padding: 24px; }
+    .rv-situation-experience .dossier-main-title { font-size: 20px; }
+    .rv-situation-experience .dossier-linked-item { grid-template-columns: 100px 1fr !important; gap: 12px; padding: 12px 14px; }
+    .rv-situation-experience .dossier-linked-thumb { width: 100px; height: 56px; }
+}
+
+/* ── Card Unified Links & Hover Interactions ── */
+.rv-situation-experience .hero-sub-featured,
+.rv-situation-experience .monitoring-card,
+.rv-situation-experience .scenario-matrix-card,
+.rv-situation-experience .strategic-lead-story,
+.rv-situation-experience .strategic-horizontal-item,
+.rv-situation-experience .dossier-cover-link,
+.rv-situation-experience .dossier-linked-item {
+    text-decoration: none !important;
+    color: inherit !important;
+    cursor: pointer;
+}
+
+.rv-situation-experience .hero-sub-featured,
+.rv-situation-experience .monitoring-card,
+.rv-situation-experience .scenario-matrix-card,
+.rv-situation-experience .dossier-cover-link {
+    display: flex;
+}
+
+.rv-situation-experience .strategic-lead-story {
+    display: grid;
+}
+
+.rv-situation-experience .strategic-horizontal-item {
+    display: grid;
+}
+
+.rv-situation-experience .dossier-linked-item {
+    display: grid;
+}
+
+.rv-situation-experience .hero-sub-featured:hover,
+.rv-situation-experience .monitoring-card:hover,
+.rv-situation-experience .scenario-matrix-card:hover,
+.rv-situation-experience .strategic-lead-story:hover,
+.rv-situation-experience .strategic-horizontal-item:hover,
+.rv-situation-experience .dossier-cover-link:hover,
+.rv-situation-experience .dossier-linked-item:hover {
+    border-color: var(--sr-border-hover) !important;
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.rv-situation-experience .dossier-cover-link {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border-radius: 16px;
+    padding: 12px;
+    margin: -12px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.rv-situation-experience .dossier-cover-link:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.rv-situation-experience .hero-sub-featured:hover .sub-featured-title,
+.rv-situation-experience .monitoring-card:hover .card-item-title,
+.rv-situation-experience .scenario-matrix-card:hover .card-item-title,
+.rv-situation-experience .strategic-lead-story:hover .strategic-lead-heading,
+.rv-situation-experience .strategic-horizontal-item:hover .card-item-title,
+.rv-situation-experience .dossier-cover-link:hover .dossier-main-title,
+.rv-situation-experience .dossier-linked-item:hover .dossier-linked-title {
+    color: #fca5a5 !important;
+}
+
+.rv-situation-experience .hero-sub-featured:hover .ratio-16-9 img,
+.rv-situation-experience .monitoring-card:hover .ratio-16-9 img,
+.rv-situation-experience .scenario-matrix-card:hover .ratio-16-9 img,
+.rv-situation-experience .strategic-lead-story:hover .ratio-16-9 img,
+.rv-situation-experience .strategic-horizontal-item:hover .ratio-16-9 img,
+.rv-situation-experience .dossier-cover-link:hover .ratio-16-9 img,
+.rv-situation-experience .dossier-linked-item:hover .dossier-linked-thumb img {
+    transform: scale(1.05);
+}
+
+/* ── Unified Dark Site Header on Situation Room Archive ── */
+.situation-room-archive-view #site-header,
+body:has(#archive-situation-room) #site-header {
+    background-color: #060911 !important;
+}
+
+.situation-room-archive-view #site-header .header-backdrop-pattern,
+body:has(#archive-situation-room) #site-header .header-backdrop-pattern {
+    background-color: #060911 !important;
+    background-image: none !important;
+    opacity: 1 !important;
+}
+
+.situation-room-archive-view #top-bar,
+body:has(#archive-situation-room) #top-bar {
+    background-color: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.situation-room-archive-view #top-bar div,
+.situation-room-archive-view #top-bar span,
+.situation-room-archive-view #top-bar i,
+body:has(#archive-situation-room) #top-bar div,
+body:has(#archive-situation-room) #top-bar span,
+body:has(#archive-situation-room) #top-bar i {
+    color: #94a3b8 !important;
+}
+
+.situation-room-archive-view #top-bar .bg-border,
+body:has(#archive-situation-room) #top-bar .bg-border {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.situation-room-archive-view #top-bar button,
+body:has(#archive-situation-room) #top-bar button {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #e2e8f0 !important;
+}
+
+.situation-room-archive-view #top-bar button:hover,
+body:has(#archive-situation-room) #top-bar button:hover {
+    background-color: var(--sr-accent-crimson, #e11d48) !important;
+    border-color: var(--sr-accent-crimson, #e11d48) !important;
+    color: #ffffff !important;
+}
+
+.situation-room-archive-view #top-bar .account-btn,
+body:has(#archive-situation-room) #top-bar .account-btn,
+.situation-room-archive-view #top-bar a.flex,
+body:has(#archive-situation-room) #top-bar a.flex {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #e2e8f0 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .rv-situation-experience *, .rv-situation-experience *::before, .rv-situation-experience *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .rv-situation-experience *, .rv-situation-experience *::before, .rv-situation-experience *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
 }
 
 [data-theme="dark"] #situation-room.section-shell,
 [data-theme="dark"] .situation-room-shell {
     background: #0F172A !important;
+}
+
+[data-theme="dark"] .rv-situation-experience {
+    background-color: var(--sr-bg-page) !important;
 }
 
 /* ── 2. Command Center Layout (2-Column Desktop, 1-Column Mobile) ─────────── */
