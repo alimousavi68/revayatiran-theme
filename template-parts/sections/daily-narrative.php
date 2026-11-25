@@ -73,7 +73,16 @@ $fp_cat     = $first_thumb['category'] ?? '';
 
             <!-- ستون راست (۷۰٪): کارت اصلی -->
             <div class="daily-hero-main">
-                <article class="daily-featured-card relative cursor-pointer group" id="daily-main-card" data-card-link="<?php echo esc_url($main_url); ?>">
+                <article class="daily-featured-card relative cursor-pointer group"
+                         id="daily-main-card"
+                         data-card-link="<?php echo esc_url($main_url); ?>"
+                         data-title="<?php echo esc_attr($main_title); ?>"
+                         data-excerpt="<?php echo esc_attr($main_excerpt); ?>"
+                         data-tag="<?php echo esc_attr($main_cat); ?>"
+                         data-date="<?php echo esc_attr($main_date); ?>"
+                         data-author="<?php echo esc_attr($main_author); ?>"
+                         data-avatar="<?php echo esc_url($main_avatar); ?>"
+                         data-link="<?php echo esc_url($main_url); ?>">
                     <div class="daily-featured__visual block">
                         <img src="<?php echo esc_url($main_img); ?>" <?php echo revayat_responsive_image_attributes((int) ($lead['thumbnail_id'] ?? 0), '(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 50vw, 720px'); ?>
                              alt="<?php echo esc_attr($main_title); ?>"
@@ -84,6 +93,7 @@ $fp_cat     = $first_thumb['category'] ?? '';
 
                     <div class="daily-featured__content">
                         <div class="daily-featured__author-row">
+                            <?php /* تگ نویسنده فقط در شبکه تحلیلگران نمایش داده می‌شود
                             <div class="daily-author__profile">
                                 <img src="<?php echo esc_url($main_avatar); ?>"
                                      alt="<?php echo esc_attr($main_author); ?>"
@@ -96,6 +106,7 @@ $fp_cat     = $first_thumb['category'] ?? '';
                                     <?php endif; ?>
                                 </div>
                             </div>
+                            */ ?>
                             <div class="daily-author__stats">
                                 <span class="daily-featured__date" id="daily-main-date"><?php echo esc_html($main_date); ?></span>
                             </div>
@@ -106,6 +117,9 @@ $fp_cat     = $first_thumb['category'] ?? '';
                                 <?php echo esc_html($main_title); ?>
                             </a>
                         </h2>
+                        <?php if (!empty($main_excerpt)) : ?>
+                            <p class="daily-featured__excerpt" id="daily-main-excerpt"><?php echo esc_html($main_excerpt); ?></p>
+                        <?php endif; ?>
                     </div>
                 </article>
             </div>
@@ -154,10 +168,12 @@ $fp_cat     = $first_thumb['category'] ?? '';
                     <p class="info-panel__excerpt" id="info-panel-excerpt"><?php echo esc_html($fp_excerpt); ?></p>
 
                     <div class="info-panel__meta">
+                        <?php /* تگ نویسنده فقط در شبکه تحلیلگران نمایش داده می‌شود
                         <div class="info-panel__author">
                             <img src="<?php echo esc_url($fp_avatar); ?>" id="info-panel-avatar" loading="lazy" decoding="async" alt="<?php echo esc_attr($fp_author); ?>">
                             <span id="info-panel-author"><?php echo esc_html($fp_author); ?></span>
                         </div>
+                        */ ?>
                         <span class="info-panel__date" id="info-panel-date"><?php echo esc_html($fp_date); ?></span>
                     </div>
                 </article>

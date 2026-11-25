@@ -8,6 +8,18 @@
         <label>شماره موبایل<input type="tel" name="mobile" autocomplete="tel" inputmode="tel" placeholder="09123456789" maxlength="14" required data-digits></label>
         <label data-auth-email-field hidden>آدرس ایمیل (برای دریافت کد از طریق ایمیل)<input type="email" name="email" autocomplete="email" placeholder="example@domain.com" disabled></label>
         <small>اعداد فارسی و انگلیسی پذیرفته می‌شوند.</small>
+        <?php if ( function_exists( 'revayat_is_terms_enabled' ) && revayat_is_terms_enabled() ) : ?>
+            <details class="rv-auth-terms-details" style="margin:6px 0;border:1px solid rgba(148,163,184,0.28);border-radius:10px;padding:8px 12px;font-size:12px;">
+                <summary style="cursor:pointer;font-weight:700;">مطالعه قوانین و مقررات عضویت و استفاده از محتوای اختصاصی</summary>
+                <div style="max-height:170px;overflow-y:auto;margin-top:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.2);line-height:1.8;">
+                    <?php echo wp_kses_post( function_exists( 'revayat_get_situation_room_terms_content' ) ? revayat_get_situation_room_terms_content() : '' ); ?>
+                </div>
+            </details>
+            <label class="rv-access-check" style="margin:4px 0 8px;">
+                <input type="checkbox" name="terms_consent" value="1" required>
+                <span>قوانین و مقررات عضویت و استفاده از محتوای اختصاصی پایگاه را مطالعه کرده‌ام و می‌پذیرم.</span>
+            </label>
+        <?php endif; ?>
         <button class="rv-access-primary" type="submit">دریافت رمز یکبار مصرف<i class="ph ph-arrow-left"></i></button>
         <p class="rv-access-channel-hint"><i class="ph ph-shield-check"></i> در صورت عدم دریافت پیامک، کد به صورت خودکار به ایمیل ارسال خواهد شد.</p>
     </form>

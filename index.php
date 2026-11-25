@@ -53,7 +53,7 @@ get_header();
                     </div>
 
                     <div class="mt-4 pt-4 border-t border-border/60 flex items-center justify-between text-xs">
-                        <span class="text-text-muted font-medium"><?php the_author(); ?></span>
+                        <?php /* <span class="text-text-muted font-medium"><?php the_author(); ?></span> */ ?>
                         <a href="<?php the_permalink(); ?>" class="text-primary font-bold inline-flex items-center gap-1 hover:underline">
                             <?php esc_html_e('مشاهده کامل', 'revayatiran'); ?>
                             <i class="ph ph-arrow-left"></i>

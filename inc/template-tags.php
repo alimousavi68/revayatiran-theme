@@ -202,7 +202,10 @@ function revayat_media_intro_visibility(string $content, string $cover, string $
         return $host . preg_replace('/-\d+x\d+(?=\.[a-z0-9]+$)/i', '', $path);
     };
     $show_cover = (bool) $cover;
-    if ($cover && preg_match_all('/<img\b[^>]*\bsrc\s*=\s*([\'\"])(.*?)\1/is', $content, $images)) {
+    if ($show_cover && preg_match('/<(?:video|audio|iframe|embed)\b|\[(?:video|audio|embed)\b|wp-block-(?:video|audio|embed)/i', $content)) {
+        $show_cover = false;
+    }
+    if ($show_cover && preg_match_all('/<img\b[^>]*\bsrc\s*=\s*([\'\"])(.*?)\1/is', $content, $images)) {
         foreach ($images[2] as $src) {
             if ($photo_key($src) === $photo_key($cover)) { $show_cover = false; break; }
         }

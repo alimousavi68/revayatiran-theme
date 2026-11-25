@@ -88,9 +88,36 @@ document.addEventListener("DOMContentLoaded", () => {
     const infoPanelLink = document.getElementById("info-panel-link");
     const interactiveThumbItems = document.querySelectorAll(".interactive-thumb-item");
 
-    if (infoPanelInner && interactiveThumbItems.length) {
+    const dailyMainCard = document.getElementById("daily-main-card");
+
+    if (infoPanelInner && (interactiveThumbItems.length || dailyMainCard)) {
         let currentIndex = 0;
         let autoplayInterval;
+
+        const applyInfoPanelData = (source) => {
+            infoPanelInner.classList.add("is-updating");
+
+            setTimeout(() => {
+                const tag = source.getAttribute("data-tag");
+                const avatar = source.getAttribute("data-avatar");
+                const author = source.getAttribute("data-author");
+                const date = source.getAttribute("data-date");
+                const title = source.getAttribute("data-title");
+                const excerpt = source.getAttribute("data-excerpt");
+                const link = source.getAttribute("data-link");
+
+                if (infoPanelTag && tag) infoPanelTag.textContent = tag;
+                if (infoPanelAvatar && avatar) infoPanelAvatar.src = avatar;
+                if (infoPanelAuthor && author) infoPanelAuthor.textContent = author;
+                if (infoPanelDate && date) infoPanelDate.textContent = date;
+                if (infoPanelTitle && title) infoPanelTitle.textContent = title;
+                if (infoPanelExcerpt) infoPanelExcerpt.textContent = excerpt || "";
+                if (infoPanelLink && link) infoPanelLink.href = link;
+                if (infoPanelInner && link) infoPanelInner.setAttribute("data-card-link", link);
+
+                infoPanelInner.classList.remove("is-updating");
+            }, 180);
+        };
 
         const updateInfoPanel = (thumb, index) => {
             if (index !== undefined) {
@@ -99,6 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 currentIndex = Array.from(interactiveThumbItems).indexOf(thumb);
             }
 
+            if (dailyMainCard) dailyMainCard.classList.remove("is-active");
             interactiveThumbItems.forEach(item => {
                 item.classList.remove("is-active");
                 item.setAttribute("aria-pressed", "false");
@@ -106,33 +134,12 @@ document.addEventListener("DOMContentLoaded", () => {
             thumb.classList.add("is-active");
             thumb.setAttribute("aria-pressed", "true");
 
-            infoPanelInner.classList.add("is-updating");
-
-            setTimeout(() => {
-                const tag = thumb.getAttribute("data-tag");
-                const avatar = thumb.getAttribute("data-avatar");
-                const author = thumb.getAttribute("data-author");
-                const date = thumb.getAttribute("data-date");
-                const title = thumb.getAttribute("data-title");
-                const excerpt = thumb.getAttribute("data-excerpt");
-                const link = thumb.getAttribute("data-link");
-
-                if (infoPanelTag && tag) infoPanelTag.textContent = tag;
-                if (infoPanelAvatar && avatar) infoPanelAvatar.src = avatar;
-                if (infoPanelAuthor && author) infoPanelAuthor.textContent = author;
-                if (infoPanelDate && date) infoPanelDate.textContent = date;
-                if (infoPanelTitle && title) infoPanelTitle.textContent = title;
-                if (infoPanelExcerpt && excerpt) infoPanelExcerpt.textContent = excerpt;
-                if (infoPanelLink && link) infoPanelLink.href = link;
-                if (infoPanelInner && link) infoPanelInner.setAttribute("data-card-link", link);
-
-                infoPanelInner.classList.remove("is-updating");
-            }, 180);
+            applyInfoPanelData(thumb);
         };
 
         const startAutoplay = () => {
             clearInterval(autoplayInterval);
-            if (window.matchMedia("(max-width: 1023px), (prefers-reduced-motion: reduce)").matches) return;
+            if (!interactiveThumbItems.length || window.matchMedia("(max-width: 1023px), (prefers-reduced-motion: reduce)").matches) return;
             autoplayInterval = setInterval(() => {
                 const nextIndex = (currentIndex + 1) % interactiveThumbItems.length;
                 updateInfoPanel(interactiveThumbItems[nextIndex], nextIndex);
@@ -142,6 +149,24 @@ document.addEventListener("DOMContentLoaded", () => {
         const stopAutoplay = () => {
             clearInterval(autoplayInterval);
         };
+
+        if (dailyMainCard) {
+            const showMainLead = () => {
+                stopAutoplay();
+                interactiveThumbItems.forEach(item => {
+                    item.classList.remove("is-active");
+                    item.setAttribute("aria-pressed", "false");
+                });
+                dailyMainCard.classList.add("is-active");
+                applyInfoPanelData(dailyMainCard);
+            };
+            dailyMainCard.addEventListener("mouseenter", () => {
+                if (!window.matchMedia("(hover: hover)").matches) return;
+                showMainLead();
+            });
+            dailyMainCard.addEventListener("focusin", showMainLead);
+            dailyMainCard.addEventListener("mouseleave", startAutoplay);
+        }
 
         interactiveThumbItems.forEach((thumb, index) => {
             thumb.addEventListener("mouseenter", () => {

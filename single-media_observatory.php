@@ -89,7 +89,7 @@ while (have_posts()) :
 
                 <!-- نوار متاداده، تحلیل‌گر و زمان رصد -->
                 <div class="obs-meta-bar">
-                    <!-- کارت تحلیل‌گر / نویسنده -->
+                    <?php /* کارت تحلیل‌گر / نویسنده فقط در شبکه تحلیلگران نمایش داده می‌شود
                     <div class="obs-author-card">
                         <?php if (!empty($author['avatar'])) : ?>
                             <img src="<?php echo esc_url($author['avatar']); ?>" 
@@ -105,6 +105,7 @@ while (have_posts()) :
                             <span class="obs-author-role"><?php echo esc_html($author['role'] ?? __('تحلیل‌گر ارشد رسانه', 'revayatiran')); ?></span>
                         </div>
                     </div>
+                    */ ?>
 
                     <!-- جزئیات متادیتای انتشار -->
                     <div class="obs-meta-details">

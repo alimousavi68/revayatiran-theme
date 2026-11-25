@@ -20,6 +20,7 @@ $revayat_inc_files = [
     '/inc/setup.php',          // پیکربندی و add_theme_support
     '/inc/customizer-query-controls.php', // کنترل‌های انتخاب منابع و فیلترها
     '/inc/customizer.php',     // تنظیمات عمومی و هشت سکشن صفحه اصلی
+    '/inc/customizer-situation-room.php', // تنظیمات سفارشی‌سازی صفحه اتاق وضعیت
     '/inc/enqueue.php',        // مدیریت و صف‌بندی دارایی‌های CSS و JS
     '/inc/frontend-quality.php', // Conditional form delivery and homepage metadata.
     '/inc/navigation.php',     // موقعیت‌های منو و ناوبری

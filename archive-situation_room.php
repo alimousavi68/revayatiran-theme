@@ -26,41 +26,22 @@ $to_fa = static function ( $value ) {
 	return function_exists( 'revayat_en2fa' ) ? revayat_en2fa( (string) $value ) : (string) $value;
 };
 
-// دریافت تمام بولتن‌های منتشرشده اتاق وضعیت
-$all_bulletins = get_posts(
-	array(
-		'post_type'      => 'situation_room',
-		'post_status'    => 'publish',
-		'posts_per_page' => 40,
-		'orderby'        => 'date',
-		'order'          => 'DESC',
-	)
-);
+// دریافت تنظیمات سفارشی‌سازی هر بخش (Customizer)
+$sr_topbar_enabled     = (bool) revayat_sr_setting( 'topbar_enabled' );
+$sr_hero_enabled       = (bool) revayat_sr_setting( 'hero_enabled' );
+$sr_monitoring_enabled = (bool) revayat_sr_setting( 'monitoring_enabled' );
+$sr_foresight_enabled  = (bool) revayat_sr_setting( 'foresight_enabled' );
+$sr_strategic_enabled  = (bool) revayat_sr_setting( 'strategic_enabled' );
+$sr_dossier_enabled    = (bool) revayat_sr_setting( 'dossier_enabled' );
 
-// دسته‌بندی موضوعی بر اساس گونه بولتن (bulletin_type)
-$bulletins_by_type = array(
-	'hero'       => array(),
-	'monitoring' => array(),
-	'foresight'  => array(),
-	'strategic'  => array(),
-	'dossier'    => array(),
-	'other'      => array(),
-);
-
-foreach ( $all_bulletins as $bulletin_post ) {
-	$b_type = (string) get_post_meta( $bulletin_post->ID, '_revayat_bulletin_type', true );
-	if ( 'دیده‌بان' === $b_type || 'دیده‌بان روندها' === $b_type || 'monitoring' === $b_type ) {
-		$bulletins_by_type['monitoring'][] = $bulletin_post;
-	} elseif ( 'آینده‌نگاری' === $b_type || 'foresight' === $b_type ) {
-		$bulletins_by_type['foresight'][] = $bulletin_post;
-	} elseif ( 'مطالعات راهبردی' === $b_type || 'strategic' === $b_type ) {
-		$bulletins_by_type['strategic'][] = $bulletin_post;
-	} elseif ( 'پرونده ویژه' === $b_type || 'dossier' === $b_type ) {
-		$bulletins_by_type['dossier'][] = $bulletin_post;
-	} else {
-		$bulletins_by_type['other'][] = $bulletin_post;
-	}
-}
+$hero_slides_count    = max( 1, (int) revayat_sr_setting( 'hero_slides_count' ) );
+$hero_pulses_count    = max( 0, (int) revayat_sr_setting( 'hero_pulses_count' ) );
+$hero_autoplay_ms     = max( 0, (int) revayat_sr_setting( 'hero_autoplay_ms' ) );
+$monitoring_count     = max( 1, (int) revayat_sr_setting( 'monitoring_count' ) );
+$monitoring_autoplay  = max( 0, (int) revayat_sr_setting( 'monitoring_autoplay_ms' ) );
+$foresight_count      = max( 1, (int) revayat_sr_setting( 'foresight_count' ) );
+$strategic_count      = max( 1, (int) revayat_sr_setting( 'strategic_count' ) );
+$dossier_notes_count  = max( 1, (int) revayat_sr_setting( 'dossier_notes_count' ) );
 
 // تابع کمکی برای استخراج تصویر شاخص یا تصویر پیش‌فرض بومی با پروتکل امن https
 $get_post_image = static function ( $post_obj, $fallback = '' ) {
@@ -114,68 +95,56 @@ $get_post_author_info = static function ( $post_obj, $fallback_name = 'دکتر 
 
 // ── آماده‌سازی داده‌های بخش‌های پنج‌گانه ──
 
-// ۱. هیرو: ۳ اسلاید اصلی + ۱ تحلیل دوم + ۲ پالس سریع
-$hero_pool = ! empty( $all_bulletins ) ? $all_bulletins : array();
-
-$s0_author  = isset( $hero_pool[0] ) ? $get_post_author_info( $hero_pool[0], 'دکتر رضا نصری', 'میز مطالعات ژئوپلیتیک • ۱۵ دقیقه مطالعه' ) : array( 'name' => 'دکتر رضا نصری', 'desk' => 'میز مطالعات ژئوپلیتیک • ۱۵ دقیقه مطالعه', 'avatar' => set_url_scheme( get_template_directory_uri() . '/assets/images/demo/avatars/رضانصری.webp', 'https' ) );
-$s1_author  = isset( $hero_pool[1] ) ? $get_post_author_info( $hero_pool[1], 'کارگروه رصد هوایی', 'امنیت منطقه‌ای • ۱۲ دقیقه مطالعه' ) : array( 'name' => 'کارگروه رصد هوایی', 'desk' => 'امنیت منطقه‌ای • ۱۲ دقیقه مطالعه', 'avatar' => set_url_scheme( get_template_directory_uri() . '/assets/images/demo/avatars/0f1b74871a3e46e7ae950c05c65e6d2d.png', 'https' ) );
-$s2_author  = isset( $hero_pool[2] ) ? $get_post_author_info( $hero_pool[2], 'میز اوراسیا', 'دیپلماسی منطقه‌ای • ۱۸ دقیقه مطالعه' ) : array( 'name' => 'میز اوراسیا', 'desk' => 'دیپلماسی منطقه‌ای • ۱۸ دقیقه مطالعه', 'avatar' => set_url_scheme( get_template_directory_uri() . '/assets/images/demo/avatars/a9d7f2cbb32944f1bcd60800dda1d236.png', 'https' ) );
-$sub_author = isset( $hero_pool[3] ) ? $get_post_author_info( $hero_pool[3], 'میز تحلیل اقتصادی', 'امروز • ۱۲ دقیقه' ) : array( 'name' => 'میز تحلیل اقتصادی', 'desk' => 'امروز • ۱۲ دقیقه', 'avatar' => set_url_scheme( get_template_directory_uri() . '/assets/images/demo/avatars/0f1b74871a3e46e7ae950c05c65e6d2d.png', 'https' ) );
-$p1_author  = isset( $hero_pool[4] ) ? $get_post_author_info( $hero_pool[4], 'کارگروه رصد داده', '۳ ساعت پیش • امنیت سایبری' ) : array( 'name' => 'کارگروه رصد داده', 'desk' => '۳ ساعت پیش • کارگروه رصد داده', 'avatar' => '' );
-$p2_author  = isset( $hero_pool[5] ) ? $get_post_author_info( $hero_pool[5], 'میز شبه‌قاره', 'دیروز • دیپلماسی منطقه‌ای' ) : array( 'name' => 'میز شبه‌قاره', 'desk' => 'دیروز • میز شبه‌قاره', 'avatar' => '' );
-
-$hero_slides_data = array(
-	array(
-		'title'   => isset( $hero_pool[0] ) ? $hero_pool[0]->post_title : 'برآورد تحولات ترانزیتی منطقه پیرامونی و تغییر سناریوهای موازنه تجاری',
-		'excerpt' => isset( $hero_pool[0] ) && ! empty( $hero_pool[0]->post_excerpt ) ? $hero_pool[0]->post_excerpt : 'بررسی روندهای اخیر نشان می‌دهد شتاب‌گیری مسیرهای رقیب نیازمند اتخاذ تدابیر چندجانبه، سرمایه‌گذاری متمرکز بر بنادر جنوبی و فعال‌سازی راهکارهای مکمل ترانزیتی است.',
-		'author'  => $s0_author['name'],
-		'desk'    => $s0_author['desk'],
-		'avatar'  => $s0_author['avatar'],
-		'image'   => isset( $hero_pool[0] ) ? $get_post_image( $hero_pool[0], 'assets/images/demo/posts/hero______.jpg' ) : set_url_scheme( get_template_directory_uri() . '/assets/images/demo/posts/hero______.jpg', 'https' ),
-		'url'     => isset( $hero_pool[0] ) ? get_permalink( $hero_pool[0]->ID ) : '#',
-	),
-	array(
-		'title'   => isset( $hero_pool[1] ) ? $hero_pool[1]->post_title : 'آرایش جدید پایگاه‌های راداری پیرامونی و دلالت‌های آن بر بازدارندگی دفاعی',
-		'excerpt' => isset( $hero_pool[1] ) && ! empty( $hero_pool[1]->post_excerpt ) ? $hero_pool[1]->post_excerpt : 'ارزیابی استقرار رادارهای بردبلند حاکی از پیاده‌سازی گام‌به‌گام شبکه دفاع موشکی منطقه‌ای توسط ائتلاف‌های فرامنطقه‌ای است.',
-		'author'  => $s1_author['name'],
-		'desk'    => $s1_author['desk'],
-		'avatar'  => $s1_author['avatar'],
-		'image'   => isset( $hero_pool[1] ) ? $get_post_image( $hero_pool[1], 'assets/images/situation-room/air-defense-radar.webp' ) : set_url_scheme( get_template_directory_uri() . '/assets/images/situation-room/air-defense-radar.webp', 'https' ),
-		'url'     => isset( $hero_pool[1] ) ? get_permalink( $hero_pool[1]->ID ) : '#',
-	),
-	array(
-		'title'   => isset( $hero_pool[2] ) ? $hero_pool[2]->post_title : 'موازنه قدرت در قفقاز جنوبی؛ واکاوی سناریوهای بازطراحی مرزهای ژئوپلیتیک',
-		'excerpt' => isset( $hero_pool[2] ) && ! empty( $hero_pool[2]->post_excerpt ) ? $hero_pool[2]->post_excerpt : 'تحولات ماه‌های اخیر نشان می‌دهد مناقشه بر سر دالان‌های مواصلاتی وارد فاز چانه‌زنی‌های اقتصادی و تعهدات الزام‌آور حقوقی شده است.',
-		'author'  => $s2_author['name'],
-		'desk'    => $s2_author['desk'],
-		'avatar'  => $s2_author['avatar'],
-		'image'   => isset( $hero_pool[2] ) ? $get_post_image( $hero_pool[2], 'assets/images/demo/posts/hero__________.jpg' ) : set_url_scheme( get_template_directory_uri() . '/assets/images/demo/posts/hero__________.jpg', 'https' ),
-		'url'     => isset( $hero_pool[2] ) ? get_permalink( $hero_pool[2]->ID ) : '#',
-	),
+// ۱. هیرو: اسلایدهای اصلی + ۱ تحلیل دوم + پالس‌های سریع
+$hero_pool          = $sr_hero_enabled ? revayat_sr_query_section_posts( 'hero', $hero_slides_count + 1 + $hero_pulses_count ) : array();
+$hero_default_imgs  = array(
+	'assets/images/demo/posts/hero______.jpg',
+	'assets/images/situation-room/air-defense-radar.webp',
+	'assets/images/demo/posts/hero__________.jpg',
+	'assets/images/demo/posts/اقتصادایران-ak1549-ak3280-1200x800-1024x683.webp',
+	'assets/images/situation-room/signals-intelligence.webp',
+	'assets/images/demo/posts/جنگ+ایران+آمریکا+مذاکرات+پاکستان.webp',
 );
+$hero_slides_data = array();
+for ( $i = 0; $i < $hero_slides_count; $i++ ) {
+	$h_post      = $hero_pool[ $i ] ?? null;
+	$author_data = $get_post_author_info( $h_post, 'شورای تحلیل اتاق وضعیت', 'میز مطالعات راهبردی' );
+	$fallback    = $hero_default_imgs[ $i % count( $hero_default_imgs ) ];
+	$hero_slides_data[] = array(
+		'title'   => $h_post ? $h_post->post_title : 'برآورد تحولات راهبردی و تغییر سناریوهای موازنه منطقه‌ای',
+		'excerpt' => ( $h_post && ! empty( $h_post->post_excerpt ) ) ? $h_post->post_excerpt : ( $h_post ? wp_trim_words( $h_post->post_content, 24 ) : 'واکاوی روندهای کلان و سناریوهای پیش‌رو در اتاق وضعیت.' ),
+		'author'  => $author_data['name'],
+		'desk'    => $author_data['desk'],
+		'avatar'  => $author_data['avatar'],
+		'image'   => $get_post_image( $h_post, $fallback ),
+		'url'     => $h_post ? get_permalink( $h_post->ID ) : '#',
+	);
+}
 
+$sub_post     = $hero_pool[ $hero_slides_count ] ?? null;
+$sub_author   = $get_post_author_info( $sub_post, 'میز تحلیل اقتصادی', 'امروز • ۱۲ دقیقه' );
 $sub_featured = array(
-	'title'  => isset( $hero_pool[3] ) ? $hero_pool[3]->post_title : 'واکاوی اثرات بازتوزیع یارانه‌ها بر الگوی مصرف خانوارهای شهری',
+	'title'  => $sub_post ? $sub_post->post_title : 'واکاوی اثرات بازتوزیع یارانه‌ها بر الگوی مصرف خانوارهای شهری',
 	'author' => $sub_author['name'],
 	'desk'   => $sub_author['desk'],
 	'avatar' => $sub_author['avatar'],
-	'image'  => isset( $hero_pool[3] ) ? $get_post_image( $hero_pool[3], 'assets/images/demo/posts/اقتصادایران-ak1549-ak3280-1200x800-1024x683.webp' ) : set_url_scheme( get_template_directory_uri() . '/assets/images/demo/posts/اقتصادایران-ak1549-ak3280-1200x800-1024x683.webp', 'https' ),
-	'url'    => isset( $hero_pool[3] ) ? get_permalink( $hero_pool[3]->ID ) : '#',
+	'image'  => $get_post_image( $sub_post, $hero_default_imgs[3] ),
+	'url'    => $sub_post ? get_permalink( $sub_post->ID ) : '#',
 );
 
-$pulse_1 = array(
-	'title' => isset( $hero_pool[4] ) ? $hero_pool[4]->post_title : 'تغییر ترتیبات امنیتی در زیرساخت‌های پردازشی کشورهای همسایه',
-	'desk'  => $p1_author['desk'],
-	'image' => isset( $hero_pool[4] ) ? $get_post_image( $hero_pool[4], 'assets/images/situation-room/signals-intelligence.webp' ) : set_url_scheme( get_template_directory_uri() . '/assets/images/situation-room/signals-intelligence.webp', 'https' ),
-	'url'   => isset( $hero_pool[4] ) ? get_permalink( $hero_pool[4]->ID ) : '#',
-);
-
-$pulse_2 = array(
-	'title' => isset( $hero_pool[5] ) ? $hero_pool[5]->post_title : 'الگوی جدید میانجی‌گری همسایه شرقی در مدیریت بحران‌های مرزی',
-	'desk'  => $p2_author['desk'],
-	'image' => isset( $hero_pool[5] ) ? $get_post_image( $hero_pool[5], 'assets/images/demo/posts/جنگ+ایران+آمریکا+مذاکرات+پاکستان.webp' ) : set_url_scheme( get_template_directory_uri() . '/assets/images/demo/posts/جنگ+ایران+آمریکا+مذاکرات+پاکستان.webp', 'https' ),
-	'url'   => isset( $hero_pool[5] ) ? get_permalink( $hero_pool[5]->ID ) : '#',
-);
+$hero_pulses = array();
+for ( $p = 0; $p < $hero_pulses_count; $p++ ) {
+	$p_idx    = $hero_slides_count + 1 + $p;
+	$p_post   = $hero_pool[ $p_idx ] ?? null;
+	$p_author = $get_post_author_info( $p_post, 'کارگروه رصد', '۳ ساعت پیش' );
+	$fallback = $hero_default_imgs[ ( 4 + $p ) % count( $hero_default_imgs ) ];
+	$hero_pulses[] = array(
+		'title' => $p_post ? $p_post->post_title : 'گزارش رصد تحولات فوری اتاق وضعیت',
+		'desk'  => $p_author['desk'],
+		'image' => $get_post_image( $p_post, $fallback ),
+		'url'   => $p_post ? get_permalink( $p_post->ID ) : '#',
+	);
+}
 
 // ۲. دیده‌بان: ۶ کارت برای اسلایدر افقی
 $monitoring_cards = array(
@@ -235,15 +204,15 @@ $monitoring_cards = array(
 	),
 );
 
-// جایگزینی با پست‌های موجود دیده‌بان در صورت وجود
-if ( ! empty( $bulletins_by_type['monitoring'] ) ) {
-	foreach ( $bulletins_by_type['monitoring'] as $idx => $m_post ) {
-		if ( $idx >= 6 ) {
-			break;
-		}
-		$author_data               = $get_post_author_info( $m_post, 'کارگروه رصد', 'دیروز' );
-		$fallback_img              = $monitoring_cards[ $idx ]['image'] ?? 'assets/images/situation-room/satellite-observation.webp';
-		$monitoring_cards[ $idx ] = array(
+// جایگزینی با پست‌های واقعی دیده‌بان بر اساس تنظیمات Customizer
+$monitoring_posts = $sr_monitoring_enabled ? revayat_sr_query_section_posts( 'monitoring', $monitoring_count ) : array();
+if ( ! empty( $monitoring_posts ) ) {
+	$default_monitoring = $monitoring_cards;
+	$monitoring_cards   = array();
+	foreach ( $monitoring_posts as $idx => $m_post ) {
+		$author_data        = $get_post_author_info( $m_post, 'کارگروه رصد', 'دیروز' );
+		$fallback_img       = $default_monitoring[ $idx % count( $default_monitoring ) ]['image'] ?? 'assets/images/situation-room/satellite-observation.webp';
+		$monitoring_cards[] = array(
 			'title'   => $m_post->post_title,
 			'excerpt' => ! empty( $m_post->post_excerpt ) ? $m_post->post_excerpt : wp_trim_words( $m_post->post_content, 18 ),
 			'author'  => $author_data['name'],
@@ -253,6 +222,8 @@ if ( ! empty( $bulletins_by_type['monitoring'] ) ) {
 			'url'     => get_permalink( $m_post->ID ),
 		);
 	}
+} else {
+	$monitoring_cards = array_slice( $monitoring_cards, 0, $monitoring_count );
 }
 
 // ۳. آینده‌نگاری: ۲ کارت ماتریس سناریوخوانی
@@ -279,21 +250,22 @@ $foresight_items = array(
 	),
 );
 
-if ( ! empty( $bulletins_by_type['foresight'] ) ) {
-	foreach ( $bulletins_by_type['foresight'] as $idx => $f_post ) {
-		if ( $idx >= 2 ) {
-			break;
-		}
-		$author_data             = $get_post_author_info( $f_post, 'کارگروه آینده‌نگاری', 'افق ۶ ماهه' );
-		$b_sc                    = (string) get_post_meta( $f_post->ID, '_revayat_scenario_baseline', true );
-		$a_sc                    = (string) get_post_meta( $f_post->ID, '_revayat_scenario_alternative', true );
-		$h_sc                    = (string) get_post_meta( $f_post->ID, '_revayat_scenario_horizon', true );
-		$fallback_img            = $foresight_items[ $idx ]['image'] ?? 'assets/images/demo/posts/hero__________.jpg';
+$foresight_posts = $sr_foresight_enabled ? revayat_sr_query_section_posts( 'foresight', $foresight_count ) : array();
+if ( ! empty( $foresight_posts ) ) {
+	$default_foresight = $foresight_items;
+	$foresight_items   = array();
+	foreach ( $foresight_posts as $idx => $f_post ) {
+		$template_item     = $default_foresight[ $idx % count( $default_foresight ) ];
+		$author_data       = $get_post_author_info( $f_post, 'کارگروه آینده‌نگاری', 'افق ۶ ماهه' );
+		$b_sc              = (string) get_post_meta( $f_post->ID, '_revayat_scenario_baseline', true );
+		$a_sc              = (string) get_post_meta( $f_post->ID, '_revayat_scenario_alternative', true );
+		$h_sc              = (string) get_post_meta( $f_post->ID, '_revayat_scenario_horizon', true );
+		$fallback_img      = $template_item['image'] ?? 'assets/images/demo/posts/hero__________.jpg';
 
-		$foresight_items[ $idx ] = array(
+		$foresight_items[] = array(
 			'title'       => $f_post->post_title,
-			'baseline'    => ! empty( $b_sc ) ? $b_sc : $foresight_items[ $idx ]['baseline'],
-			'alternative' => ! empty( $a_sc ) ? $a_sc : $foresight_items[ $idx ]['alternative'],
+			'baseline'    => ! empty( $b_sc ) ? $b_sc : $template_item['baseline'],
+			'alternative' => ! empty( $a_sc ) ? $a_sc : $template_item['alternative'],
 			'author'      => $author_data['name'],
 			'horizon'     => ! empty( $h_sc ) ? $h_sc : $author_data['desk'],
 			'avatar'      => $author_data['avatar'],
@@ -301,6 +273,8 @@ if ( ! empty( $bulletins_by_type['foresight'] ) ) {
 			'url'         => get_permalink( $f_post->ID ),
 		);
 	}
+} else {
+	$foresight_items = array_slice( $foresight_items, 0, $foresight_count );
 }
 
 // ۴. مطالعات راهبردی: ۱ لید عریض + ۲ گزارش افقی
@@ -333,8 +307,8 @@ $strategic_duo = array(
 	),
 );
 
-if ( ! empty( $bulletins_by_type['strategic'] ) ) {
-	$s_posts = $bulletins_by_type['strategic'];
+$s_posts = $sr_strategic_enabled ? revayat_sr_query_section_posts( 'strategic', $strategic_count ) : array();
+if ( ! empty( $s_posts ) ) {
 	if ( isset( $s_posts[0] ) ) {
 		$author_data    = $get_post_author_info( $s_posts[0], 'دکتر رضا نصری', 'میز مطالعات راهبردی' );
 		$strategic_lead = array(
@@ -347,28 +321,27 @@ if ( ! empty( $bulletins_by_type['strategic'] ) ) {
 			'url'    => get_permalink( $s_posts[0]->ID ),
 		);
 	}
-	if ( isset( $s_posts[1] ) ) {
-		$author_data       = $get_post_author_info( $s_posts[1], 'کارگروه مطالعات', '۱۸ دقیقه مطالعه' );
-		$strategic_duo[0] = array(
-			'title'  => $s_posts[1]->post_title,
+	$default_duo   = $strategic_duo;
+	$strategic_duo = array();
+	$duo_limit     = max( 0, $strategic_count - 1 );
+	for ( $s_i = 1; $s_i <= $duo_limit; $s_i++ ) {
+		if ( ! isset( $s_posts[ $s_i ] ) ) {
+			break;
+		}
+		$sp              = $s_posts[ $s_i ];
+		$author_data     = $get_post_author_info( $sp, 'کارگروه مطالعات', '۱۸ دقیقه مطالعه' );
+		$fallback_duo    = $default_duo[ ( $s_i - 1 ) % count( $default_duo ) ]['image'];
+		$strategic_duo[] = array(
+			'title'  => $sp->post_title,
 			'author' => $author_data['name'],
 			'desk'   => $author_data['desk'],
 			'avatar' => $author_data['avatar'],
-			'image'  => $get_post_image( $s_posts[1], $strategic_duo[0]['image'] ),
-			'url'    => get_permalink( $s_posts[1]->ID ),
+			'image'  => $get_post_image( $sp, $fallback_duo ),
+			'url'    => get_permalink( $sp->ID ),
 		);
 	}
-	if ( isset( $s_posts[2] ) ) {
-		$author_data       = $get_post_author_info( $s_posts[2], 'کارگروه مطالعات', '۲۰ دقیقه مطالعه' );
-		$strategic_duo[1] = array(
-			'title'  => $s_posts[2]->post_title,
-			'author' => $author_data['name'],
-			'desk'   => $author_data['desk'],
-			'avatar' => $author_data['avatar'],
-			'image'  => $get_post_image( $s_posts[2], $strategic_duo[1]['image'] ),
-			'url'    => get_permalink( $s_posts[2]->ID ),
-		);
-	}
+} else {
+	$strategic_duo = array_slice( $strategic_duo, 0, max( 0, $strategic_count - 1 ) );
 }
 
 // ۵. پرونده ویژه: کاور + ۴ یادداشت متصل (بدون شماره)
@@ -408,8 +381,9 @@ $dossier_anchor = array(
 	),
 );
 
-if ( ! empty( $bulletins_by_type['dossier'] ) ) {
-	$d_post                   = $bulletins_by_type['dossier'][0];
+$dossier_posts = $sr_dossier_enabled ? revayat_sr_query_section_posts( 'dossier', 1 + $dossier_notes_count ) : array();
+if ( ! empty( $dossier_posts ) ) {
+	$d_post                   = $dossier_posts[0];
 	$author_data              = $get_post_author_info( $d_post, 'شورای تحلیل اتاق وضعیت', '۴ یادداشت متصل' );
 	$dossier_anchor['title']  = $d_post->post_title;
 	$dossier_anchor['desc']   = ! empty( $d_post->post_excerpt ) ? $d_post->post_excerpt : $dossier_anchor['desc'];
@@ -418,14 +392,31 @@ if ( ! empty( $bulletins_by_type['dossier'] ) ) {
 	$dossier_anchor['avatar'] = $author_data['avatar'];
 	$dossier_anchor['image']  = $get_post_image( $d_post, $dossier_anchor['image'] );
 	$dossier_anchor['url']    = get_permalink( $d_post->ID );
+
+	if ( count( $dossier_posts ) > 1 ) {
+		$default_notes           = $dossier_anchor['notes'];
+		$dossier_anchor['notes'] = array();
+		for ( $dn = 1; $dn < count( $dossier_posts ) && $dn <= $dossier_notes_count; $dn++ ) {
+			$n_post   = $dossier_posts[ $dn ];
+			$n_author = $get_post_author_info( $n_post, 'شورای تحلیل', '۱۲ دقیقه مطالعه' );
+			$fallback = $default_notes[ ( $dn - 1 ) % count( $default_notes ) ]['image'];
+			$dossier_anchor['notes'][] = array(
+				'title' => $n_post->post_title,
+				'meta'  => $n_author['desk'],
+				'image' => $get_post_image( $n_post, $fallback ),
+				'url'   => get_permalink( $n_post->ID ),
+			);
+		}
+	}
 }
 
 $connected_post_ids = array( 478, 473, 466, 480 );
 foreach ( $dossier_anchor['notes'] as $n_k => $n_v ) {
-	if ( isset( $connected_post_ids[ $n_k ] ) && get_post_status( $connected_post_ids[ $n_k ] ) ) {
+	if ( '#' === ( $n_v['url'] ?? '#' ) && isset( $connected_post_ids[ $n_k ] ) && get_post_status( $connected_post_ids[ $n_k ] ) ) {
 		$dossier_anchor['notes'][ $n_k ]['url'] = get_permalink( $connected_post_ids[ $n_k ] );
 	}
 }
+$dossier_anchor['notes'] = array_slice( $dossier_anchor['notes'], 0, $dossier_notes_count );
 
 $archive_url = get_post_type_archive_link( 'situation_room' );
 ?>
@@ -433,31 +424,34 @@ $archive_url = get_post_type_archive_link( 'situation_room' );
 <section class="rv-situation-experience situation-room-shell" id="archive-situation-room">
 	<div class="container">
 
-		<!-- نوار اختصاصی بالای پرتال اتاق وضعیت -->
-		<header class="sr-topbar-strip">
-			<div class="sr-topbar-strip__brand">
-				<div class="sr-emblem" aria-hidden="true">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-						<circle cx="12" cy="12" r="10"/>
-						<path d="m12 12 5-3"/>
-						<path d="M12 2a10 10 0 0 1 10 10"/>
-					</svg>
+		<?php if ( $sr_topbar_enabled ) : ?>
+			<!-- نوار اختصاصی بالای پرتال اتاق وضعیت -->
+			<header class="sr-topbar-strip">
+				<div class="sr-topbar-strip__brand">
+					<div class="sr-emblem" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<circle cx="12" cy="12" r="10"/>
+							<path d="m12 12 5-3"/>
+							<path d="M12 2a10 10 0 0 1 10 10"/>
+						</svg>
+					</div>
+					<div class="sr-title-wrap">
+						<h1 class="sr-brand-title"><?php echo esc_html( (string) revayat_sr_setting( 'topbar_title' ) ); ?></h1>
+						<span class="sr-brand-subtitle"><?php echo esc_html( (string) revayat_sr_setting( 'topbar_sub' ) ); ?></span>
+					</div>
 				</div>
-				<div class="sr-title-wrap">
-					<h1 class="sr-brand-title"><?php esc_html_e( 'اتاق وضعیت', 'revayatiran' ); ?></h1>
-					<span class="sr-brand-subtitle"><?php esc_html_e( 'سامانه رصد و ارزیابی مسائل اولویت‌دار', 'revayatiran' ); ?></span>
-				</div>
-			</div>
 
-			<div class="sr-vip-tag">
-				<span class="red-dot" aria-hidden="true"></span>
-				<span><?php esc_html_e( 'بخش اختصاصی اعضای پژوهشگر', 'revayatiran' ); ?></span>
-			</div>
-		</header>
+				<div class="sr-vip-tag">
+					<span class="red-dot" aria-hidden="true"></span>
+					<span><?php echo esc_html( (string) revayat_sr_setting( 'topbar_badge' ) ); ?></span>
+				</div>
+			</header>
+		<?php endif; ?>
 
 		<!-- بدنه اصلی ماگازینی پرتال اتاق وضعیت -->
 		<div class="sr-hub-shell">
 
+			<?php if ( $sr_hero_enabled ) : ?>
 			<!-- ══════════════════════════════════════════════════
 			     ۱. هیرو سکشن نامتقارن (عکس باز و چشم‌نواز + کپشن داک‌شده)
 			     ══════════════════════════════════════════════════ -->
@@ -533,40 +527,32 @@ $archive_url = get_post_type_archive_link( 'situation_room' );
 						</div>
 					</a>
 
-					<!-- پالس سریع ۱ -->
-					<a href="<?php echo esc_url( $pulse_1['url'] ); ?>" class="hero-pulse-card">
-						<div class="pulse-card-text">
-							<h4 class="pulse-card-title"><?php echo esc_html( $pulse_1['title'] ); ?></h4>
-							<span class="author-meta-sub"><?php echo esc_html( $pulse_1['desk'] ); ?></span>
-						</div>
-						<div style="width: 80px; flex-shrink: 0; border-radius: 8px; overflow: hidden;" class="ratio-16-9">
-							<img src="<?php echo esc_url( $pulse_1['image'] ); ?>" alt="<?php echo esc_attr( $pulse_1['title'] ); ?>" loading="lazy">
-						</div>
-					</a>
-
-					<!-- پالس سریع ۲ -->
-					<a href="<?php echo esc_url( $pulse_2['url'] ); ?>" class="hero-pulse-card">
-						<div class="pulse-card-text">
-							<h4 class="pulse-card-title"><?php echo esc_html( $pulse_2['title'] ); ?></h4>
-							<span class="author-meta-sub"><?php echo esc_html( $pulse_2['desk'] ); ?></span>
-						</div>
-						<div style="width: 80px; flex-shrink: 0; border-radius: 8px; overflow: hidden;" class="ratio-16-9">
-							<img src="<?php echo esc_url( $pulse_2['image'] ); ?>" alt="<?php echo esc_attr( $pulse_2['title'] ); ?>" loading="lazy">
-						</div>
-					</a>
+					<?php foreach ( $hero_pulses as $pulse_item ) : ?>
+						<a href="<?php echo esc_url( $pulse_item['url'] ); ?>" class="hero-pulse-card">
+							<div class="pulse-card-text">
+								<h4 class="pulse-card-title"><?php echo esc_html( $pulse_item['title'] ); ?></h4>
+								<span class="author-meta-sub"><?php echo esc_html( $pulse_item['desk'] ); ?></span>
+							</div>
+							<div style="width: 80px; flex-shrink: 0; border-radius: 8px; overflow: hidden;" class="ratio-16-9">
+								<img src="<?php echo esc_url( $pulse_item['image'] ); ?>" alt="<?php echo esc_attr( $pulse_item['title'] ); ?>" loading="lazy">
+							</div>
+						</a>
+					<?php endforeach; ?>
 				</div>
 
 			</section>
+			<?php endif; ?>
 
 
+			<?php if ( $sr_monitoring_enabled ) : ?>
 			<!-- ══════════════════════════════════════════════════
-			     ۲. بخش دیده‌بان (اسلایدر افقی ۶ کارتی با اسکرول هموار)
+			     ۲. بخش دیده‌بان (اسلایدر افقی با اسکرول هموار)
 			     ══════════════════════════════════════════════════ -->
 			<section aria-labelledby="section-monitoring-title">
 				<div class="section-header">
 					<div class="section-title-wrap">
-						<h2 class="section-title" id="section-monitoring-title"><?php esc_html_e( 'دیده‌بان', 'revayatiran' ); ?></h2>
-						<p class="section-subtitle"><?php esc_html_e( 'روندنگاری و رصد مسائل اولویت‌دار تحولات جاری', 'revayatiran' ); ?></p>
+						<h2 class="section-title" id="section-monitoring-title"><?php echo esc_html( (string) revayat_sr_setting( 'monitoring_title' ) ); ?></h2>
+						<p class="section-subtitle"><?php echo esc_html( (string) revayat_sr_setting( 'monitoring_subtitle' ) ); ?></p>
 					</div>
 					<div class="section-actions-group">
 						<!-- قبلی (حرکت به راست در RTL) -->
@@ -581,7 +567,7 @@ $archive_url = get_post_type_archive_link( 'situation_room' );
 								<path d="M15 18l-6-6 6-6"/>
 							</svg>
 						</button>
-						<a href="<?php echo esc_url( add_query_arg( 'bulletin_type', 'دیده‌بان', $archive_url ) ); ?>" class="link-archive"><?php esc_html_e( 'مشاهده همه ←', 'revayatiran' ); ?></a>
+						<a href="<?php echo esc_url( add_query_arg( 'bulletin_type', (string) revayat_sr_setting( 'monitoring_bulletin_type' ), $archive_url ) ); ?>" class="link-archive"><?php echo esc_html( (string) revayat_sr_setting( 'monitoring_archive_label' ) ); ?></a>
 					</div>
 				</div>
 
@@ -612,18 +598,20 @@ $archive_url = get_post_type_archive_link( 'situation_room' );
 					</div>
 				</div>
 			</section>
+			<?php endif; ?>
 
 
+			<?php if ( $sr_foresight_enabled ) : ?>
 			<!-- ══════════════════════════════════════════════════
 			     ۳. بخش آینده‌نگاری (ماتریس تصمیم و سناریوخوانی مقایسه‌ای)
 			     ══════════════════════════════════════════════════ -->
 			<section aria-labelledby="section-foresight-title">
 				<div class="section-header">
 					<div class="section-title-wrap">
-						<h2 class="section-title" id="section-foresight-title"><?php esc_html_e( 'آینده‌نگاری', 'revayatiran' ); ?></h2>
-						<p class="section-subtitle"><?php esc_html_e( 'سناریوخوانی تحولات، ارزیابی عدم‌قطعیت‌ها و پیش‌بینی افق‌های پیش‌رو', 'revayatiran' ); ?></p>
+						<h2 class="section-title" id="section-foresight-title"><?php echo esc_html( (string) revayat_sr_setting( 'foresight_title' ) ); ?></h2>
+						<p class="section-subtitle"><?php echo esc_html( (string) revayat_sr_setting( 'foresight_subtitle' ) ); ?></p>
 					</div>
-					<a href="<?php echo esc_url( add_query_arg( 'bulletin_type', 'آینده‌نگاری', $archive_url ) ); ?>" class="link-archive"><?php esc_html_e( 'آرشیو سناریوخوانی‌ها ←', 'revayatiran' ); ?></a>
+					<a href="<?php echo esc_url( add_query_arg( 'bulletin_type', (string) revayat_sr_setting( 'foresight_bulletin_type' ), $archive_url ) ); ?>" class="link-archive"><?php echo esc_html( (string) revayat_sr_setting( 'foresight_archive_label' ) ); ?></a>
 				</div>
 
 				<div class="foresight-matrix-grid">
@@ -667,18 +655,20 @@ $archive_url = get_post_type_archive_link( 'situation_room' );
 					<?php endforeach; ?>
 				</div>
 			</section>
+			<?php endif; ?>
 
 
+			<?php if ( $sr_strategic_enabled ) : ?>
 			<!-- ══════════════════════════════════════════════════
-			     ۴. مطالعات راهبردی (۱ لید عریض + ۲ گزارش افقی)
+			     ۴. مطالعات راهبردی (۱ لید عریض + گزارش‌های افقی)
 			     ══════════════════════════════════════════════════ -->
 			<section aria-labelledby="section-strategic-title">
 				<div class="section-header">
 					<div class="section-title-wrap">
-						<h2 class="section-title" id="section-strategic-title"><?php esc_html_e( 'مطالعات راهبردی', 'revayatiran' ); ?></h2>
-						<p class="section-subtitle"><?php esc_html_e( 'تحلیل‌های عمیق ساختاری و ارزیابی کلان تحولات منطقه‌ای', 'revayatiran' ); ?></p>
+						<h2 class="section-title" id="section-strategic-title"><?php echo esc_html( (string) revayat_sr_setting( 'strategic_title' ) ); ?></h2>
+						<p class="section-subtitle"><?php echo esc_html( (string) revayat_sr_setting( 'strategic_subtitle' ) ); ?></p>
 					</div>
-					<a href="<?php echo esc_url( add_query_arg( 'bulletin_type', 'مطالعات راهبردی', $archive_url ) ); ?>" class="link-archive"><?php esc_html_e( 'مخزن مطالعات راهبردی ←', 'revayatiran' ); ?></a>
+					<a href="<?php echo esc_url( add_query_arg( 'bulletin_type', (string) revayat_sr_setting( 'strategic_bulletin_type' ), $archive_url ) ); ?>" class="link-archive"><?php echo esc_html( (string) revayat_sr_setting( 'strategic_archive_label' ) ); ?></a>
 				</div>
 
 				<div class="strategic-magazine-flow">
@@ -730,18 +720,20 @@ $archive_url = get_post_type_archive_link( 'situation_room' );
 					</div>
 				</div>
 			</section>
+			<?php endif; ?>
 
 
+			<?php if ( $sr_dossier_enabled ) : ?>
 			<!-- ══════════════════════════════════════════════════
 			     ۵. پرونده ویژه اتاق وضعیت (هدینگ بزرگ با سربرگ استاندارد)
 			     ══════════════════════════════════════════════════ -->
 			<section aria-labelledby="section-dossier-title">
 				<div class="section-header">
 					<div class="section-title-wrap">
-						<h2 class="section-title" id="section-dossier-title"><?php esc_html_e( 'پرونده ویژه اتاق وضعیت', 'revayatiran' ); ?></h2>
-						<p class="section-subtitle"><?php esc_html_e( 'واکاوی عمیق، چندوجهی و اسنادی مسائل راهبردی اولویت‌دار', 'revayatiran' ); ?></p>
+						<h2 class="section-title" id="section-dossier-title"><?php echo esc_html( (string) revayat_sr_setting( 'dossier_title' ) ); ?></h2>
+						<p class="section-subtitle"><?php echo esc_html( (string) revayat_sr_setting( 'dossier_subtitle' ) ); ?></p>
 					</div>
-					<a href="<?php echo esc_url( add_query_arg( 'bulletin_type', 'پرونده ویژه', $archive_url ) ); ?>" class="link-archive"><?php esc_html_e( 'آرشیو پرونده‌های ویژه ←', 'revayatiran' ); ?></a>
+					<a href="<?php echo esc_url( add_query_arg( 'bulletin_type', (string) revayat_sr_setting( 'dossier_bulletin_type' ), $archive_url ) ); ?>" class="link-archive"><?php echo esc_html( (string) revayat_sr_setting( 'dossier_archive_label' ) ); ?></a>
 				</div>
 
 				<div class="dossier-anchor-block">
@@ -783,6 +775,7 @@ $archive_url = get_post_type_archive_link( 'situation_room' );
 					</div>
 				</div>
 			</section>
+			<?php endif; ?>
 
 		</div>
 	</div>
@@ -803,7 +796,7 @@ $archive_url = get_post_type_archive_link( 'situation_room' );
 	var avatarEl = document.getElementById('heroAvatar');
 	var heroStage = document.getElementById('heroLeadStage');
 	var heroTimer = null;
-	var HERO_INTERVAL = 5000;
+	var HERO_INTERVAL = <?php echo (int) $hero_autoplay_ms; ?>;
 
 	function updateHeroDisplay(idx) {
 		if (!heroSlides || !heroSlides.length) return;
@@ -834,6 +827,7 @@ $archive_url = get_post_type_archive_link( 'situation_room' );
 
 	function startHeroAutoplay() {
 		stopHeroAutoplay();
+		if (HERO_INTERVAL <= 0 || !heroSlides || heroSlides.length < 2) return;
 		heroTimer = setInterval(function() {
 			updateHeroDisplay(currentHeroIdx + 1);
 		}, HERO_INTERVAL);
@@ -868,7 +862,7 @@ $archive_url = get_post_type_archive_link( 'situation_room' );
 	var track = document.getElementById('monitoringTrack');
 	var trackWrap = document.getElementById('monitoringTrackWrap');
 	var monitoringTimer = null;
-	var MONITORING_INTERVAL = 3800;
+	var MONITORING_INTERVAL = <?php echo (int) $monitoring_autoplay; ?>;
 
 	function getStep() {
 		if (!track) return 340;
@@ -892,6 +886,7 @@ $archive_url = get_post_type_archive_link( 'situation_room' );
 
 	function startMonitoringAutoplay() {
 		stopMonitoringAutoplay();
+		if (MONITORING_INTERVAL <= 0 || !track) return;
 		monitoringTimer = setInterval(autoScrollMonitoring, MONITORING_INTERVAL);
 	}
 

@@ -206,11 +206,16 @@ function revayat_theme_setting( string $key ) {
 
 function revayat_customize_register( $manager ): void {
     revayat_register_query_control_class();
-    $manager->add_panel( 'revayat_theme', array( 'title' => 'تنظیمات قالب روایت ایران', 'priority' => 30 ) );
+    if ( ! current_user_can( 'manage_options' ) ) {
+        foreach ( array( 'custom_css', 'title_tagline', 'static_front_page' ) as $admin_section ) {
+            $manager->remove_section( $admin_section );
+        }
+    }
+    $manager->add_panel( 'revayat_theme', array( 'title' => 'تنظیمات قالب روایت ایران', 'priority' => 30, 'capability' => 'manage_options' ) );
     $manager->add_panel( 'revayat_home', array( 'title' => 'روایت ایران — صفحه اصلی', 'description' => 'تنظیمات مستقل هشت سکشن صفحه اصلی؛ کوئری‌ها به افزونه مکمل نیاز دارند. مخفی‌سازی اتاق وضعیت مجوز دسترسی آن را تغییر نمی‌دهد.', 'priority' => 31 ) );
-    $manager->add_section( 'revayat_general', array( 'title' => 'ظاهر عمومی سایت', 'panel' => 'revayat_theme' ) );
+    $manager->add_section( 'revayat_general', array( 'title' => 'ظاهر عمومی سایت', 'panel' => 'revayat_theme', 'capability' => 'manage_options' ) );
     // A native link section avoids unsupported nested panels.
-    $manager->add_section( 'revayat_home_link', array( 'title' => 'مدیریت صفحه اصلی', 'panel' => 'revayat_theme' ) );
+    $manager->add_section( 'revayat_home_link', array( 'title' => 'مدیریت صفحه اصلی', 'panel' => 'revayat_theme', 'capability' => 'manage_options' ) );
     $manager->add_setting( 'revayat_home_link', array( 'sanitize_callback' => 'sanitize_text_field' ) );
     $manager->add_control( 'revayat_home_link', array( 'section' => 'revayat_home_link', 'type' => 'hidden', 'description' => 'از دکمه مدیریت صفحه اصلی برای ورود به تنظیمات هشت سکشن استفاده کنید.' ) );
     foreach ( revayat_home_sections() as $section => $info ) {
@@ -241,6 +246,7 @@ function revayat_customize_register( $manager ): void {
         'title'       => __( 'درباره ما و شبکه‌های اجتماعی فوتر', 'revayatiran' ),
         'panel'       => 'revayat_theme',
         'priority'    => 35,
+        'capability'  => 'manage_options',
         'description' => __( 'تنظیمات ستون معرفی فوتر شامل لوگو، متن درباره ما و پیوندهای شبکه‌های اجتماعی رسانه.', 'revayatiran' ),
     ) );
 
@@ -306,6 +312,7 @@ function revayat_customize_register( $manager ): void {
         'title'       => __( 'قوانین و مقررات سایت', 'revayatiran' ),
         'panel'       => 'revayat_theme',
         'priority'    => 36,
+        'capability'  => 'manage_options',
         'description' => __( 'مدیریت فعال‌سازی، انتخاب برگه یا متن اختصاصی قوانین و مقررات پلتفرم.', 'revayatiran' ),
     ) );
 
@@ -358,7 +365,7 @@ function revayat_customize_register( $manager ): void {
         'type'        => 'dropdown-pages',
     ) );
 
-    // ۴. متن اختصاصی قوانین
+    // ۴. متن اختصاصی قوانین عمومی
     $manager->add_setting( 'revayat_terms_content', array(
         'default'           => '',
         'type'              => 'theme_mod',
@@ -367,13 +374,51 @@ function revayat_customize_register( $manager ): void {
         'transport'         => 'refresh',
     ) );
     $manager->add_control( 'revayat_terms_content', array(
-        'label'       => __( 'متن مستقیم قوانین و مقررات', 'revayatiran' ),
-        'description' => __( 'متن یا کدهای HTML قوانین برای نمایش در پاپ‌آپ داخل فرم‌ها (در صورت انتخاب گزینه متن اختصاصی).', 'revayatiran' ),
+        'label'       => __( 'متن مستقیم قوانین و مقررات عمومی', 'revayatiran' ),
+        'description' => __( 'متن یا کدهای HTML قوانین عمومی سایت (در صورت انتخاب گزینه متن اختصاصی).', 'revayatiran' ),
+        'section'     => 'revayat_terms',
+        'type'        => 'textarea',
+        'input_attrs' => array(
+            'rows'        => 8,
+            'placeholder' => __( 'متن کامل قوانین و مقررات را اینجا وارد کنید...', 'revayatiran' ),
+        ),
+    ) );
+
+    // ۵. متن قوانین اختصاصی اتاق وضعیت
+    $manager->add_setting( 'revayat_terms_situation_content', array(
+        'default'           => function_exists( 'revayat_default_situation_room_terms_text' ) ? revayat_default_situation_room_terms_text() : '',
+        'type'              => 'theme_mod',
+        'capability'        => 'edit_theme_options',
+        'sanitize_callback' => 'wp_kses_post',
+        'transport'         => 'refresh',
+    ) );
+    $manager->add_control( 'revayat_terms_situation_content', array(
+        'label'       => __( 'قوانین عضویت و استفاده از محتوای اختصاصی اتاق وضعیت', 'revayatiran' ),
+        'description' => __( 'متن کامل قوانین اتاق وضعیت؛ هر زمان می‌توانید آن را مستقیماً در این کادر ویرایش و ذخیره کنید.', 'revayatiran' ),
         'section'     => 'revayat_terms',
         'type'        => 'textarea',
         'input_attrs' => array(
             'rows'        => 12,
-            'placeholder' => __( 'متن کامل قوانین و مقررات را اینجا وارد کنید...', 'revayatiran' ),
+            'placeholder' => __( 'متن قوانین اتاق وضعیت را اینجا وارد کنید...', 'revayatiran' ),
+        ),
+    ) );
+
+    // ۶. متن قوانین همکاری در شبکه تحلیلگران
+    $manager->add_setting( 'revayat_terms_analyst_content', array(
+        'default'           => function_exists( 'revayat_default_analyst_terms_text' ) ? revayat_default_analyst_terms_text() : '',
+        'type'              => 'theme_mod',
+        'capability'        => 'edit_theme_options',
+        'sanitize_callback' => 'wp_kses_post',
+        'transport'         => 'refresh',
+    ) );
+    $manager->add_control( 'revayat_terms_analyst_content', array(
+        'label'       => __( 'قوانین همکاری در شبکه تحلیلگران اتاق وضعیت', 'revayatiran' ),
+        'description' => __( 'متن کامل قوانین شبکه تحلیلگران؛ هر زمان می‌توانید آن را مستقیماً در این کادر ویرایش و ذخیره کنید.', 'revayatiran' ),
+        'section'     => 'revayat_terms',
+        'type'        => 'textarea',
+        'input_attrs' => array(
+            'rows'        => 14,
+            'placeholder' => __( 'متن قوانین شبکه تحلیلگران را اینجا وارد کنید...', 'revayatiran' ),
         ),
     ) );
 }
