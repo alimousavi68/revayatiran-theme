@@ -55,9 +55,17 @@ if (!function_exists('revayat_enqueue_assets')) {
         }
         if (is_page_template('page-templates/template-dashboard.php')) {
             wp_enqueue_script('revayat-member-portal', REVAYAT_THEME_URI . '/assets/js/member-portal.js', [], $get_asset_version('/assets/js/member-portal.js'), ['strategy' => 'defer', 'in_footer' => true]);
-            wp_localize_script('revayat-member-portal', 'revayatMember', ['endpoint' => admin_url('admin-ajax.php'), 'statusNonce' => wp_create_nonce('rv_application_status')]);
+            $note_limits = class_exists('Revayat_Companion_Note_Media')
+                ? Revayat_Companion_Note_Media::limits()
+                : ['max_bytes' => MB_IN_BYTES, 'max_inline' => 4, 'min_dimension' => 300, 'max_dimension' => 2000, 'max_pixels' => 4000000, 'allowed_mimes' => ['image/jpeg', 'image/png', 'image/webp']];
+            wp_localize_script('revayat-member-portal', 'revayatMember', [
+                'endpoint'       => admin_url('admin-ajax.php'),
+                'statusNonce'    => wp_create_nonce('rv_application_status'),
+                'noteMediaNonce' => wp_create_nonce('rv_member_note_media'),
+                'noteLimits'     => $note_limits,
+            ]);
         }
-        $analysts_experience_pages = is_singular(['analyst_post', 'person']) || is_post_type_archive('analyst_post') || is_tax('analyst_field') || is_page_template('page-templates/template-dashboard.php');
+        $analysts_experience_pages = is_singular(['analyst_post', 'person']) || is_post_type_archive('analyst_post') || is_tax(['analyst_field', 'analyst_tag']) || is_page_template('page-templates/template-dashboard.php');
         if ($analysts_experience_pages) {
             wp_enqueue_script('revayat-analysts-experience', REVAYAT_THEME_URI . '/assets/js/analysts-experience.js', [], $get_asset_version('/assets/js/analysts-experience.js'), ['strategy' => 'defer', 'in_footer' => true]);
         }

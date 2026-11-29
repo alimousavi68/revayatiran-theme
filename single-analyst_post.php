@@ -48,6 +48,9 @@ while ( have_posts() ) :
 	$archive_url   = get_post_type_archive_link( 'analyst_post' ) ?: home_url( '/analysts/' );
 	$field_terms   = taxonomy_exists( 'analyst_field' ) ? wp_get_object_terms( $post_id, 'analyst_field' ) : array();
 	$field_terms   = is_wp_error( $field_terms ) ? array() : $field_terms;
+	$tag_terms     = taxonomy_exists( 'analyst_tag' ) ? wp_get_object_terms( $post_id, 'analyst_tag' ) : array();
+	$tag_terms     = is_wp_error( $tag_terms ) ? array() : $tag_terms;
+	$hashtag_terms = array_merge( $field_terms, $tag_terms );
 
 	$can_rate  = class_exists( 'Revayat_Companion_Member_Policy' ) && Revayat_Companion_Member_Policy::can_rate( get_current_user_id(), $post_id );
 	$my_rating = $can_rate ? (int) get_user_meta( get_current_user_id(), '_revayat_vote_analyst_' . $post_id, true ) : 0;
@@ -126,11 +129,11 @@ while ( have_posts() ) :
 				</section>
 
 				<!-- برچسب‌های موضوعی با فرمت هشتگ (شماره ۴) -->
-				<?php if ( $field_terms ) : ?>
-					<div class="anx-article-hashtags" aria-label="<?php esc_attr_e( 'موضوعات این یادداشت', 'revayatiran' ); ?>">
+				<?php if ( ! empty( $hashtag_terms ) ) : ?>
+					<div class="anx-article-hashtags" aria-label="<?php esc_attr_e( 'موضوعات و برچسب‌های این یادداشت', 'revayatiran' ); ?>">
 						<span class="anx-article-hashtags__label"><i class="ph ph-hash"></i><?php esc_html_e( 'موضوعات مرتبط:', 'revayatiran' ); ?></span>
 						<div class="anx-article-hashtags__list">
-							<?php foreach ( $field_terms as $term ) :
+							<?php foreach ( $hashtag_terms as $term ) :
 								$term_link = get_term_link( $term );
 								if ( ! is_wp_error( $term_link ) ) : ?>
 									<a href="<?php echo esc_url( $term_link ); ?>" class="anx-hashtag-chip">

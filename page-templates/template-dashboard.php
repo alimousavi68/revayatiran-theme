@@ -40,7 +40,7 @@ get_header(); ?>
         </nav>
 
     </aside>
-    <section class="rv-member-main"><header class="rv-member-heading"><span>پنل شخصی</span><h1><?php echo esc_html( $title ); ?></h1><p><?php echo esc_html( 'profile' === $view ? 'اطلاعات حساب و نحوه معرفی خود را مدیریت کنید.' : 'از اینجا وضعیت و اقدام بعدی خود را دنبال کنید.' ); ?></p></header>
+    <section class="rv-member-main"><header class="rv-member-heading"><span>پنل شخصی</span><h1><?php echo esc_html( $title ); ?></h1><?php if ( 'note-edit' !== $view ) : ?><p><?php echo esc_html( 'profile' === $view ? 'اطلاعات حساب و نحوه معرفی خود را مدیریت کنید.' : 'از اینجا وضعیت و اقدام بعدی خود را دنبال کنید.' ); ?></p><?php endif; ?></header>
     <?php if ( $flash ) : ?><div class="rv-member-notice" role="status"><?php echo esc_html( $flash['message'] ); ?></div><?php endif; ?>
     <?php if ( isset( $_GET['notice'] ) ) : ?><p class="rv-member-notice" role="status"><?php echo esc_html( array( 'password_updated' => 'رمز عبور ذخیره شد.', 'invalid_password' => 'رمز و تکرار آن معتبر نیست.', 'notifications_read' => 'اعلان‌ها خوانده شدند.' )[ sanitize_key( $_GET['notice'] ) ] ?? 'وضعیت حساب به‌روزرسانی شد.' ); ?></p><?php endif; ?>
     <?php get_template_part( 'template-parts/member/' . ( in_array( $view, array( 'analyst-request', 'situation-access' ), true ) ? 'application' : $view ), null, array( 'user' => $user, 'view' => $view ) ); ?>

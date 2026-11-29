@@ -6,7 +6,7 @@ function revayat_css_view(): string {
     if (is_front_page() || is_home()) { return 'home'; }
     if (is_page_template('page-templates/template-dashboard.php')) { return 'dashboard'; }
     if (is_page_template('page-templates/template-auth.php')) { return 'auth'; }
-    if (is_post_type_archive('analyst_post') || is_tax('analyst_field')) { return 'analyst-archive'; }
+    if (is_post_type_archive('analyst_post') || is_tax(array('analyst_field', 'analyst_tag'))) { return 'analyst-archive'; }
     if (is_tax('person_author')) { return 'author-archive'; }
     if (is_post_type_archive('special_dossier') || is_tax('dossier_topic')) { return 'dossier-archive'; }
     if (is_post_type_archive('situation_room') || is_tax(array('security_level', 'situation_category'))) { return 'room-archive'; }
