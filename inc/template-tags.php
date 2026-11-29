@@ -130,7 +130,8 @@ if ( ! function_exists( 'revayat_get_post_origin_label' ) ) {
 			if ( taxonomy_exists( 'analyst_field' ) && has_term( '', 'analyst_field', $post_id ) ) {
 				return 'شبکه تحلیلگران';
 			}
-			if ( taxonomy_exists( 'security_level' ) && has_term( '', 'security_level', $post_id ) ) {
+			if ( ( taxonomy_exists( 'security_level' ) && has_term( '', 'security_level', $post_id ) )
+				|| ( taxonomy_exists( 'situation_category' ) && has_term( '', 'situation_category', $post_id ) ) ) {
 				return 'اتاق وضعیت';
 			}
 			if ( taxonomy_exists( 'observatory_badge' ) && has_term( '', 'observatory_badge', $post_id ) ) {

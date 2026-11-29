@@ -9,7 +9,7 @@ function revayat_css_view(): string {
     if (is_post_type_archive('analyst_post') || is_tax('analyst_field')) { return 'analyst-archive'; }
     if (is_tax('person_author')) { return 'author-archive'; }
     if (is_post_type_archive('special_dossier') || is_tax('dossier_topic')) { return 'dossier-archive'; }
-    if (is_post_type_archive('situation_room') || is_tax('security_level')) { return 'room-archive'; }
+    if (is_post_type_archive('situation_room') || is_tax(array('security_level', 'situation_category'))) { return 'room-archive'; }
     if (is_post_type_archive('media_observatory') || is_tax('observatory_badge')) { return 'observatory-archive'; }
     if (is_post_type_archive(['multimedia', 'person']) || is_tax('media_format')) { return 'media-archive'; }
     foreach (['special_dossier' => 'dossier', 'analyst_post' => 'analyst', 'person' => 'person',

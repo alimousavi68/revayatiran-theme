@@ -27,44 +27,49 @@ function revayat_sr_sections(): array {
 			'badge' => 'بخش اختصاصی اعضای پژوهشگر',
 		),
 		'hero'       => array(
-			'label'         => 'ویترین و هیرو',
-			'slides_count'  => 3,
-			'pulses_count'  => 2,
-			'bulletin_type' => '',
-			'autoplay_ms'   => 5000,
+			'label'              => 'ویترین و هیرو',
+			'slides_count'       => 3,
+			'pulses_count'       => 2,
+			'situation_category' => 'hero',
+			'bulletin_type'      => '',
+			'autoplay_ms'        => 5000,
 		),
 		'monitoring' => array(
-			'label'         => 'بخش دیده‌بان',
-			'title'         => 'دیده‌بان',
-			'subtitle'      => 'روندنگاری و رصد مسائل اولویت‌دار تحولات جاری',
-			'archive_label' => 'مشاهده همه ←',
-			'bulletin_type' => 'دیده‌بان',
-			'count'         => 6,
-			'autoplay_ms'   => 3800,
+			'label'              => 'بخش دیده‌بان',
+			'title'              => 'دیده‌بان',
+			'subtitle'           => 'روندنگاری و رصد مسائل اولویت‌دار تحولات جاری',
+			'archive_label'      => 'مشاهده همه ←',
+			'situation_category' => 'monitoring',
+			'bulletin_type'      => '',
+			'count'              => 6,
+			'autoplay_ms'        => 3800,
 		),
 		'foresight'  => array(
-			'label'         => 'بخش آینده‌نگاری',
-			'title'         => 'آینده‌نگاری',
-			'subtitle'      => 'سناریوخوانی تحولات، ارزیابی عدم‌قطعیت‌ها و پیش‌بینی افق‌های پیش‌رو',
-			'archive_label' => 'آرشیو سناریوخوانی‌ها ←',
-			'bulletin_type' => 'آینده‌نگاری',
-			'count'         => 4,
+			'label'              => 'بخش آینده‌نگاری',
+			'title'              => 'آینده‌نگاری',
+			'subtitle'           => 'سناریوخوانی تحولات، ارزیابی عدم‌قطعیت‌ها و پیش‌بینی افق‌های پیش‌رو',
+			'archive_label'      => 'آرشیو سناریوخوانی‌ها ←',
+			'situation_category' => 'foresight',
+			'bulletin_type'      => '',
+			'count'              => 4,
 		),
 		'strategic'  => array(
-			'label'         => 'بخش مطالعات راهبردی',
-			'title'         => 'مطالعات راهبردی',
-			'subtitle'      => 'تحلیل‌های عمیق ساختاری و ارزیابی کلان تحولات منطقه‌ای',
-			'archive_label' => 'مخزن مطالعات راهبردی ←',
-			'bulletin_type' => 'مطالعات راهبردی',
-			'count'         => 3,
+			'label'              => 'بخش مطالعات راهبردی',
+			'title'              => 'مطالعات راهبردی',
+			'subtitle'           => 'تحلیل‌های عمیق ساختاری و ارزیابی کلان تحولات منطقه‌ای',
+			'archive_label'      => 'مخزن مطالعات راهبردی ←',
+			'situation_category' => 'strategic',
+			'bulletin_type'      => '',
+			'count'              => 3,
 		),
 		'dossier'    => array(
-			'label'         => 'بخش پرونده ویژه',
-			'title'         => 'پرونده ویژه اتاق وضعیت',
-			'subtitle'      => 'واکاوی عمیق، چندوجهی و اسنادی مسائل راهبردی اولویت‌دار',
-			'archive_label' => 'آرشیو پرونده‌های ویژه ←',
-			'bulletin_type' => 'پرونده ویژه',
-			'notes_count'   => 4,
+			'label'              => 'بخش پرونده ویژه',
+			'title'              => 'پرونده ویژه اتاق وضعیت',
+			'subtitle'           => 'واکاوی عمیق، چندوجهی و اسنادی مسائل راهبردی اولویت‌دار',
+			'archive_label'      => 'آرشیو پرونده‌های ویژه ←',
+			'situation_category' => 'dossier',
+			'bulletin_type'      => '',
+			'notes_count'        => 4,
 		),
 	);
 }
@@ -84,6 +89,35 @@ function revayat_sr_post_type_choices(): array {
 			continue;
 		}
 		$choices[ $name ] = $obj->labels->singular_name . ' (' . $name . ')';
+	}
+
+	return $choices;
+}
+
+/**
+ * گزینه‌های دسته‌بندی اختصاصی اتاق وضعیت (تاکسونومی situation_category).
+ *
+ * @return array<string, string>
+ */
+function revayat_sr_situation_category_choices(): array {
+	$choices = array(
+		'' => 'همه دسته‌بندی‌های اتاق وضعیت',
+	);
+
+	if ( taxonomy_exists( 'situation_category' ) ) {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'situation_category',
+				'hide_empty' => false,
+				'orderby'    => 'term_id',
+				'order'      => 'ASC',
+			)
+		);
+		if ( ! is_wp_error( $terms ) && is_array( $terms ) ) {
+			foreach ( $terms as $term ) {
+				$choices[ $term->slug ] = $term->name;
+			}
+		}
 	}
 
 	return $choices;
@@ -171,11 +205,12 @@ function revayat_sr_customizer_schema(): array {
 		return $cached;
 	}
 
-	$sections         = revayat_sr_sections();
-	$post_types       = revayat_sr_post_type_choices();
-	$bulletin_types   = revayat_sr_bulletin_type_choices();
-	$security_levels  = revayat_sr_security_level_choices();
-	$categories       = revayat_sr_category_choices();
+	$sections              = revayat_sr_sections();
+	$post_types            = revayat_sr_post_type_choices();
+	$situation_categories  = revayat_sr_situation_category_choices();
+	$bulletin_types        = revayat_sr_bulletin_type_choices();
+	$security_levels       = revayat_sr_security_level_choices();
+	$categories            = revayat_sr_category_choices();
 	$orderby_choices  = array(
 		'date'       => 'تاریخ انتشار',
 		'modified'   => 'آخرین ویرایش',
@@ -236,13 +271,22 @@ function revayat_sr_customizer_schema(): array {
 			'default' => 'situation_room',
 		);
 
+		$schema[ $sec . '_situation_category' ] = array(
+			'section'     => $sec,
+			'label'       => 'دسته‌بندی متصل اتاق وضعیت',
+			'type'        => 'select',
+			'choices'     => $situation_categories,
+			'default'     => $info['situation_category'],
+			'description' => 'در صورت انتخاب «بولتن اتاق وضعیت»، مطالبی که سردبیر در این دسته تیک زده باشد در این سکشن نمایش داده می‌شوند.',
+		);
+
 		$schema[ $sec . '_bulletin_type' ] = array(
 			'section'     => $sec,
-			'label'       => 'گونه بولتن (برای بولتن اتاق وضعیت)',
+			'label'       => 'گونه بولتن (فیلتر اختیاری متا)',
 			'type'        => 'select',
 			'choices'     => $bulletin_types,
 			'default'     => $info['bulletin_type'],
-			'description' => 'در صورت انتخاب «اتاق وضعیت» به عنوان نوع محتوا، بر اساس این گونه فیلتر می‌شود.',
+			'description' => 'اختیاری؛ فقط در صورتی انتخاب کنید که بخواهید بر اساس متای قدیمی گونه بولتن هم فیلتر شود.',
 		);
 
 		$schema[ $sec . '_security_level' ] = array(
@@ -458,12 +502,13 @@ add_action( 'customize_register', 'revayat_sr_customize_register' );
  * @return array<int, WP_Post>
  */
 function revayat_sr_query_section_posts( string $section_key, int $limit = 6 ): array {
-	$post_type      = (string) revayat_sr_setting( $section_key . '_post_type' );
-	$bulletin_type  = (string) revayat_sr_setting( $section_key . '_bulletin_type' );
-	$security_level = (string) revayat_sr_setting( $section_key . '_security_level' );
-	$category       = (string) revayat_sr_setting( $section_key . '_category' );
-	$orderby        = (string) revayat_sr_setting( $section_key . '_orderby' );
-	$order          = (string) revayat_sr_setting( $section_key . '_order' );
+	$post_type          = (string) revayat_sr_setting( $section_key . '_post_type' );
+	$situation_category = (string) revayat_sr_setting( $section_key . '_situation_category' );
+	$bulletin_type      = (string) revayat_sr_setting( $section_key . '_bulletin_type' );
+	$security_level     = (string) revayat_sr_setting( $section_key . '_security_level' );
+	$category           = (string) revayat_sr_setting( $section_key . '_category' );
+	$orderby            = (string) revayat_sr_setting( $section_key . '_orderby' );
+	$order              = (string) revayat_sr_setting( $section_key . '_order' );
 
 	$args = array(
 		'post_type'      => $post_type ?: 'situation_room',
@@ -493,14 +538,32 @@ function revayat_sr_query_section_posts( string $section_key, int $limit = 6 ): 
 		}
 	}
 
-	if ( 'situation_room' === $args['post_type'] && '' !== $security_level && taxonomy_exists( 'security_level' ) ) {
-		$args['tax_query'] = array(
-			array(
+	if ( 'situation_room' === $args['post_type'] ) {
+		$tax_queries = array();
+
+		if ( '' !== $situation_category && taxonomy_exists( 'situation_category' ) ) {
+			$tax_queries[] = array(
+				'taxonomy'         => 'situation_category',
+				'field'            => 'slug',
+				'terms'            => $situation_category,
+				'include_children' => true,
+			);
+		}
+
+		if ( '' !== $security_level && taxonomy_exists( 'security_level' ) ) {
+			$tax_queries[] = array(
 				'taxonomy' => 'security_level',
 				'field'    => 'slug',
 				'terms'    => $security_level,
-			),
-		);
+			);
+		}
+
+		if ( ! empty( $tax_queries ) ) {
+			if ( count( $tax_queries ) > 1 ) {
+				$tax_queries['relation'] = 'AND';
+			}
+			$args['tax_query'] = $tax_queries;
+		}
 	}
 
 	if ( 'post' === $args['post_type'] && '' !== $category ) {
@@ -508,4 +571,36 @@ function revayat_sr_query_section_posts( string $section_key, int $limit = 6 ): 
 	}
 
 	return get_posts( $args );
+}
+
+/**
+ * تولید نشانی آرشیو واقعی هر سکشن بر اساس دسته‌بندی متصل آن در Customizer.
+ *
+ * @param string $section_key  کلید سکشن.
+ * @param string $fallback_url نشانی جایگزین آرشیو.
+ * @return string
+ */
+function revayat_sr_section_archive_url( string $section_key, string $fallback_url = '' ): string {
+	$base_archive = $fallback_url ?: (string) get_post_type_archive_link( 'situation_room' );
+	$post_type    = (string) revayat_sr_setting( $section_key . '_post_type' );
+
+	if ( 'situation_room' === $post_type && taxonomy_exists( 'situation_category' ) ) {
+		$cat_slug = (string) revayat_sr_setting( $section_key . '_situation_category' );
+		if ( '' !== $cat_slug ) {
+			$term_link = get_term_link( $cat_slug, 'situation_category' );
+			if ( ! is_wp_error( $term_link ) ) {
+				return (string) $term_link;
+			}
+		}
+	} elseif ( 'post' === $post_type ) {
+		$cat_id = absint( revayat_sr_setting( $section_key . '_category' ) );
+		if ( $cat_id > 0 ) {
+			$cat_link = get_category_link( $cat_id );
+			if ( ! is_wp_error( $cat_link ) ) {
+				return (string) $cat_link;
+			}
+		}
+	}
+
+	return $base_archive;
 }

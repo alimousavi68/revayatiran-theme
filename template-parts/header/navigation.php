@@ -13,11 +13,25 @@ if (!defined('ABSPATH')) {
 <div class="container sticky top-[10px] z-[200] min-h-[76px] flex justify-between items-center gap-5 mx-auto my-[2px] mb-4 py-[3px] px-5 border border-white/20 rounded-lg bg-primary shadow-[0_12px_36px_rgba(0,0,0,0.18)] transition-all duration-300 dark:bg-primary-dark dark:border-white/10 dark:shadow-black/40" id="header-shell">
     <!-- نشان و لوگوی پایگاه -->
     <div class="header-brand shrink-0 flex items-center">
-        <?php if (has_custom_logo()) : ?>
-            <?php the_custom_logo(); ?>
-        <?php else : ?>
-            <a href="<?php echo esc_url(home_url('/')); ?>" class="flex items-center gap-3.5 no-underline" rel="home" aria-label="<?php bloginfo('name'); ?>">
-                <img src="<?php echo esc_url(REVAYAT_THEME_URI . '/assets/images/branding/logo-revayat-180-9af21755cde6.webp'); ?>" srcset="<?php echo esc_url(REVAYAT_THEME_URI . '/assets/images/branding/logo-revayat-180-9af21755cde6.webp'); ?> 180w, <?php echo esc_url(REVAYAT_THEME_URI . '/assets/images/branding/logo-revayat-360-3e2fe39acde3.webp'); ?> 360w, <?php echo esc_url(REVAYAT_THEME_URI . '/assets/images/branding/logo-revayat.webp'); ?> 700w" sizes="180px" alt="<?php bloginfo('name'); ?>" class="h-[64px] w-auto object-contain shrink-0" width="700" height="251">
+        <?php
+        $rv_use_https = is_ssl() || 'https' === wp_parse_url( home_url(), PHP_URL_SCHEME );
+        if ( has_custom_logo() ) :
+            $custom_logo_html = get_custom_logo();
+            if ( $rv_use_https ) {
+                $site_host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+                if ( '' !== $site_host ) {
+                    $custom_logo_html = str_replace( 'http://' . $site_host, 'https://' . $site_host, $custom_logo_html );
+                }
+            }
+            echo $custom_logo_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        else :
+            $logo_base = REVAYAT_THEME_URI . '/assets/images/branding/';
+            if ( $rv_use_https ) {
+                $logo_base = set_url_scheme( $logo_base, 'https' );
+            }
+            ?>
+            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center gap-3.5 no-underline" rel="home" aria-label="<?php bloginfo( 'name' ); ?>">
+                <img src="<?php echo esc_url( $logo_base . 'logo-revayat-180-9af21755cde6.webp' ); ?>" srcset="<?php echo esc_url( $logo_base . 'logo-revayat-180-9af21755cde6.webp' ); ?> 180w, <?php echo esc_url( $logo_base . 'logo-revayat-360-3e2fe39acde3.webp' ); ?> 360w, <?php echo esc_url( $logo_base . 'logo-revayat.webp' ); ?> 700w" sizes="180px" alt="<?php bloginfo( 'name' ); ?>" class="h-[64px] w-auto object-contain shrink-0" width="700" height="251">
             </a>
         <?php endif; ?>
     </div>

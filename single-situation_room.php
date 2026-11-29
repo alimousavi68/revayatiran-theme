@@ -14,6 +14,14 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+add_filter(
+    'body_class',
+    static function ( $classes ) {
+        $classes[] = 'situation-room-archive-view';
+        return $classes;
+    }
+);
+
 get_header();
 
 while (have_posts()) :

@@ -1,14 +1,14 @@
 {
   "core": {
     "file": "/assets/css/dist/core.min.css",
-    "version": "ea79d0169056eebd",
+    "version": "74fe9f054dd9c677",
     "sources": [
       "assets/css/legacy-compat.css",
       "assets/css/utilities.css",
       "assets/css/modules/variables.css",
       "assets/css/modules/header.css"
     ],
-    "bytes": 75555
+    "bytes": 75901
   },
   "public": {
     "file": "/assets/css/dist/public.min.css",
@@ -27,7 +27,7 @@
   },
   "home": {
     "file": "/assets/css/dist/home.min.css",
-    "version": "1effe2d97783b8e4",
+    "version": "75004736e914da4f",
     "sources": [
       "assets/css/modules/hero.css",
       "assets/css/modules/layout-shared.css",
@@ -46,7 +46,7 @@
       "assets/css/modules/analysts-mobile.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 215645
+    "bytes": 222315
   },
   "post": {
     "file": "/assets/css/dist/post.min.css",
@@ -249,7 +249,7 @@
   },
   "room": {
     "file": "/assets/css/dist/room.min.css",
-    "version": "280130f18a7f7c5b",
+    "version": "a8b1a4a59e86759d",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -262,11 +262,11 @@
       "assets/css/modules/situation-room.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 141655
+    "bytes": 148325
   },
   "room-archive": {
     "file": "/assets/css/dist/room-archive.min.css",
-    "version": "832c5823683f7caa",
+    "version": "80a53af0f6259d5b",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -280,7 +280,7 @@
       "assets/css/modules/public-archives.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 130537
+    "bytes": 137207
   },
   "archive": {
     "file": "/assets/css/dist/archive.min.css",

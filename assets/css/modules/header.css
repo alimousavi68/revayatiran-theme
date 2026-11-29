@@ -696,6 +696,31 @@ html[data-theme="dark"] .button--soft {
 }
 
 
+/* Consistent header brand sizing for both native custom_logo and fallback branding. */
+#header-shell .header-brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+#header-shell .header-brand a {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+    line-height: 0;
+}
+
+#header-shell .header-brand img {
+    display: block;
+    height: 64px;
+    max-height: 64px;
+    width: auto;
+    max-width: 240px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
 /* The date strip sits on the fixed silver header backdrop in both themes. */
 #top-bar-date,
 #top-bar-time { color: #475569; }
