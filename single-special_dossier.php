@@ -150,11 +150,12 @@ while (have_posts()) :
             <!-- ═══ گرید اصلی (محتوا + سایدبار ابزارها و پرونده‌های تکمیلی) ═══ -->
             <div class="flex flex-col lg:flex-row gap-10 relative">
 
-                <!-- ستون اصلی: فهرست آرشیوی مطالب مرتبط پرونده (راست - ۷۰٪) -->
+                <!-- ستون اصلی: فهرست آرشیوی مطالب و اسناد مرتبط پرونده (راست - ۷۰٪) -->
                 <div class="flex-1 min-w-0 order-1">
-                    <?php 
-                    $content_items = $dossier_links['content'] ?? [];
-                    if (!empty($content_items)) : 
+                    <?php
+                    $content_items  = $dossier_links['content'] ?? [];
+                    $document_items = $dossier_links['documents'] ?? [];
+                    if (!empty($content_items)) :
                     ?>
                         <div class="flex items-center justify-between gap-4 mb-6 pb-3 border-b border-[var(--border)]">
                             <div class="flex items-center gap-2.5">
@@ -253,17 +254,90 @@ while (have_posts()) :
                                 </article>
                             <?php endforeach; ?>
                         </div>
-                    <?php else : ?>
+                    <?php endif; ?>
+
+                    <?php if (!empty($document_items)) : ?>
+                        <section class="dossier-docs-section<?php echo !empty($content_items) ? ' dossier-docs-section--spaced' : ''; ?>" aria-labelledby="section-dossier-docs-title">
+                            <div class="flex items-center justify-between gap-4 mb-6 pb-3 border-b border-[var(--border)]">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-lg shrink-0">
+                                        <i class="ph ph-file-text" aria-hidden="true"></i>
+                                    </div>
+                                    <div>
+                                        <h2 id="section-dossier-docs-title" class="text-lg md:text-xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+                                            <?php esc_html_e('اسناد عمومی پرونده', 'revayatiran'); ?>
+                                        </h2>
+                                        <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5">
+                                            <?php
+                                            printf(
+                                                /* translators: %s: number of documents */
+                                                esc_html__('%s سند مرتبط در این پرونده', 'revayatiran'),
+                                                function_exists('revayat_en2fa') ? revayat_en2fa(count($document_items)) : count($document_items)
+                                            );
+                                            ?>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dossier-doc-list">
+                                <?php
+                                foreach ($document_items as $d_item) :
+                                    $d_id    = (int) ($d_item['id'] ?? 0);
+                                    $d_url   = (string) ($d_item['url'] ?? '');
+                                    if (!$d_id || '' === $d_url) {
+                                        continue;
+                                    }
+                                    $d_title = !empty($d_item['title']) ? $d_item['title'] : get_the_title($d_id);
+                                    $d_ext   = strtoupper((string) pathinfo((string) wp_parse_url($d_url, PHP_URL_PATH), PATHINFO_EXTENSION));
+                                    $d_path  = (string) get_attached_file($d_id);
+                                    $d_bytes = $d_path && is_file($d_path) ? (int) filesize($d_path) : 0;
+                                    $d_size  = $d_bytes > 0 ? size_format($d_bytes) : '';
+                                    if ($d_size && function_exists('revayat_en2fa')) {
+                                        $d_size = revayat_en2fa($d_size);
+                                    }
+                                    $d_thumb = wp_attachment_is_image($d_id) ? wp_get_attachment_image($d_id, 'thumbnail', false, ['alt' => '', 'loading' => 'lazy', 'decoding' => 'async']) : '';
+                                ?>
+                                    <a href="<?php echo esc_url($d_url); ?>" target="_blank" rel="noopener noreferrer" class="dossier-doc-card">
+                                        <span class="dossier-doc-card__icon" aria-hidden="true">
+                                            <?php if ($d_thumb) : ?>
+                                                <?php echo $d_thumb; ?>
+                                            <?php else : ?>
+                                                <i class="ph ph-file-text"></i>
+                                            <?php endif; ?>
+                                        </span>
+                                        <span class="dossier-doc-card__body">
+                                            <span class="dossier-doc-card__title"><?php echo esc_html($d_title ?: __('بدون عنوان', 'revayatiran')); ?></span>
+                                            <span class="dossier-doc-card__meta">
+                                                <?php if ('' !== $d_ext) : ?>
+                                                    <span class="dossier-doc-card__badge"><?php echo esc_html($d_ext); ?></span>
+                                                <?php endif; ?>
+                                                <?php if ('' !== $d_size) : ?>
+                                                    <span><?php echo esc_html($d_size); ?></span>
+                                                <?php endif; ?>
+                                            </span>
+                                        </span>
+                                        <span class="dossier-doc-card__action">
+                                            <span><?php esc_html_e('مشاهده و دریافت', 'revayatiran'); ?></span>
+                                            <i class="ph ph-arrow-left" aria-hidden="true"></i>
+                                        </span>
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
+                        </section>
+                    <?php endif; ?>
+
+                    <?php if (empty($content_items) && empty($document_items)) : ?>
                         <!-- وضعیت خالی (Empty State) -->
                         <div class="text-center py-14 px-6 bg-white dark:bg-[#1a1c23] rounded-2xl border border-[var(--border)] shadow-sm">
                             <div class="w-14 h-14 rounded-2xl bg-gray-50 dark:bg-white/5 text-gray-400 flex items-center justify-center text-2xl mx-auto mb-3 border border-[var(--border)]">
                                 <i class="ph ph-article"></i>
                             </div>
                             <h3 class="text-base md:text-lg font-bold text-gray-900 dark:text-white mb-2">
-                                <?php esc_html_e('هنوز مطلبی به این پرونده متصل نشده است', 'revayatiran'); ?>
+                                <?php esc_html_e('هنوز مطلب یا سندی به این پرونده متصل نشده است', 'revayatiran'); ?>
                             </h3>
                             <p class="text-xs md:text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto mb-5 leading-relaxed">
-                                <?php esc_html_e('مطالب و گزارش‌های تحلیلی مرتبط با این پرونده به زودی توسط تحریریه اضافه خواهند شد.', 'revayatiran'); ?>
+                                <?php esc_html_e('مطالب و اسناد مرتبط با این پرونده به زودی توسط تحریریه اضافه خواهند شد.', 'revayatiran'); ?>
                             </p>
                             <a href="<?php echo esc_url(home_url('/dossiers/')); ?>" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary-dark transition-colors">
                                 <i class="ph ph-arrow-right"></i>
