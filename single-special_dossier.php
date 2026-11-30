@@ -28,7 +28,7 @@ while (have_posts()) :
     $topic           = !is_wp_error($topic_terms) ? implode('، ', $topic_terms) : '';
     $meta            = $dossier['meta'] ?? [];
     $is_live         = !empty($meta['is_live']);
-    $editor_lead     = !empty($meta['editor_lead']) ? $meta['editor_lead'] : __('تحریریه راهبردی', 'revayatiran');
+    $editor_lead     = !empty($meta['editor_lead']) ? trim((string) $meta['editor_lead']) : '';
     $last_update     = $meta['last_update'] ?? '';
     $related         = function_exists('revayat_get_related_posts') ? revayat_get_related_posts($post_id, 3) : [];
     $dossier_links   = class_exists('Revayat_Companion_Dossier_Links') ? Revayat_Companion_Dossier_Links::get($post_id) : [];
@@ -103,15 +103,17 @@ while (have_posts()) :
 
                         <!-- ردیف متادیتا: دبیر پرونده و آخرین بروزرسانی -->
                         <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[var(--border)] mt-auto">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xl border border-[var(--border)]">
-                                    <i class="ph ph-user"></i>
+                            <?php if ('' !== $editor_lead) : ?>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xl border border-[var(--border)]">
+                                        <i class="ph ph-user"></i>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-sm font-bold text-gray-900 dark:text-white"><?php echo esc_html($editor_lead); ?></span>
+                                        <span class="text-xs text-gray-500"><?php esc_html_e('دبیر پرونده', 'revayatiran'); ?></span>
+                                    </div>
                                 </div>
-                                <div class="flex flex-col">
-                                    <span class="text-sm font-bold text-gray-900 dark:text-white"><?php echo esc_html($editor_lead); ?></span>
-                                    <span class="text-xs text-gray-500"><?php esc_html_e('دبیر پرونده', 'revayatiran'); ?></span>
-                                </div>
-                            </div>
+                            <?php endif; ?>
 
                             <div class="flex items-center gap-4 text-xs text-gray-500 font-medium">
                                 <?php if (!empty($last_update)) : ?>
@@ -370,10 +372,12 @@ while (have_posts()) :
                                 <dd class="font-bold text-gray-900 dark:text-white"><?php echo esc_html($topic); ?></dd>
                             </div>
                             <?php endif; ?>
+                            <?php if ('' !== $editor_lead) : ?>
                             <div class="flex items-center justify-between">
                                 <dt class="text-gray-500"><?php esc_html_e('دبیر پرونده:', 'revayatiran'); ?></dt>
                                 <dd class="font-bold text-gray-900 dark:text-white"><?php echo esc_html($editor_lead); ?></dd>
                             </div>
+                            <?php endif; ?>
                         </dl>
                     </div>
 
