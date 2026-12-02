@@ -49,6 +49,7 @@ $top_analysts = $network_data['analysts']  ?? [];
             <!-- ═══ ستون اصلی (محتوا - ۶۵٪) ═══ -->
             <div class="an-main-column">
 
+                <?php if ( ! empty( $editorial ) ) : ?>
                 <!-- تحلیل پیشنهادی هفته -->
                 <div class="an-hero--editorial">
                     <img src="<?php echo esc_url(revayat_resolve_image_url($editorial['thumbnail_url'] ?? null, 'news')); ?>" alt="<?php esc_attr_e('تحلیل پیشنهادی هفته', 'revayatiran'); ?>" class="an-hero__bg-img" loading="lazy" decoding="async" <?php echo revayat_responsive_image_attributes((int) ($editorial['thumbnail_id'] ?? 0), '(max-width: 767px) calc(100vw - 32px), 640px'); ?>>
@@ -94,7 +95,9 @@ $top_analysts = $network_data['analysts']  ?? [];
                         </div>
                     </div>
                 </div>
+                <?php endif; ?>
 
+                <?php if ( ! empty( $analyses ) ) : ?>
                 <!-- لیست تحلیل‌های برتر (Swiper Carousel) -->
                 <div class="an-top-analyses--elegant relative">
                     <div class="an-sub-header flex items-center justify-between mb-3">
@@ -121,6 +124,11 @@ $top_analysts = $network_data['analysts']  ?? [];
                         <div class="swiper-pagination analysts-swiper-pagination"></div>
                     </div>
                 </div>
+                <?php endif; ?>
+
+                <?php if ( empty( $editorial ) && empty( $analyses ) ) : ?>
+                    <?php revayat_render_home_empty_state( __( 'هنوز یادداشتی برای نمایش در صفحه اصلی توسط تحریریه انتخاب نشده است.', 'revayatiran' ) ); ?>
+                <?php endif; ?>
 
             </div><!-- /.an-main-column -->
 

@@ -27,7 +27,7 @@
   },
   "home": {
     "file": "/assets/css/dist/home.min.css",
-    "version": "721e13bfef5dee23",
+    "version": "72215dba7da963e6",
     "sources": [
       "assets/css/modules/hero.css",
       "assets/css/modules/layout-shared.css",
@@ -46,11 +46,11 @@
       "assets/css/modules/analysts-mobile.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 224453
+    "bytes": 224479
   },
   "post": {
     "file": "/assets/css/dist/post.min.css",
-    "version": "b782a60f67157380",
+    "version": "c44355754a821372",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -63,11 +63,11 @@
       "assets/css/modules/special-dossiers.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 105446
+    "bytes": 105472
   },
   "dossier": {
     "file": "/assets/css/dist/dossier.min.css",
-    "version": "b782a60f67157380",
+    "version": "c44355754a821372",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -80,11 +80,11 @@
       "assets/css/modules/special-dossiers.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 105446
+    "bytes": 105472
   },
   "dossier-archive": {
     "file": "/assets/css/dist/dossier-archive.min.css",
-    "version": "d18f66e6c5bf6792",
+    "version": "3adf8a8042831160",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -98,7 +98,7 @@
       "assets/css/modules/public-archives.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 94328
+    "bytes": 94354
   },
   "analyst": {
     "file": "/assets/css/dist/analyst.min.css",

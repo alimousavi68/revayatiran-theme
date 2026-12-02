@@ -29,9 +29,6 @@ $term_desc    = ( $current_term instanceof WP_Term && '' !== trim( (string) $cur
 	? $current_term->description
 	: (string) revayat_sr_setting( 'topbar_sub' );
 $archive_url  = (string) get_post_type_archive_link( 'situation_room' );
-$all_terms    = taxonomy_exists( 'situation_category' )
-	? get_terms( array( 'taxonomy' => 'situation_category', 'hide_empty' => false, 'orderby' => 'term_id', 'order' => 'ASC' ) )
-	: array();
 $to_fa        = static function ( string $value ): string {
 	return function_exists( 'revayat_en2fa' ) ? revayat_en2fa( $value ) : $value;
 };
@@ -79,26 +76,6 @@ $get_card_image = static function ( WP_Post $post_obj ): string {
 				<?php esc_html_e( 'بازگشت به پرتال اتاق وضعیت ←', 'revayatiran' ); ?>
 			</a>
 		</header>
-
-		<?php if ( ! is_wp_error( $all_terms ) && ! empty( $all_terms ) ) : ?>
-			<nav class="sr-category-tabs" aria-label="<?php esc_attr_e( 'دسته‌بندی‌های اتاق وضعیت', 'revayatiran' ); ?>">
-				<a href="<?php echo esc_url( $archive_url ); ?>" class="sr-category-tab">
-					<?php esc_html_e( 'همه بخش‌ها', 'revayatiran' ); ?>
-				</a>
-				<?php foreach ( $all_terms as $term_item ) : ?>
-					<?php
-					$term_link = get_term_link( $term_item );
-					if ( is_wp_error( $term_link ) ) {
-						continue;
-					}
-					$is_active = ( $current_term instanceof WP_Term && (int) $current_term->term_id === (int) $term_item->term_id );
-					?>
-					<a href="<?php echo esc_url( $term_link ); ?>" class="sr-category-tab<?php echo $is_active ? ' is-active' : ''; ?>">
-						<?php echo esc_html( $term_item->name ); ?>
-					</a>
-				<?php endforeach; ?>
-			</nav>
-		<?php endif; ?>
 
 		<?php if ( have_posts() ) : ?>
 			<div class="sr-category-grid">
