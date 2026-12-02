@@ -61,7 +61,10 @@ function revayat_get_homepage_data( string $section ): array {
 
 		case 'situation-room':
 		case 'situation_room':
-			if ( ! current_user_can( 'revayat_read_situation_room' ) && ! current_user_can( 'manage_options' ) ) {
+			$can_read_sr = class_exists( 'Revayat_Companion_Member_Policy' )
+				? Revayat_Companion_Member_Policy::can_read_room( get_current_user_id() )
+				: ( current_user_can( 'revayat_read_situation_room' ) || current_user_can( 'manage_options' ) );
+			if ( ! $can_read_sr ) {
 				$teasers = $has_plugin_service && method_exists( 'Revayat_Data_Service', 'get_situation_room_teasers' )
 					? Revayat_Data_Service::get_situation_room_teasers()
 					: array();
@@ -917,7 +920,8 @@ function revayat_get_user_clearance( $user = null ): string {
 	if (
 		user_can( $user_obj, 'administrator' ) ||
 		user_can( $user_obj, 'manage_options' ) ||
-		in_array( 'vip_subscriber', (array) $user_obj->roles, true )
+		in_array( 'chief_editor', (array) $user_obj->roles, true ) ||
+		user_can( $user_obj, 'revayat_read_situation_room' )
 	) {
 		return 'high';
 	}
@@ -972,7 +976,10 @@ function revayat_get_related_posts( $post_id = 0, int $count = 3 ): array {
  * @return array
  */
 function revayat_get_archive_data( string $post_type, array $args = array() ): array {
-	if ( 'situation_room' === $post_type && ! current_user_can( 'revayat_read_situation_room' ) && ! current_user_can( 'manage_options' ) ) {
+	$can_read_sr = class_exists( 'Revayat_Companion_Member_Policy' )
+		? Revayat_Companion_Member_Policy::can_read_room( get_current_user_id() )
+		: ( current_user_can( 'revayat_read_situation_room' ) || current_user_can( 'manage_options' ) );
+	if ( 'situation_room' === $post_type && ! $can_read_sr ) {
 		return array( 'items' => array(), 'total_posts' => 0, 'max_pages' => 0, 'current_page' => 1, 'access_denied' => true );
 	}
 	$has_plugin_service = class_exists( 'Revayat_Data_Service' );

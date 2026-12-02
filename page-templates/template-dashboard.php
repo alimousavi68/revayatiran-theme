@@ -9,7 +9,7 @@ if ( ! class_exists( 'Revayat_Companion_Member_Profile' ) ) { get_header(); echo
 $user = wp_get_current_user();
 $views = array( 'overview' => array( 'نمای کلی', 'house' ), 'profile' => array( 'اطلاعات و تصویر من', 'user-circle' ), 'requests' => array( 'درخواست‌های من', 'clipboard-text' ), 'notifications' => array( 'اعلان‌ها', 'bell' ), 'security' => array( 'امنیت حساب', 'shield-check' ) );
 if ( current_user_can( 'revayat_submit_analyst_post' ) ) { $views['notes'] = array( 'یادداشت‌های من', 'files' ); $views['note-edit'] = array( 'یادداشت تازه', 'note-pencil' ); }
-if ( current_user_can( 'revayat_review_notes' ) || current_user_can( 'edit_others_posts' ) ) { $views['review'] = array( 'کارتابل بررسی', 'list-checks' ); }
+if ( class_exists( 'Revayat_Companion_Admin_Notifications' ) && Revayat_Companion_Admin_Notifications::can_manage( $user->ID ) ) { $views['review'] = array( 'کارتابل بررسی', 'list-checks' ); }
 $allowed = array_merge( array_keys( $views ), array( 'analyst-request', 'situation-access' ) );
 $view = sanitize_key( $_GET['view'] ?? ( isset( $_GET['edit_submission'] ) ? 'note-edit' : 'overview' ) );
 if ( ! in_array( $view, $allowed, true ) ) { $view = 'overview'; }
@@ -18,7 +18,7 @@ $flash = get_transient( 'rv_portal_flash_' . $user->ID ); delete_transient( 'rv_
 get_header(); ?>
 <div class="rv-member-page"><div class="container rv-member-layout">
     <aside class="rv-member-nav" aria-label="منوی پنل">
-        <div class="rv-member-identity"><?php echo get_avatar($user->ID, 72); ?><strong><?php echo esc_html($user->display_name); ?></strong><span><?php echo current_user_can('revayat_submit_analyst_post') ? 'تحلیلگر' : 'عضو روایت ایران'; ?></span></div>
+        <div class="rv-member-identity"><?php echo get_avatar($user->ID, 72); ?><strong><?php echo esc_html($user->display_name); ?></strong><span><?php echo esc_html( class_exists( 'Revayat_Companion_Editorial_Access' ) ? Revayat_Companion_Editorial_Access::get_user_role_label( $user->ID ) : ( current_user_can( 'revayat_submit_analyst_post' ) ? 'تحلیلگر' : 'عضو پایه' ) ); ?></span></div>
         <nav class="rv-member-menu" aria-label="بخش‌های حساب">
             <div class="rv-member-menu__primary">
                 <?php foreach (array('overview' => 'نمای کلی', 'profile' => 'پروفایل', 'notifications' => 'اعلان‌ها') as $key => $short_label) : $item = $views[$key]; ?>

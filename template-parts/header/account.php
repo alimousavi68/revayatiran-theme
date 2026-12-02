@@ -29,6 +29,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<i class="ph ph-files" aria-hidden="true"></i>
 			<span><?php esc_html_e( 'درخواست‌های من', 'revayatiran' ); ?></span>
 		</a>
+		<?php if ( current_user_can( 'edit_posts' ) ) : ?>
+		<a href="<?php echo esc_url( admin_url() ); ?>">
+			<i class="ph ph-sliders-horizontal" aria-hidden="true"></i>
+			<span><?php esc_html_e( 'پیشخوان مدیریت و تحریریه', 'revayatiran' ); ?></span>
+		</a>
+		<?php endif; ?>
 		<?php if ( current_user_can( 'revayat_submit_analyst_post' ) ) : ?>
 		<a href="<?php echo esc_url( home_url( '/dashboard/?view=note-edit' ) ); ?>">
 			<i class="ph ph-pen-nib" aria-hidden="true"></i>

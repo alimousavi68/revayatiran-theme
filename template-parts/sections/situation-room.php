@@ -15,7 +15,7 @@ $bulletins           = $sr_data['bulletins'] ?? [];
 $gated_meta          = $sr_data['gated_meta'] ?? [];
 $can_access          = class_exists('Revayat_Data_Service') && method_exists('Revayat_Data_Service', 'can_access_situation_room')
     ? Revayat_Data_Service::can_access_situation_room()
-    : (current_user_can('revayat_read_situation_room') || current_user_can('manage_options') || current_user_can('edit_others_posts'));
+    : (current_user_can('revayat_read_situation_room') || current_user_can('manage_options'));
 $all_bulletins       = $bulletins;
 $first_bulletin      = !empty($bulletins) ? array_shift($bulletins) : null;
 $remaining_bulletins = $bulletins;
