@@ -15,7 +15,7 @@ if (!defined('ABSPATH') || post_password_required()) { return; }
             'title_reply_to' => __('پاسخ به %s', 'revayatiran'),
             'cancel_reply_link' => __('لغو پاسخ', 'revayatiran'),
             'comment_notes_before' => '',
-            'must_log_in' => '<p class="must-log-in"><a href="' . esc_url( add_query_arg( 'redirect_to', get_permalink() . '#comments', home_url( '/auth/' ) ) ) . '">' . esc_html__( 'برای ثبت دیدگاه وارد حساب شوید.', 'revayatiran' ) . '</a></p>',
+            'must_log_in' => '<p class="must-log-in"><a href="' . esc_url( revayat_get_page_url( 'auth', array( 'redirect_to' => get_permalink() . '#comments' ) ) ) . '">' . esc_html__( 'برای ثبت دیدگاه وارد حساب شوید.', 'revayatiran' ) . '</a></p>',
             'comment_field' => '<p class="comment-form-comment"><label for="comment">' . esc_html__('دیدگاه شما', 'revayatiran') . ' <span aria-hidden="true">*</span></label><textarea id="comment" name="comment" rows="3" maxlength="65525" required placeholder="' . esc_attr__('دیدگاه خود را بنویسید…', 'revayatiran') . '"></textarea></p>',
             'label_submit' => __('ارسال دیدگاه', 'revayatiran'),
             'comment_notes_after' => '',

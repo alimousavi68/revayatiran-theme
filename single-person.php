@@ -23,7 +23,7 @@ while ( have_posts() ) : the_post();
 	$bio_plain = trim( wp_strip_all_tags( get_the_content() ) );
 	$topic_labels = array_values( array_unique( array_filter( array_merge( wp_list_pluck( $field_terms, 'name' ), $expertise_items ) ) ) );
 	$topic_labels = array_values( array_filter( $topic_labels, static function ( $label ) use ( $role ) { return trim( $label ) !== trim( $role ); } ) );
-	$people_url = get_post_type_archive_link( 'person' ) ?: home_url( '/persons/' );
+	$people_url = revayat_get_cpt_archive_url( 'person', 'persons' );
 	$related_people = array();
 	if ( class_exists( 'Revayat_Data_Service' ) && method_exists( 'Revayat_Data_Service', 'get_analyst_leaderboard' ) ) {
 		foreach ( Revayat_Data_Service::get_analyst_leaderboard( 6 ) as $index => $person ) {

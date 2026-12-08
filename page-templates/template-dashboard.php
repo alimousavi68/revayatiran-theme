@@ -1,7 +1,7 @@
 <?php
 /** Template Name: پیشخوان کاربری */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-if ( ! is_user_logged_in() ) { wp_safe_redirect( add_query_arg( 'redirect_to', home_url( '/dashboard/' ), home_url( '/auth/' ) ) ); exit; }
+if ( ! is_user_logged_in() ) { wp_safe_redirect( revayat_get_page_url( 'auth', array( 'redirect_to' => revayat_get_page_url( 'dashboard' ) ) ) ); exit; }
 if ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }
 do_action( 'litespeed_control_set_nocache', 'Private member dashboard' );
 nocache_headers();
@@ -22,7 +22,7 @@ get_header(); ?>
         <nav class="rv-member-menu" aria-label="بخش‌های حساب">
             <div class="rv-member-menu__primary">
                 <?php foreach (array('overview' => 'نمای کلی', 'profile' => 'پروفایل', 'notifications' => 'اعلان‌ها') as $key => $short_label) : $item = $views[$key]; ?>
-                    <a href="<?php echo esc_url(home_url('/dashboard/?view=' . $key)); ?>" <?php if ($view === $key) { echo 'aria-current="page"'; } ?> aria-label="<?php echo esc_attr($item[0]); ?>">
+                    <a href="<?php echo esc_url( revayat_get_page_url( 'dashboard', array( 'view' => $key ) ) ); ?>" <?php if ($view === $key) { echo 'aria-current="page"'; } ?> aria-label="<?php echo esc_attr($item[0]); ?>">
                         <i class="ph ph-<?php echo esc_attr($item[1]); ?>" aria-hidden="true"></i>
                         <span class="rv-member-menu__full-label"><?php echo esc_html($item[0]); ?></span><span class="rv-member-menu__short-label"><?php echo esc_html($short_label); ?></span>
                     </a>

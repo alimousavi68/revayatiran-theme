@@ -313,3 +313,39 @@ if ( ! function_exists( 'revayat_get_social_channels' ) ) {
 		return $channels;
 	}
 }
+
+if ( ! function_exists( 'revayat_get_page_url' ) ) {
+	/**
+	 * Resolve a WordPress page URL dynamically by slug, with optional query args.
+	 *
+	 * @param string               $slug          Page slug (e.g. 'auth', 'dashboard', 'rules').
+	 * @param array<string, mixed> $query_args    Optional query parameters.
+	 * @param string               $fallback_path Optional fallback path if page is not found.
+	 * @return string
+	 */
+	function revayat_get_page_url( string $slug, array $query_args = array(), string $fallback_path = '' ): string {
+		$page = get_page_by_path( trim( $slug, '/' ) );
+		$url  = ( $page instanceof WP_Post && 'publish' === $page->post_status )
+			? get_permalink( $page )
+			: home_url( $fallback_path ?: '/' . trim( $slug, '/' ) . '/' );
+
+		return ! empty( $query_args ) ? add_query_arg( $query_args, $url ) : $url;
+	}
+}
+
+if ( ! function_exists( 'revayat_get_cpt_archive_url' ) ) {
+	/**
+	 * Resolve a custom post type archive URL dynamically.
+	 *
+	 * @param string $post_type     Post type key.
+	 * @param string $fallback_slug Fallback slug if archive link is unavailable.
+	 * @return string
+	 */
+	function revayat_get_cpt_archive_url( string $post_type, string $fallback_slug = '' ): string {
+		$link = get_post_type_archive_link( $post_type );
+		if ( $link ) {
+			return $link;
+		}
+		return $fallback_slug ? home_url( '/' . trim( $fallback_slug, '/' ) . '/' ) : home_url( '/' );
+	}
+}

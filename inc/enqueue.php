@@ -97,7 +97,7 @@ if (!function_exists('revayat_enqueue_assets')) {
         if (!is_user_logged_in()) {
             revayat_enqueue_css_bundle('auth-dialog', 'revayat-auth-dialog', ['revayat-main-custom']);
             wp_enqueue_script('revayat-auth-dialog', REVAYAT_THEME_URI . '/assets/js/auth-dialog.js', [], $get_asset_version('/assets/js/auth-dialog.js'), true);
-            wp_localize_script('revayat-auth-dialog', 'revayatAuth', ['url' => home_url('/auth/'), 'endpoint' => admin_url('admin-ajax.php')]);
+            wp_localize_script('revayat-auth-dialog', 'revayatAuth', ['url' => revayat_get_page_url('auth'), 'endpoint' => admin_url('admin-ajax.php')]);
         }
         $main_js = '/assets/js/main.js';
         $main_dependencies = [];

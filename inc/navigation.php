@@ -167,5 +167,5 @@ function revayat_get_terms_url(): string {
     if ( $privacy ) {
         return $privacy;
     }
-    return home_url( '/rules/' );
+    return function_exists( 'revayat_get_page_url' ) ? revayat_get_page_url( 'rules' ) : home_url( '/rules/' );
 }

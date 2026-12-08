@@ -45,7 +45,7 @@ while ( have_posts() ) :
 	$author_posts  = absint( $author['analyses_count'] ?? 0 );
 
 	$thumbnail_url = ! empty( $data['media']['has_media'] ) ? ( $data['media']['url'] ?? '' ) : ( has_post_thumbnail( $post_id ) ? get_the_post_thumbnail_url( $post_id, 'large' ) : '' );
-	$archive_url   = get_post_type_archive_link( 'analyst_post' ) ?: home_url( '/analysts/' );
+	$archive_url   = revayat_get_cpt_archive_url( 'analyst_post', 'analysts' );
 	$field_terms   = taxonomy_exists( 'analyst_field' ) ? wp_get_object_terms( $post_id, 'analyst_field' ) : array();
 	$field_terms   = is_wp_error( $field_terms ) ? array() : $field_terms;
 	$tag_terms     = taxonomy_exists( 'analyst_tag' ) ? wp_get_object_terms( $post_id, 'analyst_tag' ) : array();
@@ -189,7 +189,7 @@ while ( have_posts() ) :
 							<!-- وضعیت بازخورد کاربر -->
 							<div class="anx-rating-feedback" role="status" aria-live="polite">
 								<?php if ( ! is_user_logged_in() ) : ?>
-									<a class="anx-rating-login-hint" href="<?php echo esc_url( add_query_arg( 'redirect_to', get_permalink( $post_id ) . '#engagement-panel', home_url( '/auth/' ) ) ); ?>">
+									<a class="anx-rating-login-hint" href="<?php echo esc_url( revayat_get_page_url( 'auth', array( 'redirect_to' => get_permalink( $post_id ) . '#engagement-panel' ) ) ); ?>">
 										<i class="ph ph-sign-in"></i>
 										<span><?php esc_html_e( 'برای ثبت امتیاز با حساب خود وارد شوید', 'revayatiran' ); ?></span>
 									</a>

@@ -56,7 +56,7 @@ while (have_posts()) :
                                     <li>
                                         <div class="flex items-center">
                                             <i class="ph ph-caret-left text-xs mx-1"></i>
-                                            <a href="<?php echo esc_url(home_url('/dossiers/')); ?>" class="hover:text-primary transition-colors">
+                                            <a href="<?php echo esc_url( revayat_get_cpt_archive_url( 'special_dossier', 'dossiers' ) ); ?>" class="hover:text-primary transition-colors">
                                                 <?php esc_html_e('پرونده‌های ویژه', 'revayatiran'); ?>
                                             </a>
                                         </div>
@@ -341,7 +341,7 @@ while (have_posts()) :
                             <p class="text-xs md:text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto mb-5 leading-relaxed">
                                 <?php esc_html_e('مطالب و اسناد مرتبط با این پرونده به زودی توسط تحریریه اضافه خواهند شد.', 'revayatiran'); ?>
                             </p>
-                            <a href="<?php echo esc_url(home_url('/dossiers/')); ?>" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary-dark transition-colors">
+                            <a href="<?php echo esc_url( revayat_get_cpt_archive_url( 'special_dossier', 'dossiers' ) ); ?>" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary-dark transition-colors">
                                 <i class="ph ph-arrow-right"></i>
                                 <span><?php esc_html_e('بازگشت به آرشیو پرونده‌ها', 'revayatiran'); ?></span>
                             </a>

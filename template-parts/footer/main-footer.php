@@ -109,16 +109,22 @@ if (!defined('ABSPATH')) {
                             $fa = array('۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹');
                             $year = str_replace($en, $fa, $year);
                         }
-                        printf(
-                            /* translators: %s: Current Year */
-                            esc_html__('© %s روایت ایران. تمامی حقوق محفوظ است.', 'revayatiran'),
-                            esc_html($year)
-                        );
+                        $custom_copyright = trim((string) get_theme_mod('revayat_footer_copyright', ''));
+                        if ('' !== $custom_copyright) {
+                            echo esc_html(str_replace('{year}', $year, $custom_copyright));
+                        } else {
+                            printf(
+                                /* translators: 1: Current Year, 2: Site Name */
+                                esc_html__('© %1$s %2$s. تمامی حقوق محفوظ است.', 'revayatiran'),
+                                esc_html($year),
+                                esc_html(get_bloginfo('name'))
+                            );
+                        }
                         ?>
                     </span>
                     <?php if ( function_exists( 'revayat_is_terms_enabled' ) && revayat_is_terms_enabled() ) : ?>
                     <span class="text-white/40 hidden sm:inline">·</span>
-                    <a href="<?php echo esc_url( function_exists( 'revayat_get_terms_url' ) ? revayat_get_terms_url() : home_url( '/rules/' ) ); ?>" class="text-[12px] text-white/75 hover:text-white underline transition-colors"><?php esc_html_e( 'قوانین و مقررات', 'revayatiran' ); ?></a>
+                    <a href="<?php echo esc_url( function_exists( 'revayat_get_terms_url' ) ? revayat_get_terms_url() : revayat_get_page_url( 'rules' ) ); ?>" class="text-[12px] text-white/75 hover:text-white underline transition-colors"><?php esc_html_e( 'قوانین و مقررات', 'revayatiran' ); ?></a>
                     <?php endif; ?>
                 </div>
                 <a href="http://ihasht.ir/" class="footer-designer group inline-flex items-center justify-center gap-2 no-underline opacity-85 transition-opacity duration-200 hover:opacity-100" target="_blank" rel="noopener noreferrer">

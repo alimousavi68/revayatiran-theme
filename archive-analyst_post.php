@@ -7,7 +7,7 @@ $paged = max( 1, (int) get_query_var( 'paged', 1 ) );
 $active_field = sanitize_key( wp_unslash( $_GET['field'] ?? ( get_query_var( 'analyst_field' ) ?: 'all' ) ) );
 $active_sort = sanitize_key( wp_unslash( $_GET['sort'] ?? 'date' ) );
 $active_search = sanitize_text_field( wp_unslash( $_GET['q'] ?? '' ) );
-$archive_url = get_post_type_archive_link( 'analyst_post' ) ?: home_url( '/analysts/' );
+$archive_url = revayat_get_cpt_archive_url( 'analyst_post', 'analysts' );
 $archive_data = function_exists( 'revayat_get_archive_data' ) ? revayat_get_archive_data( 'analyst_post', array( 'paged' => $paged, 'posts_per_page' => 6, 'field' => $active_field, 'sort' => $active_sort, 'search' => $active_search ) ) : array();
 $items = $archive_data['items'] ?? array();
 $total_posts = absint( $archive_data['total_posts'] ?? count( $items ) );
@@ -23,7 +23,7 @@ $published_all = absint( $published->publish ?? 0 );
 $analysts_count = absint( $people_count->publish ?? 0 );
 $fields_count = taxonomy_exists( 'analyst_field' ) ? wp_count_terms( array( 'taxonomy' => 'analyst_field', 'hide_empty' => true ) ) : 0;
 $fields_count = is_wp_error( $fields_count ) ? 0 : absint( $fields_count );
-$member_url = is_user_logged_in() ? home_url( '/dashboard/' ) : home_url( '/auth/?tab=register' );
+$member_url = is_user_logged_in() ? revayat_get_page_url( 'dashboard' ) : revayat_get_page_url( 'auth', array( 'tab' => 'register' ) );
 $next_page_url = $paged < $max_pages ? add_query_arg(
 	array_filter(
 		array(

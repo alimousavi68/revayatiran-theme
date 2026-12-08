@@ -264,7 +264,7 @@ function revayat_customize_register( $manager ): void {
         'section'     => 'revayat_footer_about',
     ) ) );
 
-    // متن درباره ما در فوتر
+    // متن معرفی / درباره ما در فوتر
     $manager->add_setting( 'revayat_footer_about_text', array(
         'default'           => '',
         'type'              => 'theme_mod',
@@ -277,6 +277,21 @@ function revayat_customize_register( $manager ): void {
         'description' => __( 'متن معرفی یا شعار رسانه جهت نمایش زیر لوگوی فوتر.', 'revayatiran' ),
         'section'     => 'revayat_footer_about',
         'type'        => 'textarea',
+    ) );
+
+    // متن کپی‌رایت فوتر
+    $manager->add_setting( 'revayat_footer_copyright', array(
+        'default'           => '',
+        'type'              => 'theme_mod',
+        'capability'        => 'edit_theme_options',
+        'sanitize_callback' => 'sanitize_text_field',
+        'transport'         => 'refresh',
+    ) );
+    $manager->add_control( 'revayat_footer_copyright', array(
+        'label'       => __( 'متن کپی‌رایت فوتر', 'revayatiran' ),
+        'description' => __( 'در صورت خالی بودن، از نام سایت و سال جاری استفاده می‌شود. می‌توانید از {year} برای درج سال جاری استفاده کنید.', 'revayatiran' ),
+        'section'     => 'revayat_footer_about',
+        'type'        => 'text',
     ) );
 
     // شبکه‌های اجتماعی

@@ -71,8 +71,8 @@ function revayat_get_homepage_data( string $section ): array {
 				$data = array(
 					'bulletins'  => is_array( $teasers ) ? $teasers : array(),
 					'gated_meta' => array(
-						'auth_url'  => home_url( '/auth/?tab=register' ),
-						'login_url' => home_url( '/auth/?tab=login' ),
+						'auth_url'  => revayat_get_page_url( 'auth', array( 'tab' => 'register' ) ),
+						'login_url' => revayat_get_page_url( 'auth', array( 'tab' => 'login' ) ),
 					),
 				);
 				break;
@@ -84,8 +84,8 @@ function revayat_get_homepage_data( string $section ): array {
 					$data      = array(
 						'bulletins'  => $bulletins,
 						'gated_meta' => array(
-							'auth_url' => home_url( '/login/' ),
-							'help_url' => home_url( '/contact/' ),
+							'auth_url' => revayat_get_page_url( 'auth', array( 'tab' => 'login' ) ),
+							'help_url' => revayat_get_page_url( 'contact' ),
 						),
 					);
 				}
@@ -233,7 +233,7 @@ function revayat_adapt_situation_room_bulletin( array $item ): array {
 		'title'               => $item['title'] ?? '',
 		'url'                 => $item['permalink'] ?? '',
 		'date'                => $item['date'] ?? ( $item['time_ago'] ?? '' ),
-		'category'            => ! empty( $item['taxonomies']['security_level'] ) && 'public' !== $item['taxonomies']['security_level'] ? $item['taxonomies']['security_level'] : ( ! empty( $item['meta']['bulletin_type'] ) ? $item['meta']['bulletin_type'] : 'برآورد راهبردی' ),
+		'category'            => ! empty( $item['taxonomies']['security_level'] ) && 'public' !== $item['taxonomies']['security_level'] ? $item['taxonomies']['security_level'] : ( ! empty( $item['meta']['bulletin_type'] ) ? $item['meta']['bulletin_type'] : '' ),
 		'urgency_level'       => $urgency,
 		'security_level'      => $item['taxonomies']['security_level'] ?? 'علنی',
 		'verification_status' => $item['meta']['verification_status'] ?? 'تایید شده',
@@ -278,12 +278,12 @@ function revayat_adapt_dossier_lead( array $item ): array {
 		'url'           => $item['permalink'] ?? '',
 		'thumbnail_url' => $item['media']['url'] ?? '',
 		'thumbnail_id'   => (int) ($item['media']['id'] ?? 0),
-		'category'      => ! empty( $item['taxonomies']['dossier_topic'] ) ? $item['taxonomies']['dossier_topic'] : 'پرونده ویژه',
+		'category'      => ! empty( $item['taxonomies']['dossier_topic'] ) ? $item['taxonomies']['dossier_topic'] : '',
 		'is_live'       => ! empty( $item['meta']['is_live'] ) ? $item['meta']['is_live'] : false,
 		'last_update'   => $last_update,
 		'lead_text'     => $item['excerpt'] ?? '',
 		'excerpt'       => $item['excerpt'] ?? '',
-		'editor_lead'   => ! empty( $item['meta']['editor_lead'] ) ? $item['meta']['editor_lead'] : 'تحریریه راهبردی',
+		'editor_lead'   => ! empty( $item['meta']['editor_lead'] ) ? $item['meta']['editor_lead'] : '',
 		'stats'         => $stats,
 	);
 }
@@ -305,7 +305,7 @@ function revayat_adapt_observatory_card( array $item ): array {
 		'کمپین‌شناسی' => 'obs-badge--campaign',
 	];
 	
-	$badge_label = ! empty( $item['taxonomies']['observatory_badge_label'] ) ? $item['taxonomies']['observatory_badge_label'] : ( $item['taxonomies']['observatory_badge'] ?? 'تحلیل گفتمان' );
+	$badge_label = ! empty( $item['taxonomies']['observatory_badge_label'] ) ? $item['taxonomies']['observatory_badge_label'] : ( $item['taxonomies']['observatory_badge'] ?? '' );
 	
 	$badge_slug = $badge_slug_map[$raw_slug] ?? ( $badge_slug_map[$badge_label] ?? 'obs-badge--discourse' );
 
@@ -432,7 +432,7 @@ function revayat_adapt_analyst_person( array $person, int $rank ): array {
 	return array(
 		'rank'           => revayat_en2fa((string) $rank),
 		'name'           => $person['title'] ?? '',
-		'specialty'      => ! empty( $person['meta']['expertise'] ) ? $person['meta']['expertise'] : ( ! empty( $person['meta']['role_title'] ) ? $person['meta']['role_title'] : ( $person['taxonomies']['analyst_field'] ?? 'تحلیلگر ارشد' ) ),
+		'specialty'      => ! empty( $person['meta']['expertise'] ) ? $person['meta']['expertise'] : ( ! empty( $person['meta']['role_title'] ) ? $person['meta']['role_title'] : ( $person['taxonomies']['analyst_field'] ?? '' ) ),
 		'avatar_url'     => !empty($person['media']['id']) ? wp_get_attachment_image_url((int) $person['media']['id'], 'revayat-avatar') : ($person['media']['url'] ?? ''),
 		'avatar_id'      => (int) ($person['media']['id'] ?? 0),
 		'url'            => $person['permalink'] ?? ( $person['url'] ?? '' ),
@@ -457,10 +457,10 @@ function revayat_adapt_multimedia_story( array $item ): array {
 		'thumbnail_id'   => (int) ($item['media']['id'] ?? 0),
 		'media_type'    => $item['taxonomies']['media_format'] ?? ( $item['meta']['media_type'] ?? 'video' ),
 		'type'          => $item['taxonomies']['media_format'] ?? ( $item['meta']['media_type'] ?? 'video' ),
-		'duration'      => ! empty( $item['meta']['duration'] ) ? $item['meta']['duration'] : '۰۴:۰۰',
-		'chip_label'    => ! empty( $item['taxonomies']['category']['name'] ) ? $item['taxonomies']['category']['name'] : 'مستند تصویری',
+		'duration'      => ! empty( $item['meta']['duration'] ) ? $item['meta']['duration'] : '',
+		'chip_label'    => ! empty( $item['taxonomies']['category']['name'] ) ? $item['taxonomies']['category']['name'] : '',
 		'date'          => $item['date'] ?? '',
-		'views'         => '1.2k',
+		'views'         => ! empty( $item['meta']['views'] ) ? $item['meta']['views'] : '',
 	);
 }
 
@@ -507,7 +507,7 @@ function revayat_get_single_data( $post = null ): array {
 
 	$is_sr_locked   = (bool) get_post_meta( $id, '_revayat_sr_is_locked', true );
 	$custom_auth_url= (string) get_post_meta( $id, '_revayat_sr_auth_url', true );
-	$auth_url       = $custom_auth_url ?: home_url( '/auth/?tab=login' );
+	$auth_url       = $custom_auth_url ?: revayat_get_page_url( 'auth', array( 'tab' => 'login' ) );
 
 	// ارزیابی دسترسی بومی در صورت نبود افزونه
 	$can_view = true;
@@ -529,9 +529,9 @@ function revayat_get_single_data( $post = null ): array {
 		'is_locked'                => ! $can_view,
 		'lock_reason'              => ! $can_view ? __( 'مشاهده این بخش نیازمند عضویت و احراز هویت است.', 'revayatiran' ) : '',
 		'auth_url'                 => $auth_url,
-		'login_url'                => home_url( '/auth/?tab=login' ),
-		'register_url'             => home_url( '/auth/?tab=register' ),
-		'upgrade_url'              => home_url( '/auth/?tab=upgrade' ),
+		'login_url'                => revayat_get_page_url( 'auth', array( 'tab' => 'login' ) ),
+		'register_url'             => revayat_get_page_url( 'auth', array( 'tab' => 'register' ) ),
+		'upgrade_url'              => revayat_get_page_url( 'auth', array( 'tab' => 'upgrade' ) ),
 	);
 
 	// متاداده دیده‌بان رسانه (Media Observatory Fallback)
@@ -585,12 +585,12 @@ function revayat_get_single_data( $post = null ): array {
 	$analyst_votes  = $vote_summary['count'];
 
 	$analyst_fields = taxonomy_exists( 'analyst_field' ) ? wp_get_object_terms( $id, 'analyst_field', array( 'fields' => 'all' ) ) : array();
-	$field_slug = ( ! empty( $analyst_fields ) && ! is_wp_error( $analyst_fields ) ) ? $analyst_fields[0]->slug : 'geopolitics';
-	$field_name = ( ! empty( $analyst_fields ) && ! is_wp_error( $analyst_fields ) ) ? $analyst_fields[0]->name : __( 'ژئوپلیتیک', 'revayatiran' );
+	$field_slug = ( ! empty( $analyst_fields ) && ! is_wp_error( $analyst_fields ) ) ? $analyst_fields[0]->slug : '';
+	$field_name = ( ! empty( $analyst_fields ) && ! is_wp_error( $analyst_fields ) ) ? $analyst_fields[0]->name : '';
 
 	$author_person_terms = taxonomy_exists( 'person_author' ) ? wp_get_object_terms( $id, 'person_author', array( 'fields' => 'all' ) ) : array();
 	$real_author_name    = (string) get_user_meta( $post_obj->post_author, '_revayat_full_name', true );
-	$person_name = ( ! empty( $author_person_terms ) && ! is_wp_error( $author_person_terms ) ) ? $author_person_terms[0]->name : ( $real_author_name ?: ( get_the_author_meta( 'display_name', $post_obj->post_author ) ?: __( 'کارشناس تحلیلی', 'revayatiran' ) ) );
+	$person_name = ( ! empty( $author_person_terms ) && ! is_wp_error( $author_person_terms ) ) ? $author_person_terms[0]->name : ( $real_author_name ?: (string) get_the_author_meta( 'display_name', $post_obj->post_author ) );
 	$person_slug = ( ! empty( $author_person_terms ) && ! is_wp_error( $author_person_terms ) ) ? $author_person_terms[0]->slug : sanitize_title( $person_name );
 
 	return array(
@@ -719,10 +719,10 @@ function revayat_get_situation_room_single_data( $post = null ): array {
 			'security_level'           => 'public',
 			'is_locked'                => false,
 			'lock_reason'              => '',
-			'auth_url'                 => home_url( '/auth/?tab=login' ),
-			'login_url'                => home_url( '/auth/?tab=login' ),
-			'register_url'             => home_url( '/auth/?tab=register' ),
-			'upgrade_url'              => home_url( '/auth/?tab=upgrade' ),
+			'auth_url'                 => revayat_get_page_url( 'auth', array( 'tab' => 'login' ) ),
+			'login_url'                => revayat_get_page_url( 'auth', array( 'tab' => 'login' ) ),
+			'register_url'             => revayat_get_page_url( 'auth', array( 'tab' => 'register' ) ),
+			'upgrade_url'              => revayat_get_page_url( 'auth', array( 'tab' => 'upgrade' ) ),
 		);
 	}
 
@@ -1021,16 +1021,16 @@ function revayat_get_archive_data( string $post_type, array $args = array() ): a
 			),
 		);
 		$result['gated_meta']     = array(
-			'auth_url'    => home_url( '/auth/?tab=register' ),
-			'login_url'   => home_url( '/auth/?tab=login' ),
-			'upgrade_url' => home_url( '/auth/?tab=upgrade' ),
+			'auth_url'    => revayat_get_page_url( 'auth', array( 'tab' => 'register' ) ),
+			'login_url'   => revayat_get_page_url( 'auth', array( 'tab' => 'login' ) ),
+			'upgrade_url' => revayat_get_page_url( 'auth', array( 'tab' => 'upgrade' ) ),
 			'notice'      => __( 'مشاهده بولتن‌های راهبردی و پدافندی منوط به عضویت و احراز هویت است.', 'revayatiran' ),
 		);
 	}
 
 	if ( 'media_observatory' === $post_type ) {
 		$active_badge = sanitize_key( $args['badge'] ?? ( $args['observatory_badge'] ?? ( get_query_var( 'observatory_badge' ) ?: ( $_GET['badge'] ?? 'all' ) ) ) );
-		$archive_url  = get_post_type_archive_link( 'media_observatory' ) ?: home_url( '/observatory/' );
+		$archive_url  = revayat_get_cpt_archive_url( 'media_observatory', 'observatory' );
 
 		$result['active_badge']   = $active_badge;
 		$result['filter_options'] = array(
@@ -1070,7 +1070,7 @@ function revayat_get_archive_data( string $post_type, array $args = array() ): a
 	if ( 'analyst_post' === $post_type ) {
 		$active_field  = sanitize_key( $args['field'] ?? ( $args['analyst_field'] ?? ( get_query_var( 'analyst_field' ) ?: ( $_GET['field'] ?? 'all' ) ) ) );
 		$active_sort   = sanitize_key( $args['sort'] ?? ( $_GET['sort'] ?? 'date' ) );
-		$archive_url   = get_post_type_archive_link( 'analyst_post' ) ?: home_url( '/analysts/' );
+		$archive_url   = revayat_get_cpt_archive_url( 'analyst_post', 'analysts' );
 		$base_sort_url = ( 'all' !== $active_field ) ? add_query_arg( 'field', $active_field, $archive_url ) : $archive_url;
 
 		$result['active_field']   = $active_field;
