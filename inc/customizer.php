@@ -247,7 +247,7 @@ function revayat_customize_register( $manager ): void {
         'panel'       => 'revayat_theme',
         'priority'    => 35,
         'capability'  => 'manage_options',
-        'description' => __( 'تنظیمات ستون معرفی فوتر شامل لوگو، متن درباره ما و پیوندهای شبکه‌های اجتماعی رسانه.', 'revayatiran' ),
+        'description' => __( 'تنظیمات ستون معرفی فوتر شامل لوگو، متن درباره ما و پیوندهای شبکه‌های اجتماعی فوتر و دکمه شناور.', 'revayatiran' ),
     ) );
 
     // لوگوی فوتر
@@ -301,7 +301,7 @@ function revayat_customize_register( $manager ): void {
         ) );
         $manager->add_control( $setting_id, array(
             'label'       => $soc_label,
-            'description' => __( 'در صورت خالی بودن، آیکون این شبکه در فوتر نمایش داده نمی‌شود.', 'revayatiran' ),
+            'description' => __( 'در صورت خالی بودن، آیکون این شبکه در فوتر و دکمه شناور نمایش داده نمی‌شود.', 'revayatiran' ),
             'section'     => 'revayat_footer_about',
             'type'        => 'url',
         ) );

@@ -22,72 +22,29 @@ if (!defined('ABSPATH')) {
             </button>
         </div>
         <ul class="social-fab__list">
+            <?php
+            $active_socials = function_exists( 'revayat_get_social_channels' ) ? revayat_get_social_channels() : array();
+            foreach ( $active_socials as $channel_key => $channel ) :
+                ?>
+                <li>
+                    <a href="<?php echo esc_url( $channel['url'] ); ?>" target="_blank" rel="noopener noreferrer" class="social-fab__link social-fab__link--<?php echo esc_attr( $channel_key ); ?>">
+                        <span class="social-fab__icon-box"><i class="<?php echo esc_attr( $channel['icon'] ); ?>"></i></span>
+                        <div class="social-fab__info">
+                            <span class="social-fab__name"><?php echo esc_html( $channel['fab_label'] ); ?></span>
+                            <?php if ( ! empty( $channel['handle'] ) ) : ?>
+                                <span class="social-fab__handle"><?php echo esc_html( $channel['handle'] ); ?></span>
+                            <?php endif; ?>
+                        </div>
+                        <i class="ph ph-arrow-left social-fab__arrow"></i>
+                    </a>
+                </li>
+            <?php endforeach; ?>
             <li>
-                <a href="https://t.me/revayatiran" target="_blank" rel="noopener noreferrer" class="social-fab__link social-fab__link--telegram">
-                    <span class="social-fab__icon-box"><i class="ph ph-telegram-logo"></i></span>
-                    <div class="social-fab__info">
-                        <span class="social-fab__name"><?php esc_html_e('کانال تلگرام', 'revayatiran'); ?></span>
-                        <span class="social-fab__handle">@revayatiran</span>
-                    </div>
-                    <i class="ph ph-arrow-left social-fab__arrow"></i>
-                </a>
-            </li>
-            <li>
-                <a href="https://eitaa.com/revayatiran" target="_blank" rel="noopener noreferrer" class="social-fab__link social-fab__link--eitaa">
-                    <span class="social-fab__icon-box"><i class="ph ph-chats-circle"></i></span>
-                    <div class="social-fab__info">
-                        <span class="social-fab__name"><?php esc_html_e('کانال ایتا', 'revayatiran'); ?></span>
-                        <span class="social-fab__handle">eitaa.com/revayatiran</span>
-                    </div>
-                    <i class="ph ph-arrow-left social-fab__arrow"></i>
-                </a>
-            </li>
-            <li>
-                <a href="https://ble.ir/revayatiran" target="_blank" rel="noopener noreferrer" class="social-fab__link social-fab__link--bale">
-                    <span class="social-fab__icon-box"><i class="ph ph-chat-centered-dots"></i></span>
-                    <div class="social-fab__info">
-                        <span class="social-fab__name"><?php esc_html_e('کانال بله', 'revayatiran'); ?></span>
-                        <span class="social-fab__handle">ble.ir/revayatiran</span>
-                    </div>
-                    <i class="ph ph-arrow-left social-fab__arrow"></i>
-                </a>
-            </li>
-            <li>
-                <a href="https://instagram.com/revayatiran" target="_blank" rel="noopener noreferrer" class="social-fab__link social-fab__link--instagram">
-                    <span class="social-fab__icon-box"><i class="ph ph-instagram-logo"></i></span>
-                    <div class="social-fab__info">
-                        <span class="social-fab__name"><?php esc_html_e('اینستاگرام', 'revayatiran'); ?></span>
-                        <span class="social-fab__handle">@revayatiran</span>
-                    </div>
-                    <i class="ph ph-arrow-left social-fab__arrow"></i>
-                </a>
-            </li>
-            <li>
-                <a href="https://x.com/revayatiran" target="_blank" rel="noopener noreferrer" class="social-fab__link social-fab__link--x">
-                    <span class="social-fab__icon-box"><i class="ph ph-x-logo"></i></span>
-                    <div class="social-fab__info">
-                        <span class="social-fab__name"><?php esc_html_e('ایکس (توییتر)', 'revayatiran'); ?></span>
-                        <span class="social-fab__handle">@revayatiran</span>
-                    </div>
-                    <i class="ph ph-arrow-left social-fab__arrow"></i>
-                </a>
-            </li>
-            <li>
-                <a href="https://youtube.com/@revayatiran" target="_blank" rel="noopener noreferrer" class="social-fab__link social-fab__link--youtube">
-                    <span class="social-fab__icon-box"><i class="ph ph-youtube-logo"></i></span>
-                    <div class="social-fab__info">
-                        <span class="social-fab__name"><?php esc_html_e('یوتیوب', 'revayatiran'); ?></span>
-                        <span class="social-fab__handle">youtube.com/@revayatiran</span>
-                    </div>
-                    <i class="ph ph-arrow-left social-fab__arrow"></i>
-                </a>
-            </li>
-            <li>
-                <a href="<?php bloginfo('rss2_url'); ?>" class="social-fab__link social-fab__link--rss">
+                <a href="<?php echo esc_url( get_bloginfo( 'rss2_url' ) ); ?>" class="social-fab__link social-fab__link--rss">
                     <span class="social-fab__icon-box"><i class="ph ph-rss"></i></span>
                     <div class="social-fab__info">
-                        <span class="social-fab__name"><?php esc_html_e('خبرخوان (RSS)', 'revayatiran'); ?></span>
-                        <span class="social-fab__handle"><?php esc_html_e('روایت‌های زنده', 'revayatiran'); ?></span>
+                        <span class="social-fab__name"><?php esc_html_e( 'خبرخوان (RSS)', 'revayatiran' ); ?></span>
+                        <span class="social-fab__handle"><?php esc_html_e( 'روایت‌های زنده', 'revayatiran' ); ?></span>
                     </div>
                     <i class="ph ph-arrow-left social-fab__arrow"></i>
                 </a>

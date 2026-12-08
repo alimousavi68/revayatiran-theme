@@ -12,7 +12,7 @@
   },
   "public": {
     "file": "/assets/css/dist/public.min.css",
-    "version": "e9e1f2528718cb63",
+    "version": "07ec80de9c4bbe37",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -23,11 +23,11 @@
       "assets/css/modules/social-fab.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 62270
+    "bytes": 62401
   },
   "home": {
     "file": "/assets/css/dist/home.min.css",
-    "version": "72215dba7da963e6",
+    "version": "de815e74f1e053ef",
     "sources": [
       "assets/css/modules/hero.css",
       "assets/css/modules/layout-shared.css",
@@ -46,11 +46,11 @@
       "assets/css/modules/analysts-mobile.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 224479
+    "bytes": 224610
   },
   "post": {
     "file": "/assets/css/dist/post.min.css",
-    "version": "c44355754a821372",
+    "version": "7cfc5b4dd45707f1",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -63,11 +63,11 @@
       "assets/css/modules/special-dossiers.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 105472
+    "bytes": 105603
   },
   "dossier": {
     "file": "/assets/css/dist/dossier.min.css",
-    "version": "c44355754a821372",
+    "version": "7cfc5b4dd45707f1",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -80,11 +80,11 @@
       "assets/css/modules/special-dossiers.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 105472
+    "bytes": 105603
   },
   "dossier-archive": {
     "file": "/assets/css/dist/dossier-archive.min.css",
-    "version": "3adf8a8042831160",
+    "version": "18271d6e7ed9e2de",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -98,11 +98,11 @@
       "assets/css/modules/public-archives.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 94354
+    "bytes": 94485
   },
   "analyst": {
     "file": "/assets/css/dist/analyst.min.css",
-    "version": "33e1ee0463d09a7e",
+    "version": "e64e1a06520b5fa2",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -119,11 +119,11 @@
       "assets/css/modules/analysts-experience.css",
       "assets/css/modules/analysts-refinement.css"
     ],
-    "bytes": 199934
+    "bytes": 200065
   },
   "analyst-archive": {
     "file": "/assets/css/dist/analyst-archive.min.css",
-    "version": "5f4e50bf637921ae",
+    "version": "f5f8a4e789a715e6",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -139,11 +139,11 @@
       "assets/css/modules/analysts-experience.css",
       "assets/css/modules/analysts-refinement.css"
     ],
-    "bytes": 168076
+    "bytes": 168207
   },
   "author-archive": {
     "file": "/assets/css/dist/author-archive.min.css",
-    "version": "e3862c66a9d5880b",
+    "version": "d84f45121ea4513a",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -156,11 +156,11 @@
       "assets/css/modules/analysts-mobile.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 98107
+    "bytes": 98238
   },
   "person": {
     "file": "/assets/css/dist/person.min.css",
-    "version": "e96782d411539b40",
+    "version": "f9aec1530bd7a285",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -177,11 +177,11 @@
       "assets/css/modules/analysts-experience.css",
       "assets/css/modules/analysts-refinement.css"
     ],
-    "bytes": 193447
+    "bytes": 193578
   },
   "media": {
     "file": "/assets/css/dist/media.min.css",
-    "version": "2cf7974db916fa5f",
+    "version": "e045370387e725af",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -194,11 +194,11 @@
       "assets/css/modules/vertical-content.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 90725
+    "bytes": 90856
   },
   "media-archive": {
     "file": "/assets/css/dist/media-archive.min.css",
-    "version": "8c47c4adc78b6fd2",
+    "version": "57d0a92d64040fb8",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -211,11 +211,11 @@
       "assets/css/modules/public-archives.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 76523
+    "bytes": 76654
   },
   "observatory": {
     "file": "/assets/css/dist/observatory.min.css",
-    "version": "3c12269ad9dd0787",
+    "version": "c31e5d5a9e703ab9",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -228,11 +228,11 @@
       "assets/css/modules/media-observatory.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 97212
+    "bytes": 97343
   },
   "observatory-archive": {
     "file": "/assets/css/dist/observatory-archive.min.css",
-    "version": "406f7a3eec814546",
+    "version": "3b1449bfc56f98e5",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -245,11 +245,11 @@
       "assets/css/modules/public-archives.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 83010
+    "bytes": 83141
   },
   "room": {
     "file": "/assets/css/dist/room.min.css",
-    "version": "a8b1a4a59e86759d",
+    "version": "18b293c215392816",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -262,11 +262,11 @@
       "assets/css/modules/situation-room.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 148325
+    "bytes": 148456
   },
   "room-archive": {
     "file": "/assets/css/dist/room-archive.min.css",
-    "version": "80a53af0f6259d5b",
+    "version": "ed81821d25ff11c5",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -280,11 +280,11 @@
       "assets/css/modules/public-archives.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 137207
+    "bytes": 137338
   },
   "archive": {
     "file": "/assets/css/dist/archive.min.css",
-    "version": "d71742f95f2d4ab0",
+    "version": "4156b57fb5eb1cb6",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -296,11 +296,11 @@
       "assets/css/modules/public-archives.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 71149
+    "bytes": 71280
   },
   "auth": {
     "file": "/assets/css/dist/auth.min.css",
-    "version": "fed701d58c96435a",
+    "version": "8b6af246a5f4edc3",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -315,11 +315,11 @@
       "assets/css/modules/user-portal-workflow.css",
       "assets/css/modules/account-menu.css"
     ],
-    "bytes": 71320
+    "bytes": 71451
   },
   "dashboard": {
     "file": "/assets/css/dist/dashboard.min.css",
-    "version": "cb063935e1d66e8a",
+    "version": "947fe66f3ec6dfb8",
     "sources": [
       "assets/css/modules/layout-shared.css",
       "assets/css/modules/footer.css",
@@ -339,7 +339,7 @@
       "assets/css/modules/analysts-experience.css",
       "assets/css/modules/analysts-refinement.css"
     ],
-    "bytes": 195426
+    "bytes": 195557
   },
   "auth-dialog": {
     "file": "/assets/css/dist/auth-dialog.min.css",

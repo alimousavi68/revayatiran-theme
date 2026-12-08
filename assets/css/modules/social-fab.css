@@ -62,7 +62,7 @@
     width: 12px;
     height: 12px;
     background-color: #22c55e;
-    border: 2px solid var(--bg-primary);
+    border: 2px solid var(--bg);
     border-radius: 50%;
     pointer-events: none;
 }
@@ -77,10 +77,10 @@
     bottom: calc(100% + 14px);
     left: 0;
     width: 290px;
-    background: var(--bg-primary);
-    border: 1px solid var(--border-color);
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
     border-radius: 18px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.06);
     padding: 16px;
     opacity: 0;
     visibility: hidden;
@@ -89,13 +89,11 @@
     transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
         visibility 0.25s cubic-bezier(0.16, 1, 0.3, 1),
         transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
 }
 
-[data-theme="dark"] .social-fab__panel {
-    background: rgba(22, 28, 38, 0.95);
-    border-color: rgba(255, 255, 255, 0.12);
+html[data-theme="dark"] .social-fab__panel {
+    background: var(--bg-soft);
+    border-color: var(--border-strong);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
 
@@ -111,7 +109,7 @@
     align-items: center;
     justify-content: space-between;
     padding-bottom: 12px;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border);
     margin-bottom: 10px;
 }
 
@@ -124,7 +122,7 @@
 .social-fab__title {
     font-size: 0.875rem;
     font-weight: 800;
-    color: var(--text-primary);
+    color: var(--text);
 }
 
 .social-fab__subtitle {
@@ -148,8 +146,8 @@
 }
 
 .social-fab__close:hover {
-    background: var(--bg-secondary);
-    color: var(--text-primary);
+    background: var(--bg-soft);
+    color: var(--text);
 }
 
 /* List Items */
@@ -169,13 +167,18 @@
     padding: 8px 10px;
     border-radius: 12px;
     text-decoration: none;
-    color: var(--text-primary);
+    color: var(--text);
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .social-fab__link:hover {
-    background: var(--bg-secondary);
+    background: var(--bg-soft);
     transform: translateX(-3px);
+}
+
+html[data-theme="dark"] .social-fab__close:hover,
+html[data-theme="dark"] .social-fab__link:hover {
+    background: var(--bg);
 }
 
 .social-fab__icon-box {
@@ -223,6 +226,14 @@
 
 .social-fab__link--youtube .social-fab__icon-box {
     background: #FF0000;
+}
+
+.social-fab__link--aparat .social-fab__icon-box {
+    background: #ED145B;
+}
+
+.social-fab__link--rubika .social-fab__icon-box {
+    background: #6C2BD9;
 }
 
 .social-fab__link--rss .social-fab__icon-box {

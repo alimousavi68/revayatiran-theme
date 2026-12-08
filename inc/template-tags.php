@@ -223,3 +223,93 @@ add_filter('comment_form_default_fields', function ($fields) {
     if (is_singular(['post', 'analyst_post', 'multimedia', 'special_dossier'])) { unset($fields['url'], $fields['cookies']); }
     return $fields;
 });
+
+if ( ! function_exists( 'revayat_format_social_handle' ) ) {
+	/**
+	 * Extract a compact display handle or host/path label from a social URL.
+	 */
+	function revayat_format_social_handle( string $url, string $network = '' ): string {
+		$parts = wp_parse_url( trim( $url ) );
+		if ( ! is_array( $parts ) || empty( $parts['host'] ) ) {
+			return '';
+		}
+		$host = preg_replace( '/^www\./i', '', strtolower( (string) $parts['host'] ) );
+		$path = isset( $parts['path'] ) ? trim( (string) $parts['path'], "/ \t\n\r\0\x0B" ) : '';
+
+		if ( '' !== $path && in_array( $network, array( 'telegram', 'instagram', 'x' ), true ) && ! str_contains( $path, '/' ) ) {
+			return '@' . ltrim( $path, '@' );
+		}
+
+		return '' !== $path ? $host . '/' . $path : $host;
+	}
+}
+
+if ( ! function_exists( 'revayat_get_social_channels' ) ) {
+	/**
+	 * Return social channels configured under Customizer ("درباره ما و شبکه‌های اجتماعی فوتر").
+	 *
+	 * @param bool $only_active Filter out channels with an empty URL.
+	 * @return array<string, array<string, string>>
+	 */
+	function revayat_get_social_channels( bool $only_active = true ): array {
+		$definitions = array(
+			'telegram'  => array(
+				'label'     => __( 'تلگرام', 'revayatiran' ),
+				'fab_label' => __( 'کانال تلگرام', 'revayatiran' ),
+				'icon'      => 'ph ph-telegram-logo',
+			),
+			'eitaa'     => array(
+				'label'     => __( 'ایتا', 'revayatiran' ),
+				'fab_label' => __( 'کانال ایتا', 'revayatiran' ),
+				'icon'      => 'ph ph-chats-circle',
+			),
+			'bale'      => array(
+				'label'     => __( 'بله', 'revayatiran' ),
+				'fab_label' => __( 'کانال بله', 'revayatiran' ),
+				'icon'      => 'ph ph-chat-centered-dots',
+			),
+			'instagram' => array(
+				'label'     => __( 'اینستاگرام', 'revayatiran' ),
+				'fab_label' => __( 'اینستاگرام', 'revayatiran' ),
+				'icon'      => 'ph ph-instagram-logo',
+			),
+			'x'         => array(
+				'label'     => __( 'ایکس (توییتر)', 'revayatiran' ),
+				'fab_label' => __( 'ایکس (توییتر)', 'revayatiran' ),
+				'icon'      => 'ph ph-x-logo',
+			),
+			'youtube'   => array(
+				'label'     => __( 'یوتیوب', 'revayatiran' ),
+				'fab_label' => __( 'یوتیوب', 'revayatiran' ),
+				'icon'      => 'ph ph-youtube-logo',
+			),
+			'aparat'    => array(
+				'label'     => __( 'آپارات', 'revayatiran' ),
+				'fab_label' => __( 'کانال آپارات', 'revayatiran' ),
+				'icon'      => 'ph ph-video',
+			),
+			'rubika'    => array(
+				'label'     => __( 'روبیکا', 'revayatiran' ),
+				'fab_label' => __( 'کانال روبیکا', 'revayatiran' ),
+				'icon'      => 'ph ph-chat-circle',
+			),
+		);
+
+		$channels = array();
+		foreach ( $definitions as $key => $meta ) {
+			$url = trim( (string) get_theme_mod( 'revayat_footer_social_' . $key, '' ) );
+			if ( $only_active && '' === $url ) {
+				continue;
+			}
+			$channels[ $key ] = array(
+				'label'     => $meta['label'],
+				'fab_label' => $meta['fab_label'],
+				'url'       => $url,
+				'handle'    => '' !== $url ? revayat_format_social_handle( $url, $key ) : '',
+				'icon'      => $meta['icon'],
+			);
+		}
+
+		return $channels;
+	}
+}

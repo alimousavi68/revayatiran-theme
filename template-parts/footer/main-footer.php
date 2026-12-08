@@ -24,19 +24,7 @@ if (!defined('ABSPATH')) {
                 <?php
                 $footer_logo       = get_theme_mod( 'revayat_footer_logo', '' );
                 $footer_about_text = get_theme_mod( 'revayat_footer_about_text', '' );
-
-                $social_channels = array(
-                    'telegram'  => array( 'label' => __( 'تلگرام', 'revayatiran' ), 'url' => get_theme_mod( 'revayat_footer_social_telegram', '' ), 'icon' => 'ph ph-telegram-logo' ),
-                    'bale'      => array( 'label' => __( 'بله', 'revayatiran' ), 'url' => get_theme_mod( 'revayat_footer_social_bale', '' ), 'icon' => 'ph ph-chat-centered-dots' ),
-                    'eitaa'     => array( 'label' => __( 'ایتا', 'revayatiran' ), 'url' => get_theme_mod( 'revayat_footer_social_eitaa', '' ), 'icon' => 'ph ph-chats-circle' ),
-                    'instagram' => array( 'label' => __( 'اینستاگرام', 'revayatiran' ), 'url' => get_theme_mod( 'revayat_footer_social_instagram', '' ), 'icon' => 'ph ph-instagram-logo' ),
-                    'x'         => array( 'label' => __( 'ایکس (توییتر)', 'revayatiran' ), 'url' => get_theme_mod( 'revayat_footer_social_x', '' ), 'icon' => 'ph ph-x-logo' ),
-                    'youtube'   => array( 'label' => __( 'یوتیوب', 'revayatiran' ), 'url' => get_theme_mod( 'revayat_footer_social_youtube', '' ), 'icon' => 'ph ph-youtube-logo' ),
-                    'aparat'    => array( 'label' => __( 'آپارات', 'revayatiran' ), 'url' => get_theme_mod( 'revayat_footer_social_aparat', '' ), 'icon' => 'ph ph-video' ),
-                    'rubika'    => array( 'label' => __( 'روبیکا', 'revayatiran' ), 'url' => get_theme_mod( 'revayat_footer_social_rubika', '' ), 'icon' => 'ph ph-chat-teardrop-dots' ),
-                );
-
-                $active_socials = array_filter( $social_channels, static fn( $item ) => ! empty( $item['url'] ) );
+                $active_socials    = function_exists( 'revayat_get_social_channels' ) ? revayat_get_social_channels() : array();
                 ?>
 
                 <?php if ( ! empty( $footer_logo ) ) : ?>
