@@ -14,10 +14,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$network_data = function_exists('revayat_get_homepage_data') ? revayat_get_homepage_data('analysts-network') : [];
-$editorial    = $network_data['editorial'] ?? [];
-$analyses     = $network_data['analyses']  ?? [];
-$top_analysts = $network_data['analysts']  ?? [];
+$network_data         = function_exists('revayat_get_homepage_data') ? revayat_get_homepage_data('analysts-network') : [];
+$editorial            = $network_data['editorial'] ?? [];
+$analyses             = $network_data['analyses']  ?? [];
+$top_analysts         = $network_data['analysts']  ?? [];
+$analysts_archive_url = get_post_type_archive_link( 'analyst_post' ) ?: home_url( '/analysts/' );
 ?>
 <section class="section-shell section-spacing" id="analysts-network">
     <div class="container">
@@ -29,14 +30,14 @@ $top_analysts = $network_data['analysts']  ?? [];
                     <i class="ph ph-users-three"></i>
                 </div>
                 <h2>
-                    <a href="<?php echo esc_url(home_url('/analysts/')); ?>">
+                    <a href="<?php echo esc_url( $analysts_archive_url ); ?>">
                         <?php echo esc_html( revayat_home_text( 'analysts-network', 'title' ) ); ?>
                     </a>
                 </h2>
                 <p class="section-summary"><?php echo esc_html( revayat_home_text( 'analysts-network', 'description' ) ); ?></p>
             </div>
             <div class="etude-b__actions">
-                <a href="<?php echo esc_url(home_url('/analysts/')); ?>" class="section-link">
+                <a href="<?php echo esc_url( $analysts_archive_url ); ?>" class="section-link">
                     <span><?php esc_html_e('مشاهده همه', 'revayatiran'); ?></span>
                     <i class="ph ph-arrow-left"></i>
                 </a>
@@ -102,7 +103,7 @@ $top_analysts = $network_data['analysts']  ?? [];
                 <div class="an-top-analyses--elegant relative">
                     <div class="an-sub-header flex items-center justify-between mb-3">
 						<h4 class="m-0"><i class="ph ph-trend-up"></i> <?php echo ! empty( $analyses ) ? esc_html__( 'یادداشت‌های شبکه تحلیلگران', 'revayatiran' ) : esc_html__( 'هنوز یادداشتی منتشر نشده است', 'revayatiran' ); ?></h4>
-                        <a href="<?php echo esc_url(home_url('/analyses/')); ?>" class="an-sub-header__link"><?php esc_html_e('آرشیو تحلیل‌ها', 'revayatiran'); ?> <i class="ph ph-caret-left"></i></a>
+                        <a href="<?php echo esc_url( $analysts_archive_url ); ?>" class="an-sub-header__link"><?php esc_html_e('آرشیو تحلیل‌ها', 'revayatiran'); ?> <i class="ph ph-caret-left"></i></a>
                     </div>
 
                     <div class="swiper analysts-top-swiper relative pb-10">
@@ -139,7 +140,7 @@ $top_analysts = $network_data['analysts']  ?? [];
                 <div class="an-showcase--premium panel-pad">
                     <div class="an-sub-header">
                         <h4><i class="ph ph-medal"></i> <?php esc_html_e('برترین تحلیل‌گران', 'revayatiran'); ?></h4>
-                        <a href="<?php echo esc_url(home_url('/analysts/')); ?>" class="an-sub-header__link"><?php esc_html_e('همه', 'revayatiran'); ?> <i class="ph ph-caret-left"></i></a>
+                        <a href="<?php echo esc_url( $analysts_archive_url ); ?>" class="an-sub-header__link"><?php esc_html_e('همه', 'revayatiran'); ?> <i class="ph ph-caret-left"></i></a>
                     </div>
 
                     <div class="an-showcase__list">

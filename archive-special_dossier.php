@@ -54,16 +54,6 @@ $topics = taxonomy_exists('dossier_topic') ? get_terms([
                         <h1 class="text-lg md:text-xl font-extrabold text-gray-900 dark:text-white tracking-tight">
                             <?php esc_html_e('پرونده‌های ویژه', 'revayatiran'); ?>
                         </h1>
-                        <p class="text-gray-500 dark:text-gray-400 text-[11px] md:text-xs mt-0.5">
-                            <?php 
-                            printf(
-                                /* translators: 1: count, 2: total */
-                                esc_html__('نمایش %1$s از %2$s پرونده تحلیلی و راهبردی', 'revayatiran'),
-                                function_exists('revayat_en2fa') ? revayat_en2fa(count($dossiers)) : count($dossiers),
-                                function_exists('revayat_en2fa') ? revayat_en2fa($total_posts) : $total_posts
-                            );
-                            ?>
-                        </p>
                     </div>
                 </div>
 
