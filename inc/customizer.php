@@ -154,6 +154,35 @@ function revayat_customizer_schema(): array {
             $fields['excluded_post_types']['description'] .= ' مستثنا کردن پروفایل شخص، فهرست اشخاص این سکشن را نیز خالی می‌کند.';
             $fields['people_count'] = array( 'label' => 'تعداد اشخاص', 'default' => 5, 'type' => 'number', 'min' => 1, 'max' => 16, 'group' => 'query', 'transport' => 'refresh' );
             $fields['people_order'] = array( 'label' => 'ترتیب اشخاص بر اساس تاریخ', 'default' => 'ASC', 'type' => 'select', 'choices' => array( 'ASC' => 'صعودی', 'DESC' => 'نزولی' ), 'group' => 'query', 'transport' => 'refresh' );
+            $lead_term_choices = array( '' => '— انتخاب دسته‌بندی —' );
+            if ( taxonomy_exists( 'analyst_field' ) ) {
+                $analyst_terms = get_terms( array( 'taxonomy' => 'analyst_field', 'hide_empty' => false ) );
+                if ( ! is_wp_error( $analyst_terms ) ) {
+                    foreach ( $analyst_terms as $term ) {
+                        $lead_term_choices[ (string) $term->term_id ] = $term->name;
+                    }
+                }
+            }
+            $fields['lead_mode'] = array(
+                'label'     => 'نحوه انتخاب تیتر یک (پست بزرگتر)',
+                'default'   => 'score',
+                'type'      => 'select',
+                'choices'   => array(
+                    'score'       => 'امتیازی (بالاترین امتیاز)',
+                    'manual_term' => 'انتخاب دستی بر اساس دسته‌بندی (آخرین تاریخ)',
+                ),
+                'group'     => 'query',
+                'transport' => 'refresh',
+            );
+            $fields['lead_term'] = array(
+                'label'       => 'دسته‌بندی تیتر یک (در حالت انتخاب دستی)',
+                'default'     => '',
+                'type'        => 'select',
+                'choices'     => $lead_term_choices,
+                'group'       => 'query',
+                'transport'   => 'refresh',
+                'description' => 'آخرین یادداشت منتشرشده در این دسته‌بندی به‌عنوان تیتر یک نمایش داده می‌شود.',
+            );
         }
         foreach ( revayat_home_components()[ $section ] as $key => $component ) {
             $fields[ 'show_' . $key ] = array( 'label' => 'نمایش: ' . $component[0], 'default' => true, 'type' => 'checkbox', 'group' => 'components', 'selector' => $component[1] );

@@ -165,7 +165,6 @@ $topics = taxonomy_exists('dossier_topic') ? get_terms([
                 <div class="flex-1 min-w-0">
 
                     <?php if (!empty($dossiers)) : ?>
-                        <p class="rv-archive-result-count" aria-live="polite"><?php printf(esc_html__('%s نتیجه یافت شد', 'revayatiran'), esc_html(function_exists('revayat_en2fa') ? revayat_en2fa($total_posts) : $total_posts)); ?></p>
                         <div class="rv-archive-grid rv-archive-grid--dossiers grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
                             <?php foreach ($dossiers as $dossier_item) : ?>
                                 <?php get_template_part('template-parts/cards/card-dossier', null, ['item' => $dossier_item]); ?>
